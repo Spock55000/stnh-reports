@@ -146,6 +146,12 @@ class Build(unittest.TestCase):
         self.assertTrue((self.out / "preview.jpg").is_file() and (self.out / "icon.svg").is_file())
 
     @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_changes(self):
+        num = [tuple(map(int, c["version"].split("."))) for c in build.CHANGES]
+        self.assertEqual(num, sorted(set(num), reverse=True))
+        self.assertTrue(all(c["en"] and len(c["en"]) == len(c["de"]) and build.DATE.match(c["date"]) for c in build.CHANGES))
+        self.assertIn(f'</span> {build.CHANGES[0]["version"]}</a></footer>', (self.out / "report/3.html").read_text(encoding="utf-8"))
+
     def test_case_as_markdown(self):
         md = {n: (self.out / f"report/{n}.md").read_text(encoding="utf-8") for n in (1, 3, 10)}
         self.assertTrue(md[3].startswith('# #3 Sample: <script>alert(1)</script> & "quotes"\n'))

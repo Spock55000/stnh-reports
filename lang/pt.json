@@ -181,5 +181,9 @@
  "a short list for an AI": "uma lista curta para uma IA",
  "new and solved reports for a feed reader": "relatos novos e resolvidos para um leitor de feeds",
  "The analysis tool from Spock": "A ferramenta de análise do Spock",
- "It searches the mod, save games and logs for the cause of a bug and writes a report from it. It speaks English, German and Finnish.": "Ela procura a causa de um bug no mod, nos jogos salvos e nos logs e escreve um relato com isso. Fala inglês, alemão e finlandês."
+ "It searches the mod, save games and logs for the cause of a bug and writes a report from it. It speaks English, German and Finnish.": "Ela procura a causa de um bug no mod, nos jogos salvos e nos logs e escreve um relato com isso. Fala inglês, alemão e finlandês.",
+ "Version": "Versão",
+ "What is new here": "Novidades",
+ "The history of this site. The versions of the mod are under": "O histórico deste site. As versões do mod estão em",
+ "Every single change on GitHub": "Cada mudança no GitHub"
 }

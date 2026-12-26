@@ -20,6 +20,7 @@ import stats
 ROOT = Path(__file__).resolve().parent.parent
 # Changes with every change of the design, the scripts or the languages. Otherwise browsers show a new page with the old files for a while
 NOW = hashlib.sha256(b"".join(f.read_bytes() for d, kind in (("tools", "*.py"), ("tools", "*.js"), ("lang", "*.json")) for f in sorted((ROOT / d).glob(kind)))).hexdigest()[:10]
+CHANGES = json.loads((ROOT / "changes.json").read_text(encoding="utf-8"))        # what is new on this site, newest first. In English and German
 LABELS = json.loads((ROOT / "labels.json").read_text(encoding="utf-8"))          # the only list of status, traffic light and tags
 STATUS = {x["name"][8:]: x for x in LABELS if x["name"].startswith("status: ")}
 TAGS = [x["name"][5:] for x in LABELS if x["name"].startswith("tag: ")]
@@ -221,6 +222,7 @@ input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-r
 .item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--light);border-radius:10px;box-shadow:var(--sh);padding:12px 16px;margin:10px 0;text-decoration:none;color:inherit}.item:hover{border-color:var(--acc);border-left-color:var(--light)}
 .item b.t{overflow-wrap:anywhere;font-size:1.04rem}.item .side{grid-row:1/3;grid-column:2;text-align:right;white-space:nowrap;color:var(--mut);font-size:.9rem}.item .say{grid-column:1;color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow-wrap:anywhere}.item .meta{grid-column:1/3;margin-top:4px}.item.pic{grid-template-columns:1fr auto 104px}.item .thumb{grid-row:1/4;grid-column:3;align-self:center;width:104px;height:72px;object-fit:cover;margin:0;background:var(--soft)}
 #list.rank{counter-reset:r}.fresh{background:var(--acc);color:var(--card);border-radius:6px;padding:1px 7px;font-size:.8rem;font-weight:700}
+html:not([lang=de]) .only-de,html[lang=de] .only-en{display:none}
 .rank .item:not([hidden]) b.t:before{counter-increment:r;content:counter(r) ". ";color:var(--mut)}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:0 9px;font-size:.85rem;margin:2px 6px 2px 0;white-space:nowrap}.warn{border-style:dashed;border-color:var(--mut)}
 .light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
@@ -264,7 +266,7 @@ def shell(title: str, body: str, repo: str, up: str = "", path: str = "", about:
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{head}<link rel="icon" href="{up}icon.svg" type="image/svg+xml"><script src="{up}lang.js?v={NOW}"></script><script>{LANG_SCRIPT};{THEME}</script>'
             f'<link rel="stylesheet" href="{up}style.css?v={NOW}"><link rel="alternate" type="application/atom+xml" title="STNH Reports" href="{up}feed.xml"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a>'
-            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{up}new.html">{T("New report")}</a></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}developers.html">{T("For developers")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a></footer></body></html>')
+            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{up}new.html">{T("New report")}</a></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}developers.html">{T("For developers")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a><a href="{up}changes.html">{T("Version")} {CHANGES[0]["version"]}</a></footer></body></html>')
 
 
 css = lambda light: light.replace(" ", "-")
@@ -367,6 +369,14 @@ def versions_page(rows: list[dict], versions: dict, repo: str) -> str:
     return shell("Versions · STNH Reports", f'<h1>{T("Versions")}</h1><p class="mut">{T("What was solved and what was reported, version by version.")}</p>{out or "<p>" + T("Nothing yet.") + "</p>"}<script>{COPY}</script>', repo, path="versions.html", about="What was solved and what was reported, version by version.")
 
 
+def changes_page(repo: str) -> str:
+    """The history of this site. Every language but German reads the English text."""
+    points = lambda c, lang: f'<ul class="short only-{lang}" lang="{lang}">{"".join(f"<li>{html.escape(x)}</li>" for x in c[lang])}</ul>'
+    out = "".join(f'<section><h2>{T("Version")} {html.escape(c["version"])} <span class="mut">{html.escape(c["date"])}</span></h2>{points(c, "en")}{points(c, "de")}</section>' for c in CHANGES)
+    return shell("What is new here · STNH Reports", f'<h1>{T("What is new here")}</h1><p class="mut">{T("The history of this site. The versions of the mod are under")} <a href="versions.html">{T("Versions")}</a>.</p>{out}'
+                 f'<p><a href="https://github.com/{html.escape(repo, quote=True)}/commits/main">{T("Every single change on GitHub")}</a></p>', repo, path="changes.html", about="What is new on this site, version by version")
+
+
 def files_page(repo: str) -> str:
     """Takes names out of save games, logs and crash folders, see files.js."""
     return shell("Files for your report · STNH Reports", f'''<h1>{T("Files for your report")}</h1><p>{T("Save games, logs and crash folders can contain names. This page takes them out and packs everything into one .zip.")}</p>
@@ -428,6 +438,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "new.html").write_text(shell("New report · STNH Reports", form.page(versions, repo, T, TAGS, ROOT, offered, NOW), repo, path="new.html", about="Report a bug or make a suggestion"), encoding="utf-8")
     (out / "new.js").write_text((ROOT / "tools/new.js").read_text(encoding="utf-8"), encoding="utf-8")
     (out / "developers.html").write_text(shell("For developers · STNH Reports", dev.page(repo, T), repo, path="developers.html", about="How to find reports, take them along and answer them"), encoding="utf-8")
+    (out / "changes.html").write_text(changes_page(repo), encoding="utf-8")
     (out / "stats.html").write_text(shell("Numbers and thanks · STNH Reports", stats.page(rows, T), repo, path="stats.html", about="Numbers and thanks"), encoding="utf-8")
     (out / "feed.xml").write_text(stats.feed(rows, site(repo)), encoding="utf-8")
     (out / "versions.html").write_text(versions_page(rows, versions, repo), encoding="utf-8")

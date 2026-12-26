@@ -181,5 +181,9 @@
  "a short list for an AI": "короткий список для ИИ",
  "new and solved reports for a feed reader": "новые и решённые сообщения для программы чтения лент",
  "The analysis tool from Spock": "Инструмент анализа от Spock",
- "It searches the mod, save games and logs for the cause of a bug and writes a report from it. It speaks English, German and Finnish.": "Он ищет причину ошибки в моде, сохранениях и логах и пишет по ней сообщение. Говорит на английском, немецком и финском."
+ "It searches the mod, save games and logs for the cause of a bug and writes a report from it. It speaks English, German and Finnish.": "Он ищет причину ошибки в моде, сохранениях и логах и пишет по ней сообщение. Говорит на английском, немецком и финском.",
+ "Version": "Версия",
+ "What is new here": "Что нового?",
+ "The history of this site. The versions of the mod are under": "История этого сайта. Версии мода находятся в разделе",
+ "Every single change on GitHub": "Каждое изменение на GitHub"
 }

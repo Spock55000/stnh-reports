@@ -80,6 +80,7 @@ Tester antworten mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug no
 - Hat ein Bericht einen Screenshot, steht ein kleines Bild in der Übersicht.
 - **Zahlen und Dank:** Unten auf jeder Seite. Berichte je Monat, häufige Tags und eine Liste aller, die gemeldet oder getestet haben. Heißt jemand auf Discord anders als auf GitHub, führt `people.json` beide Namen zusammen.
 - **Für Entwickler:** Jeder Bericht lässt sich am Ende als eine `.md`-Datei herunterladen oder für eine KI kopieren. Unten auf jeder Seite führt „Für Entwickler“ zu einer kurzen Erklärung.
+- **Versionsverlauf der Seite:** Unten auf jeder Seite steht die Version, ein Klick zeigt, was neu ist. Die Einträge stehen in `changes.json`, neueste zuerst, auf Englisch und Deutsch. Bei jeder sichtbaren Änderung kommt oben eine Zeile dazu.
 - **Abonnieren:** `feed.xml` meldet neue und gelöste Berichte in jedem Feed-Leser.
 - **Vorschau beim Teilen:** Jede Seite nennt Titel, Status, Kurzfassung, Bild und Farbe für die Vorschau in Discord und anderswo. Ohne eigenes Bild wird `assets/preview.jpg` gezeigt.
 - **Neu für dich:** Der Browser merkt sich den letzten Besuch und markiert, was danach neu oder geändert ist. Beim ersten Besuch ist nichts markiert.
