@@ -26,7 +26,7 @@ LABELS = json.loads((ROOT / "labels.json").read_text(encoding="utf-8"))         
 STATUS = {x["name"][8:]: x for x in LABELS if x["name"].startswith("status: ")}
 TAGS = [x["name"][5:] for x in LABELS if x["name"].startswith("tag: ")]
 LIGHTS = {x["light"]: x["color"] for x in STATUS.values()}
-SYMBOL = {"new": "●", "seen": "◉", "question": "?", "in progress": "→", "solved": "✓", "rejected": "✗", "duplicate": "="}
+SYMBOL = {"new": "●", "seen": "◉", "question": "?", "in progress": "→", "tester fixed": "✓?", "solved": "✓", "rejected": "✗", "duplicate": "="}
 DONE = [s for s, x in STATUS.items() if x["light"] in ("solved", "rejected", "duplicate")]      # a closed issue has one of these
 OLD_STATUS = {w[8:]: s for s, x in STATUS.items() for w in x["was"]}
 EDITION = ("release", "beta")
@@ -41,6 +41,7 @@ SIMILAR, REMINDER, CRASH = "<!-- similar -->", "<!-- reminder -->", "<!-- crash 
 KINDS = {"suggestion": "[Suggestion]", "test plan": "[Test plan]"}      # everything else is a bug report
 AGAIN = re.compile(r"^[ \t]*\**(works now|still there)\b\**[ \t.:,!-]*(?:in[ \t]+)?`?([0-9a-f]{6,12}\b)?", re.I | re.M)
 TO_TEST = ("fixed in dev", "pending beta testing", "fixed")
+TESTER = "tester says fixed"                                # set by triage.py after a “works now”, the report stays open
 DISCORD = re.compile(r"https://discord\.com/channels/[\d/]+\Z")
 SAFE_IMAGE = re.compile(r"https://(?:github\.com/user-attachments/|user-images\.githubusercontent\.com/|raw\.githubusercontent\.com/)[\w./%\-?=&]+\Z")
 
@@ -134,7 +135,8 @@ def history(issue: dict) -> list[dict]:
 
 def retests(issue: dict, way: list[dict]) -> list[dict]:
     """Comments that start a line with “works now” or “still there”. The last word of a person counts, and only what was written after the last fix."""
-    since = max((h["at"] for h in way if h["status"] in TO_TEST), default="")
+    # A “still there” sets the status back from TESTER to “pending beta testing”. That is no new fix, so the answers before it still count
+    since = max((h["at"] for before, h in zip([{"status": ""}, *way], way) if h["status"] in TO_TEST and (before["status"], h["status"]) != (TESTER, "pending beta testing")), default="")
     out = {}
     for c in issue.get("notes", []):
         found = AGAIN.findall(c.get("body") or "")
@@ -161,7 +163,7 @@ def report(issue: dict) -> dict:
     return {"number": issue["number"], "title": re.sub(r"^\[(?:Bug|Suggestion|Test plan)\]", "", issue["title"], flags=re.I).strip(), "kind": kind,
             "status": status, "light": STATUS[status]["light"], "tags": [x["name"][5:] for x in issue.get("labels", []) if x["name"].startswith("tag: ")] or tags_in(issue.get("body") or ""),
             "edition": edition if edition in EDITION else "", "mod_version": pick(version, "other mod version")[:60], "game_version": pick(s.get("stellaris version", ""), "other stellaris version")[:30],
-            "fixed_in": s.get("fixed in", "")[:60] if status in ("fixed", "fixed in dev", "pending beta testing") else "", "closed": (issue.get("closed_at") or "")[:10] if closed else "",
+            "fixed_in": s.get("fixed in", "")[:60] if status in (*TO_TEST, TESTER) else "", "closed": (issue.get("closed_at") or "")[:10] if closed else "",
             "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "bot": bot, "at": [issue["created_at"], issue["updated_at"]], "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],
             "comments": issue.get("comments", 0), "too": (issue.get("reactions") or {}).get("+1", 0), "history": way, "again": retests(issue, way) if kind == "bug" else [], "points": plans.read(s.get("points", ""), issue.get("notes", [])) if kind == "test plan" else [], "url": issue["html_url"],
             "discord": s.get("discord", "") if DISCORD.match(s.get("discord", "")) else "",
@@ -226,8 +228,8 @@ input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-r
 html:not([lang=de]) .only-de,html[lang=de] .only-en{display:none}
 .rank .item:not([hidden]) b.t:before{counter-increment:r;content:counter(r) ". ";color:var(--mut)}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:0 9px;font-size:.85rem;margin:2px 6px 2px 0;white-space:nowrap}.warn{border-style:dashed;border-color:var(--mut)}
-.light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
-.light.l-seen,.light.l-in-progress{color:#1b1f24}.lights{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.lights button{font:inherit;font-weight:600;padding:6px 14px;border:0;border-radius:99px;cursor:pointer}.lights button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.lights button.none{opacity:.5}
+.light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-tester-fixed{--light:#a6e3a1}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
+.light.l-seen,.light.l-in-progress,.light.l-tester-fixed{color:#1b1f24}.lights{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.lights button{font:inherit;font-weight:600;padding:6px 14px;border:0;border-radius:99px;cursor:pointer}.lights button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.lights button.none{opacity:.5}
 .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.line p{margin:0 auto 0 0}.plain{font:inherit;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:8px 0}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:14px 18px;margin:14px 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
 ol.way{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}ol.way li:not(:last-child):after{content:"→";margin:0 4px;color:var(--mut)}.note{border-top:1px solid var(--line);padding:8px 0}.note:first-of-type{border:0}.point{border-top:1px solid var(--line);padding:10px 0}.point:first-of-type{border:0}.point p{margin:4px 0}ul.short{margin:4px 0;padding-left:20px}#done h2{margin-top:18px}.wrap{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}.big{font:inherit;border:0;cursor:pointer;display:inline-block;background:#ffb54d;color:#1b1f24;font-weight:600;padding:8px 16px;border-radius:8px;text-decoration:none}

@@ -22,6 +22,7 @@ Wie jemand meldet, steht in [HOWTO.md](HOWTO.md). Diesen Link kannst du Testern 
 | → hellblau, in Bearbeitung | to be fixed | angenommen |
 | → hellblau, in Bearbeitung | fixed in dev | in Entwicklung behoben |
 | → hellblau, in Bearbeitung | pending beta testing | bitte nachtesten |
+| ✓? hellgrün, Tester sagt behoben | tester says fixed | Tester sagt: behoben |
 | ✓ grün, gelöst | fixed | behoben |
 | ✗ weinrot, zurückgewiesen | working as intended | so gewollt |
 | ✗ weinrot, zurückgewiesen | user error | Bedienfehler |
@@ -53,7 +54,14 @@ Notizen sind die Kommentare unter dem Bericht. Sie stehen auch auf der Seite. **
 
 ## Nachtesten
 
-Tester schreiben in einen Kommentar `works now` oder `still there`, am Anfang einer Zeile, gern mit Version. Die Seite zählt mit und zeigt, wer es war. Es zählt nur, was nach der letzten Behebung geschrieben wurde, und je Tester das letzte Wort. Den Status ändert weiterhin das Team.
+Tester schreiben in einen Kommentar `works now` oder `still there`, am Anfang einer Zeile, gern mit Version. Die Seite zählt mit und zeigt, wer es war. Es zählt nur, was nach der letzten Behebung geschrieben wurde, und je Tester das letzte Wort.
+
+Wartet ein Bericht auf einen Test („fixed in dev“ oder „pending beta testing“), ändert die Antwort auch den Status:
+
+- Nur `works now`: Der Bericht wird hellgrün, „tester says fixed“. Das kann jeder mit einem GitHub-Konto auslösen.
+- `still there`, wenn er schon hellgrün ist: zurück auf „pending beta testing“. Stehen beide Antworten in einem Kommentar, etwa für zwei Karten, zählt er als „noch da“.
+
+Der Bericht bleibt dabei immer offen. Abschließen kann ihn nur das Team, mit „fixed“. Eine Zeile `Status:` vom Team geht vor.
 
 ## Testpläne
 

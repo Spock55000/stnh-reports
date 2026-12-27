@@ -31,6 +31,7 @@ You need a free GitHub account. That is all.
 | → light blue | To be Fixed | The team wants to fix it |
 | → light blue | Fixed in Dev | Fixed by the developers, not in the players' version yet |
 | → light blue | Pending Beta Testing | Please retest in the beta and write a comment |
+| ✓? light green | Tester Says Fixed | A tester does not see the bug any more, the team has not closed it yet |
 | ✓ green | Fixed | Solved, with date and version |
 | ✗ wine red | Working as Intended | Not a bug, it is meant to be like this |
 | ✗ wine red | User Error | Not a bug in the mod |
@@ -39,7 +40,7 @@ You need a free GitHub account. That is all.
 
 **Please check again:** this filter on the overview shows open reports from older versions. If you see one of them in the newest version, or not any more, write a comment.
 
-**Tested a fix?** Write a comment that starts with `works now` or `still there`, with the version if you like. The overview counts them.
+**Tested a fix?** Write a comment that starts with `works now` or `still there`, with the version if you like. The overview counts them. After a fix, `works now` turns the report light green. It stays open until the team closes it.
 
 **Test plans:** the developers list points to check. Answer with a comment, one line per point: `1.1 ok`, `1.1 bug what happened` or `1.1 skip`.
 

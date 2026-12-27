@@ -33,6 +33,7 @@ Dim ond cyfrif GitHub am ddim sydd ei angen arnoch.
 | → glas golau | To be Fixed | Mae'r tîm am ei drwsio |
 | → glas golau | Fixed in Dev | Wedi'i drwsio gan y datblygwyr, ond ddim yn fersiwn y chwaraewyr eto |
 | → glas golau | Pending Beta Testing | Profwch eto yn y beta ac ysgrifennwch sylw |
+| ✓? gwyrdd golau | Tester Says Fixed | Nid yw profwr yn gweld y gwall mwyach, nid yw'r tîm wedi'i gau eto |
 | ✓ gwyrdd | Fixed | Wedi'i ddatrys, gyda dyddiad a fersiwn |
 | ✗ coch gwin | Working as Intended | Nid gwall yw hwn, fel hyn y mae i fod |
 | ✗ coch gwin | User Error | Nid gwall yn y mod |
@@ -41,7 +42,7 @@ Dim ond cyfrif GitHub am ddim sydd ei angen arnoch.
 
 **Gwiriwch eto:** mae'r hidlydd hwn ar y trosolwg yn dangos adroddiadau agored o fersiynau hŷn. Os gwelwch un ohonynt yn y fersiwn diweddaraf, neu os nad yw yno mwyach, ysgrifennwch sylw.
 
-**Wedi profi ateb?** Ysgrifennwch sylw sy'n dechrau gyda `works now` (yn gweithio nawr) neu `still there` (yn dal yno), gyda'r fersiwn os hoffech. Mae'r trosolwg yn eu cyfrif.
+**Wedi profi ateb?** Ysgrifennwch sylw sy'n dechrau gyda `works now` (yn gweithio nawr) neu `still there` (yn dal yno), gyda'r fersiwn os hoffech. Mae'r trosolwg yn eu cyfrif. Ar ôl trwsio, mae `works now` yn troi'r adroddiad yn wyrdd golau. Mae'n aros ar agor nes i'r tîm ei gau.
 
 **Cynlluniau profi:** mae'r datblygwyr yn rhestru pwyntiau i'w gwirio. Atebwch gyda sylw, un llinell i bob pwynt: `1.1 ok`, `1.1 bug beth ddigwyddodd` neu `1.1 skip`.
 

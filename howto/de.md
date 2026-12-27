@@ -33,6 +33,7 @@ Du brauchst nur ein kostenloses GitHub-Konto.
 | → hellblau | To be Fixed | Das Team will es beheben |
 | → hellblau | Fixed in Dev | Von den Entwicklern behoben, noch nicht in der Version der Spieler |
 | → hellblau | Pending Beta Testing | Bitte in der Beta nachtesten und kommentieren |
+| ✓? hellgrün | Tester Says Fixed | Ein Tester sieht den Fehler nicht mehr, das Team hat ihn noch nicht abgeschlossen |
 | ✓ grün | Fixed | Gelöst, mit Datum und Version |
 | ✗ weinrot | Working as Intended | Kein Fehler, das ist so gewollt |
 | ✗ weinrot | User Error | Kein Fehler der Mod |
@@ -41,7 +42,7 @@ Du brauchst nur ein kostenloses GitHub-Konto.
 
 **Bitte noch einmal prüfen:** Dieser Filter zeigt offene Berichte aus älteren Versionen. Siehst du einen davon in der neuesten Version oder nicht mehr, schreib einen Kommentar.
 
-**Eine Behebung getestet?** Schreib einen Kommentar, der mit `works now` (geht jetzt) oder `still there` (noch da) beginnt, gern mit Version. Die Übersicht zählt mit.
+**Eine Behebung getestet?** Schreib einen Kommentar, der mit `works now` (geht jetzt) oder `still there` (noch da) beginnt, gern mit Version. Die Übersicht zählt mit. Nach einer Behebung färbt `works now` den Bericht hellgrün. Er bleibt offen, bis das Team ihn abschließt.
 
 **Testpläne:** Die Entwickler nennen Punkte zum Prüfen. Antworte mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug was passiert ist` (auf Englisch) oder `1.1 skip` (nicht prüfbar).
 

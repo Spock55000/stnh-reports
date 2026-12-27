@@ -14,6 +14,8 @@
  "Seen": "Wedi'i weld",
  "Question": "Cwestiwn",
  "In progress": "Ar y gweill",
+ "Tester fixed": "Profwr yn dweud: wedi'i drwsio",
+ "A tester does not see the bug any more, the team has not closed it yet": "Nid yw profwr yn gweld y gwall mwyach, nid yw'r tîm wedi'i gau eto",
  "Solved": "Wedi'i ddatrys",
  "Rejected": "Gwrthodwyd",
  "Duplicate": "Dyblyg",

@@ -47,7 +47,7 @@ class Build(unittest.TestCase):
     def test_light_is_never_only_a_colour(self):
         page = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertEqual({r["light"] for r in self.rows}, set(build.LIGHTS))
-        for text in ("✓ Fixed · 2026-12-24 in 0a1b2c3d", "→ To be Fixed", "? Question", "✗ Working as Intended", "◉ Seen", "● Open"):
+        for text in ("✓ Fixed · 2026-12-24 in 0a1b2c3d", "✓? Tester Says Fixed · in 0a1b2c3d", "→ To be Fixed", "? Question", "✗ Working as Intended", "◉ Seen", "● Open"):
             self.assertIn(text, page)
         for light in build.LIGHTS:
             self.assertIn(f'.l-{light.replace(" ", "-")}{{', build.CSS)
@@ -108,7 +108,7 @@ class Build(unittest.TestCase):
         self.assertEqual((self.out / "report/3.html").read_text(encoding="utf-8").count("<img ") - build.LANG_SCRIPT.count("<img "), 1)
 
     def test_thanks(self):
-        self.assertEqual(stats.thanks(self.rows)[:2], [("tester", 7, 0), ("tester2", 0, 3)])
+        self.assertEqual(stats.thanks(self.rows)[:2], [("tester", 8, 0), ("tester2", 0, 4)])
         old = self.rows[-1] | {"reporter": "Spock"}
         self.assertEqual(stats.thanks([old, old | {"reporter": "Spock55000"}, old | {"reporter": "github-actions[bot]"}, old | {"light": "duplicate"}]), [("Spock55000", 2, 0)])
 
@@ -122,7 +122,7 @@ class Build(unittest.TestCase):
         ns = {"a": "http://www.w3.org/2005/Atom"}
         got = ElementTree.parse(self.out / "feed.xml").getroot()
         titles = [e.text for e in got.findall("a:entry/a:title", ns)]
-        self.assertEqual((len(titles), titles[0]), (11, "Solved: Sample: fleet name is empty in STH_mia_event.5 (#1)"))
+        self.assertEqual((len(titles), titles[0]), (12, "Solved: Sample: fleet name is empty in STH_mia_event.5 (#1)"))
         self.assertIn('New bug: Sample: <script>alert(1)</script> & "quotes" (#3)', titles)
         ElementTree.fromstring(stats.feed([self.rows[0] | {"title": "a\x00\x0b\ud800<b>"}], "https://a.github.io/b/").encode())
         ElementTree.fromstring(stats.feed([], "https://a.github.io/b/").encode())
@@ -385,6 +385,33 @@ class Triage(unittest.TestCase):
         self.assertEqual(self.comment("hello", q), ([], [], {}))
         self.assertEqual(self.comment("It is map 3K", q, False, "tester"), (["status: seen"], ["status: question"], {}))
 
+
+    def test_tester_says_fixed(self):
+        both = "Retested:\nworks now in f97c0bb9: 3K Map, new game\nstill there in f97c0bb9: 1400+ Map, new game"
+        for status in ("status: fixed in dev", "status: pending beta testing"):
+            i = self.issue(status, "tag: Bug")
+            self.assertEqual(self.comment("works now in f97c0bb9", i, False, "tester"), (["status: tester says fixed"], [status], {}))      # stays open, needs no rights
+            for text in ("still there", both, "I think it works now", "> works now"):
+                self.assertEqual(self.comment(text, i, False, "tester"), ([], [], {}), text)
+        light = self.issue("status: tester says fixed")
+        for text in ("still there", both):
+            self.assertEqual(self.comment(text, light, False, "tester"), (["status: pending beta testing"], ["status: tester says fixed"], {}))
+        self.assertEqual(self.comment("works now", light, False, "tester"), ([], [], {}))
+        for i in (self.issue("status: open"), self.issue("status: to be fixed"), self.issue("status: fixed", state="closed"), self.issue("status: pending beta testing", title="[Suggestion] T")):
+            self.assertEqual(self.comment("works now", i, False, "tester"), ([], [], {}))
+        self.assertEqual(self.comment("works now\nStatus: Fixed", light)[0], ["status: fixed"])                       # the team decides
+        self.assertEqual(self.comment("works now\nStatus: Confirmed", self.issue("status: pending beta testing"))[0], ["status: confirmed"])
+        self.assertEqual(self.comment("Status: Tester Says Fixed", self.issue("status: confirmed")), (["status: tester says fixed"], ["status: confirmed"], {}))
+        bot = triage.plan("issue_comment", {"action": "created", "comment": {"user": {"login": "github-actions[bot]", "type": "Bot"}, "body": "works now"}}, self.issue("status: pending beta testing"), False, lambda: "")
+        self.assertEqual((bot.add, bot.remove), ([], []))
+
+    def test_answers_stay_when_a_tester_takes_it_back(self):
+        say = lambda who, text, at: {"user": {"login": who}, "body": text, "created_at": at}
+        notes = [say("a", "works now", "2026-12-03"), say("b", "still there", "2026-12-04T1")]
+        way = [{"at": a, "status": s} for a, s in (("2026-12-02", "pending beta testing"), ("2026-12-03", "tester says fixed"), ("2026-12-04T2", "pending beta testing"))]
+        self.assertEqual([(a["by"], a["works"]) for a in build.retests({"notes": notes}, way)], [("a", True), ("b", False)])
+        way += [{"at": "2026-12-05", "status": "to be fixed"}, {"at": "2026-12-06", "status": "pending beta testing"}]                # a new fix starts again
+        self.assertEqual(build.retests({"notes": notes}, way), [])
 
     def test_hint_for_a_similar_report(self):
         make = lambda n, title, body="": self.issue(title=title, body=body) | {"number": n, "created_at": "2026-12-01T1", "updated_at": "2026-12-01T1", "html_url": ""}

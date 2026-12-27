@@ -14,6 +14,8 @@
  "Seen": "Vu",
  "Question": "Question",
  "In progress": "En cours",
+ "Tester fixed": "Un testeur dit : corrigé",
+ "A tester does not see the bug any more, the team has not closed it yet": "Un testeur ne voit plus le bug, l'équipe ne l'a pas encore clos",
  "Solved": "Résolu",
  "Rejected": "Refusé",
  "Duplicate": "Doublon",

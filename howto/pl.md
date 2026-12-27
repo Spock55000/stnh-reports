@@ -33,6 +33,7 @@ Potrzebujesz tylko darmowego konta na GitHubie.
 | → jasnoniebieski | To be Fixed | Zespół chce to naprawić |
 | → jasnoniebieski | Fixed in Dev | Naprawione przez deweloperów, jeszcze nie w wersji graczy |
 | → jasnoniebieski | Pending Beta Testing | Sprawdź ponownie w becie i skomentuj |
+| ✓? jasnozielony | Tester Says Fixed | Tester nie widzi już błędu, zespół jeszcze go nie zamknął |
 | ✓ zielony | Fixed | Rozwiązane, z datą i wersją |
 | ✗ bordowy | Working as Intended | To nie błąd, tak ma być |
 | ✗ bordowy | User Error | To nie błąd moda |
@@ -41,7 +42,7 @@ Potrzebujesz tylko darmowego konta na GitHubie.
 
 **Sprawdź ponownie:** ten filtr pokazuje otwarte zgłoszenia ze starszych wersji. Jeśli któreś z nich występuje w najnowszej wersji albo już nie występuje, napisz komentarz.
 
-**Poprawka sprawdzona?** Napisz komentarz zaczynający się od `works now` (już działa) lub `still there` (nadal jest), najlepiej z wersją. Przegląd je zlicza.
+**Poprawka sprawdzona?** Napisz komentarz zaczynający się od `works now` (już działa) lub `still there` (nadal jest), najlepiej z wersją. Przegląd je zlicza. Po poprawce `works now` zmienia kolor zgłoszenia na jasnozielony. Pozostaje ono otwarte, dopóki zespół go nie zamknie.
 
 **Plany testów:** deweloperzy podają punkty do sprawdzenia. Odpowiedz komentarzem, jeden wiersz na punkt: `1.1 ok`, `1.1 bug co się stało` (po angielsku) lub `1.1 skip` (nie da się sprawdzić).
 

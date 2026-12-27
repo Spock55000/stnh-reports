@@ -14,6 +14,8 @@
  "Seen": "Просмотрено",
  "Question": "Вопрос",
  "In progress": "В работе",
+ "Tester fixed": "Тестер говорит: исправлено",
+ "A tester does not see the bug any more, the team has not closed it yet": "Тестер больше не видит ошибку, команда ещё не закрыла её",
  "Solved": "Решено",
  "Rejected": "Отклонено",
  "Duplicate": "Дубликат",

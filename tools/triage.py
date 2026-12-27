@@ -9,6 +9,7 @@
       Fixed in: 7e555e79
 
   If the reporter answers a question, the report goes back to “seen”.
+  Anybody can say “works now” to a fix that waits for a test: the report becomes “tester says fixed” and stays open. “still there” takes that back.
   A new report that names the same event or key as an older one gets a comment with links to it.
 """
 from __future__ import annotations
@@ -22,7 +23,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from build import CRASH, DONE, SIMILAR, STATUS, fetch, fetch_pages, kind_of, label, report, similar, site, status_name, tags_in
+from build import AGAIN, CRASH, DONE, SIMILAR, STATUS, TESTER, fetch, fetch_pages, kind_of, label, report, similar, site, status_name, tags_in
 
 COMMAND = re.compile(r"^[ \t]*\**(status|fixed in)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
 FIXED_IN = re.compile(r"^### +Fixed in[ \t]*\n.*?(?=^### |\Z)", re.I | re.M | re.S)
@@ -72,6 +73,12 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
             want = "seen"                                    # the question is answered, now it is the team's turn
         if trusted and want in ("", "open") and not status and not closed and who not in (issue["user"]["login"], owner):
             want = "seen"
+        said = {x[0].lower() for x in AGAIN.findall(event["comment"].get("body") or "")}
+        if said and not (status or version or closed) and kind_of(issue) == "bug" and event["comment"]["user"].get("type") != "Bot":
+            if now in ("fixed in dev", "pending beta testing") and said == {"works now"}:
+                want = TESTER
+            elif now == TESTER and "still there" in said:
+                want = "pending beta testing"
     elif action in ("opened", "edited"):
         before = (event.get("changes", {}).get("body") or {}).get("from") if action == "edited" else ""
         if before is not None:                               # None: only the title was edited
