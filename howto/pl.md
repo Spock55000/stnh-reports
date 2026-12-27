@@ -45,4 +45,6 @@ Potrzebujesz tylko darmowego konta na GitHubie.
 
 **Plany testów:** deweloperzy podają punkty do sprawdzenia. Odpowiedz komentarzem, jeden wiersz na punkt: `1.1 ok`, `1.1 bug co się stało` (po angielsku) lub `1.1 skip` (nie da się sprawdzić).
 
+**Używasz narzędzia A.R.G.U.S.?** Może samo wysłać zgłoszenie, [oto jak](https://spock55000.github.io/stnh-reports/argus.html).
+
 GitHub powiadomi cię e-mailem lub dzwonkiem, gdy ktoś odpowie.

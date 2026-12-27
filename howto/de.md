@@ -45,4 +45,6 @@ Du brauchst nur ein kostenloses GitHub-Konto.
 
 **Testpläne:** Die Entwickler nennen Punkte zum Prüfen. Antworte mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug was passiert ist` (auf Englisch) oder `1.1 skip` (nicht prüfbar).
 
+**Du nutzt das Werkzeug A.R.G.U.S.?** Es kann den Bericht selbst schicken, [so geht es](https://spock55000.github.io/stnh-reports/argus.html).
+
 Antwortet jemand, meldet sich GitHub per E-Mail oder an der Glocke.

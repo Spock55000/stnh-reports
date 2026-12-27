@@ -12,6 +12,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import argus
 import dev
 import form
 import plans
@@ -266,7 +267,7 @@ def shell(title: str, body: str, repo: str, up: str = "", path: str = "", about:
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{head}<link rel="icon" href="{up}icon.svg" type="image/svg+xml"><script src="{up}lang.js?v={NOW}"></script><script>{LANG_SCRIPT};{THEME}</script>'
             f'<link rel="stylesheet" href="{up}style.css?v={NOW}"><link rel="alternate" type="application/atom+xml" title="STNH Reports" href="{up}feed.xml"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a>'
-            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{up}new.html">{T("New report")}</a></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}developers.html">{T("For developers")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a><a href="{up}changes.html">{T("Version")} {CHANGES[0]["version"]}</a></footer></body></html>')
+            f'<nav><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#sort=urgent">{T("Most urgent")}</a><a href="{up}versions.html">{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button><a class="go" href="{up}new.html">{T("New report")}</a></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}argus.html">A.R.G.U.S.</a><a href="{up}developers.html">{T("For developers")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a><a href="{up}changes.html">{T("Version")} {CHANGES[0]["version"]}</a></footer></body></html>')
 
 
 css = lambda light: light.replace(" ", "-")
@@ -428,7 +429,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "flags").mkdir(exist_ok=True)
     for f in (ROOT / "lang").glob("*.svg"):
         (out / "flags" / f.name).write_bytes(f.read_bytes())
-    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS)), encoding="utf-8")
+    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS, argus.CSS)), encoding="utf-8")
     (out / "index.html").write_text(index(rows, repo, built), encoding="utf-8")
     (out / "files.html").write_text(files_page(repo), encoding="utf-8")
     (out / "files.js").write_text((ROOT / "tools/files.js").read_text(encoding="utf-8"), encoding="utf-8")
@@ -439,6 +440,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "new.js").write_text((ROOT / "tools/new.js").read_text(encoding="utf-8"), encoding="utf-8")
     (out / "developers.html").write_text(shell("For developers · STNH Reports", dev.page(repo, T), repo, path="developers.html", about="How to find reports, take them along and answer them"), encoding="utf-8")
     (out / "changes.html").write_text(changes_page(repo), encoding="utf-8")
+    (out / "argus.html").write_text(shell("A.R.G.U.S. · STNH Reports", argus.page(T), repo, path="argus.html", about="How to report a bug straight from the tool A.R.G.U.S.", image=site(repo) + "argus.png"), encoding="utf-8")
     (out / "stats.html").write_text(shell("Numbers and thanks · STNH Reports", stats.page(rows, T), repo, path="stats.html", about="Numbers and thanks"), encoding="utf-8")
     (out / "feed.xml").write_text(stats.feed(rows, site(repo)), encoding="utf-8")
     (out / "versions.html").write_text(versions_page(rows, versions, repo), encoding="utf-8")

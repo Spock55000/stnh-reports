@@ -45,4 +45,6 @@ Solo necesitas una cuenta gratuita de GitHub.
 
 **Planes de prueba:** los desarrolladores indican puntos que comprobar. Responde con un comentario, una línea por punto: `1.1 ok`, `1.1 bug lo que ocurrió` (en inglés) o `1.1 skip` (no se puede probar).
 
+**¿Usas la herramienta A.R.G.U.S.?** Puede enviar el informe ella misma, [así se hace](https://spock55000.github.io/stnh-reports/argus.html).
+
 GitHub te avisa por correo o con la campana cuando alguien responde.

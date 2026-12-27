@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import html
 
-TOOL = "https://github.com/Spock55000/STNH-Analysewerkzeug"
+import argus
+
 COPY = """document.getElementById("ai").addEventListener("click",async e=>{const b=e.currentTarget;try{const r=await fetch(b.dataset.file);if(!r.ok)throw 0;await navigator.clipboard.writeText(await r.text());b.innerHTML=tr("Copied")}catch{open(b.dataset.file)}})"""
 
 
@@ -39,4 +40,4 @@ def page(repo: str, T) -> str:
 <section><h2>{T("Change the status")}</h2><p>{T("Only with write access: write a comment under the report on GitHub, one line each. The label, the color and closing the report follow by themselves.")}</p><pre>Status: To be Fixed</pre><p>{T("<b>Fixed in</b> alone is enough for a solved report. Testers then answer with <b>works now</b> or <b>still there</b>.")}</p><pre>Fixed in: 7e555e79</pre></section>
 <section><h2>{T("Let testers check something")}</h2><p>{T("Write a test plan with single points. The page counts the results.")}</p><p><a href="{gh}/issues/new?template=test_plan.yml">{T("New test plan")}</a></p></section>
 <section><h2>{T("Your own tool")}</h2><p>{T("All data is open and is renewed with every change:")}</p><ul class="short"><li><a href="index.json">index.json</a>: {T("all reports with all fields")}</li><li><code>report/5.md</code>: {T("one report as text, with its number")}</li><li><a href="llms.txt">llms.txt</a>: {T("a short list for an AI")}</li><li><a href="feed.xml">feed.xml</a>: {T("new and solved reports for a feed reader")}</li></ul></section>
-<section><h2>{T("The analysis tool from Spock")}</h2><p>{T("It searches the mod, save games and logs for the cause of a bug and writes a report from it. It speaks English, German and Finnish.")}</p><p><a href="{TOOL}">STNH-Analysewerkzeug</a></p></section>'''
+<section>{argus.head("h2", "")}<p>{T("It searches the mod, save games and logs for the cause of a bug and writes a report from it. It speaks English, German and Finnish.")}</p><p>{T("Get a report from here as your own case, by its number or link.")}</p><p><a href="{argus.TOOL}">{T("Get A.R.G.U.S.")}</a> · <a href="argus.html">{T("Report from A.R.G.U.S.")}</a></p></section>'''

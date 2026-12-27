@@ -43,4 +43,6 @@ You need a free GitHub account. That is all.
 
 **Test plans:** the developers list points to check. Answer with a comment, one line per point: `1.1 ok`, `1.1 bug what happened` or `1.1 skip`.
 
+**You use the tool A.R.G.U.S.?** It can send the report itself, [here is how](https://spock55000.github.io/stnh-reports/argus.html).
+
 GitHub tells you by mail or in the bell icon when somebody answers.
