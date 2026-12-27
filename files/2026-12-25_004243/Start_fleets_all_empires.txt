@@ -1,0 +1,155 @@
+﻿Start fleets of all empires - Star Trek New Horizons
+Mod version 7e555e79, Stellaris v4.6.2, 1400+ map with borders, single player as Undine
+
+Counted from two savegames (not attached): 'Undine-start.sav' (2150.01.01) and 'Zwo Monate um.sav' (2150.03.04).
+Every ship carries its creation date in the savegame. All start ships were created on one of only two days, the same days for every empire:
+  2150.01.01  game start
+  2150.02.01  first monthly pulse (STH_onaction.7058 -> sth_start.26)
+After that no further start ships appear up to 2150.03.04.
+
+Sci = science ships, Con = construction ships, War = warships
+Warships that exist at game start are deleted by sth_start.26 on 2150.02.01 and replaced (sth_start.26, line 2493).
+Not counted: stations, starbases and army transports. Ships lost before 2150.03.04 cannot be seen.
+
+
+== Major powers (15) ==
+
+Empire                              1 Jan         1 Feb         2150.03.04    Remark
+                                    Sci Con War   Sci Con War   Sci Con War   
+--------------------------------------------------------------------------------------------------------------
+Borg Collective                       0   0   0     0   0   4     0   0   4   NO science and NO construction ship
+Cardassian Union                      0   0   0     0   0   4     0   0   4   NO science and NO construction ship
+Dominion                              0   0   0     0   0   4     0   0   4   NO science and NO construction ship
+Ferengi Alliance                      0   0   0     0   0   4     0   0   4   NO science and NO construction ship
+Hirogen Hunters                       0   0   0     0   0   4     0   0   4   NO science and NO construction ship
+Kazon Sects                           2   1   0     0   0   4     2   1   4   
+Klingon Empire                        0   0   0     0   0   4     0   0   4   NO science and NO construction ship
+Kobali Republic                       2   1   0     0   0   4     2   1   4   
+Lyran Star Empire                     2   1   0     0   0   4     2   1   4   
+Romulan Star Empire                   0   0   0     0   0   4     0   0   4   NO science and NO construction ship
+Son'a Command                         2   1   0     0   0   4     2   1   4   
+Tholian Assembly                      2   1   0     0   0   4     2   1   4   
+Turei Commonwealth                    2   1   0     0   0   4     2   1   4   
+Undine Vanguard                       1   1   0     0   0   4     1   1   4   human player, ships from sth_start.16
+United Earth                          2   1   0     0   0   3     2   1   3   Starfleet branch for AI empires: 3 instead of 4; plus 1 shuttlepod on 2150.02.21, not part of the start fleet
+
+== Significant powers (27) ==
+
+Empire                              1 Jan         1 Feb         2150.03.04    Remark
+                                    Sci Con War   Sci Con War   Sci Con War   
+--------------------------------------------------------------------------------------------------------------
+Andorian Empire                       2   1   0     2   1   3     4   2   3   
+B'omar Sovereignty                    2   1   0     2   1   3     4   2   3   
+Breen Confederacy                     2   1   0     2   1   3     4   2   3   
+Cravic Imperative                     2   1   0     2   1   3     4   2   3   
+Devore Imperium                       2   1   0     2   1   3     4   2   3   
+Gorn Hegemony                         2   1   0     2   1   3     4   2   3   
+Husnock Ascendency                    2   1   0     2   1   3     4   2   3   
+Kessok Heliolatry                     2   1   0     2   1   3     4   2   3   
+Krenim Imperium                       0   0   0     2   1   3     2   1   3   
+Kzinti Patriarchy                     2   1   0     2   1   3     4   2   3   
+Malon Sanctity                        2   1   0     2   1   3     4   2   3   
+Medusan Corporium                     2   1   0     2   1   3     4   2   3   
+Monean Maritime Sovereignty           2   1   0     2   1   3     4   2   3   
+Nyberrite Alliance                    2   1   0     2   1   3     4   2   3   
+Orion Trade Union                     2   1   0     2   1   3     4   2   3   
+Pralor Auxiliary                      2   1   0     2   1   3     4   2   3   
+Rakhari Third Imperium                2   1   0     2   1   3     4   2   3   
+Sheliak Corporate                     2   1   0     2   1   3     4   2   3   
+Suliban Cabal                         0   0   3     2   1   3     2   1   3   
+T'Rogoran Empire                      2   1   0     2   1   3     4   2   3   
+Talarian Republic                     2   1   0     2   1   3     4   2   3   
+Tellarite Technocracy                 2   1   0     2   1   3     4   2   3   
+Tzenkethi Coalition                   2   1   0     2   1   3     4   2   3   
+Vidiian Sodality                      2   1   0     2   1   3     4   2   3   
+Vulcan High Command                   1   0   0     2   1   3     3   1   3   
+Yaderan Union                         2   1   0     2   1   3     4   2   3   
+Zahl Technocracy                      2   1   0     2   1   3     4   2   3   
+
+== Medium empires (29) ==
+
+Empire                              1 Jan         1 Feb         2150.03.04    Remark
+                                    Sci Con War   Sci Con War   Sci Con War   
+--------------------------------------------------------------------------------------------------------------
+Antedean Shoals                       2   1   0     1   1   2     3   2   2   
+Argrathi Commonwealth                 2   1   0     1   1   2     3   2   2   
+Aurelian Parliaments                  1   0   0     1   1   2     2   1   2   
+Benzarian Commonwealth                2   1   0     1   1   2     3   2   2   
+Chelarian Sovereignty                 2   1   0     1   1   2     3   2   2   
+Deltan Union                          2   1   0     1   1   2     3   2   2   
+Dosi Confederacy                      2   1   0     1   1   2     3   2   2   
+Fen Domar States                      2   1   0     1   1   2     3   2   2   
+Flaxian Hegemony                      2   1   0     1   1   2     3   2   2   
+Haakonian Order                       2   1   0     1   1   2     3   2   2   
+Hazari Tuatara                        2   1   0     1   1   3     3   2   3   medium AND minor (static): both branches ran
+Holy Order of the Kinshaya            2   1   0     1   1   2     3   2   2   
+Hydran Kingdom                        2   1   0     1   1   2     3   2   2   
+Karemman Foundation                   2   1   0     1   1   2     3   2   2   
+Kraylor Sanctum                       2   1   0     1   1   2     3   2   2   
+Lyridian Diaspora                     2   1   0     1   1   2     3   2   2   
+Nausicaan Tribes                      2   1   0     1   1   2     3   2   2   
+Norcadian Harmony                     2   1   0     1   1   2     3   2   2   
+Oschean Hunters                       2   1   0     1   1   2     3   2   2   
+Rigellian Consortium                  2   1   0     1   1   2     3   2   2   
+Saurian League                        2   1   0     1   1   2     3   2   2   
+Sovereign Dynasties of Krios          2   1   0     1   1   2     3   2   2   
+Talaxian Commonality                  2   1   0     1   1   2     3   2   2   
+Tamarian Unity                        2   1   0     1   1   2     3   2   2   
+Trabe Alliance                        2   1   0     1   1   2     3   2   2   
+Trill Administration                  2   1   0     1   1   2     3   2   2   
+United Congress of Banea              2   1   0     1   1   2     3   2   2   
+Wadi Emirates                         2   1   0     1   1   2     3   2   2   
+Zakdornian Comity                     1   0   0     1   1   2     2   1   2   
+
+== Minor empires (24) ==
+
+Empire                              1 Jan         1 Feb         2150.03.04    Remark
+                                    Sci Con War   Sci Con War   Sci Con War   
+--------------------------------------------------------------------------------------------------------------
+Acamarian Sovereignty                 2   1   0     0   0   1     2   1   1   
+Antican Packs                         1   0   0     0   0   1     1   0   1   no construction ship
+Bajoran Second Republic               2   1   0     0   0   1     2   1   1   
+Betazoid Houses                       2   1   0     0   0   1     2   1   1   
+Bolian League                         2   1   0     0   0   1     2   1   1   
+Brunali Empire                        2   1   0     0   0   1     2   1   1   
+Bynar Domains                         2   1   0     0   0   1     2   1   1   
+Caitian Union                         2   1   0     0   0   1     2   1   1   
+Cheronite Commission                  2   1   0     0   0   1     2   1   1   
+Denobulan Unity                       1   0   0     0   0   1     1   0   1   no construction ship
+El-Aurian Auditorium                  2   1   0     0   0   1     2   1   1   
+Garidian Republic                     0   0   0     0   0   0     0   0   0   NO science and NO construction ship; NO warship
+Lissepian Parliaments                 2   1   0     0   0   1     2   1   1   
+Lurian Principality                   2   1   0     0   0   1     2   1   1   
+Morali States                         2   1   0     0   0   1     2   1   1   
+Pakled Clan Groups                    2   1   0     0   0   1     2   1   1   
+Selay Clutches                        2   1   0     0   0   1     2   1   1   
+Skrreean Republic                     1   0   0     0   0   1     1   0   1   no construction ship
+Teplan Union                          0   0   0     0   0   1     0   0   1   NO science and NO construction ship
+Tiburon Alliance                      1   0   0     0   0   1     1   0   1   no construction ship
+Valerian Freeholds                    2   1   0     0   0   1     2   1   1   
+Valtese Senate                        1   0   0     0   0   1     1   0   1   no construction ship
+Xepolite Guilds                       2   1   0     0   0   1     2   1   1   
+Yridian League                        2   1   0     0   0   1     2   1   1   
+
+== No tier (1) ==
+
+Empire                              1 Jan         1 Feb         2150.03.04    Remark
+                                    Sci Con War   Sci Con War   Sci Con War   
+--------------------------------------------------------------------------------------------------------------
+Andine                                0   0   0     0   0   0     0   0   0   NO science and NO construction ship; NO warship; country type sth_undine, not covered by sth_start.26
+
+== Sleeping giants (8) ==
+
+Empire                              1 Jan         1 Feb         2150.03.04    Remark
+                                    Sci Con War   Sci Con War   Sci Con War   
+--------------------------------------------------------------------------------------------------------------
+Cytherian Enlightenment               0   0  47     0   0  67     0   0  67   fleet is generated by size, no science or construction ship
+First Federation                      0   0  49     0   0  67     0   0  67   fleet is generated by size, no science or construction ship
+Hur'Q Stagnancy                       0   0  47     0   0  73     0   0  73   fleet is generated by size, no science or construction ship
+Iconian Empire                        0   0  46     0   0  64     0   0  64   fleet is generated by size, no science or construction ship
+Metron Consortium                     0   0  52     0   0  69     0   0  69   fleet is generated by size, no science or construction ship
+Qomar Planetary Alliance              0   0  49     0   0  68     0   0  68   fleet is generated by size, no science or construction ship
+Vau N'Akat Order                      0   0   0     0   0  15     0   0  15   fleet is generated by size, no science or construction ship
+Voth Theocracy                        0   0  49     0   0  68     0   0  68   fleet is generated by size, no science or construction ship
+
+The Xindi Council had 2 science and 1 construction ship on 2150.01.01 and no longer exists on 2150.03.04, so it is not listed.

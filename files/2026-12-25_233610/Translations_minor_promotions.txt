@@ -1,0 +1,23 @@
+# Corrected tooltip for sth_start.1001.k, matching the current code (sth_pulse.7). Only valid if the code stays as it is.
+# Made with AI and not proofread by a native speaker. Target file: localisation/<language>/STH_events_l_<language>.yml
+
+l_english:
+ sth_start.1001.k.tooltip:0 "Once more than 100 years have passed (40 years in the TNG era), an event will run every 10 years, which may randomly promote minor and medium empires."
+
+l_german:
+ sth_start.1001.k.tooltip:0 "Sobald mehr als 100 Jahre vergangen sind (in der TNG-Ära 40 Jahre), findet alle 10 Jahre ein Ereignis statt, das kleine und mittlere Reiche zufällig aufsteigen lassen kann."
+
+l_french:
+ sth_start.1001.k.tooltip:0 "Après plus de 100 ans de jeu (40 ans à l'ère TNG), un événement se déclenche tous les 10 ans et peut promouvoir au hasard des empires mineurs et moyens."
+
+l_polish:
+ sth_start.1001.k.tooltip:0 "Po ponad 100 latach gry (40 latach w erze TNG) co 10 lat uruchamia się wydarzenie, które może losowo awansować małe i średnie imperia."
+
+l_spanish:
+ sth_start.1001.k.tooltip:0 "Cuando hayan pasado más de 100 años (40 años en la era TNG), cada 10 años se producirá un evento que puede ascender al azar a imperios menores y medianos."
+
+l_braz_por:
+ sth_start.1001.k.tooltip:0 "Depois de mais de 100 anos de jogo (40 anos na era TNG), um evento ocorre a cada 10 anos e pode promover aleatoriamente impérios menores e médios."
+
+l_russian:
+ sth_start.1001.k.tooltip:0 "Когда пройдёт более 100 лет (40 лет в эпоху TNG), каждые 10 лет будет происходить событие, которое может случайным образом повысить малые и средние империи."

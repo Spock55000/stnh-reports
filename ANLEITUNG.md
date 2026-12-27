@@ -119,7 +119,7 @@ Weil der Lauf dabei selbst ins Repo schreibt, in Fork vor dem Ändern immer erst
 
 ## Ältere Berichte aus Discord einspielen
 
-**Actions → Import reports → Run workflow**. Die Zahl sagt, wie viele neue Berichte angelegt werden, `0` heißt alle. Doppelt wird nichts angelegt.
+**Actions → Import reports → Run workflow**. Die Zahl sagt, wie viele neue Berichte angelegt werden, `0` heißt alle. Doppelt wird nichts angelegt. Berichte, die auf GitHub noch „Open“ sind, bekommen dabei den Status aus `import/reports.json`. Ein Status, den schon jemand gesetzt hat, bleibt.
 
 ## Wenn die Seite nicht stimmt
 

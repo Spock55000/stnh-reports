@@ -241,12 +241,44 @@ class Import(unittest.TestCase):
     ROWS = [{"id": f"r{n}", "title": f"T{n}", "edition": "beta", "mod_version": "7e555e79", "tags": ["Bug", "Event"], "status": "open", "summary": "S", "problem": "P", "cause": "", "fix": "```\na <b>\n```",
              "reporter": "Spock", "date": "2026-12-24", "discord": "https://discord.com/channels/1/2", "files": ["files/x/list.csv"]} for n in range(3)]
 
+    class GitHub:
+        """Keeps the reports like GitHub does."""
+        def __init__(self):
+            self.rows = []
+
+        def create(self, data: dict) -> int:
+            self.rows.append({"number": len(self.rows) + 1, "state": "open", "user": {"login": "github-actions[bot]"}} | data | {"labels": [{"name": n} for n in data["labels"]]})
+            return len(self.rows)
+
+        def change(self, number: int, data: dict):
+            self.rows[number - 1] |= data | ({"labels": [{"name": n} for n in data["labels"]]} if "labels" in data else {})
+
+        def run(self, rows: list[dict], count: int) -> list[str]:
+            return imp.run(rows, count, "a/b", lambda: self.rows, self.create, self.change)
+
+        def status(self) -> list[tuple[str, str]]:
+            return [(build.label(i, "status"), i["state"]) for i in self.rows]
+
     def test_one_then_the_rest_and_never_twice(self):
-        made = []
-        there = lambda: made
-        self.assertEqual(imp.run(self.ROWS, 1, "a/b", there, made.append), ["r0"])
-        self.assertEqual(imp.run(self.ROWS, 0, "a/b", there, made.append), ["r1", "r2"])
-        self.assertEqual(imp.run(self.ROWS, 0, "a/b", there, made.append), [])
+        gh = self.GitHub()
+        self.assertEqual([gh.run(self.ROWS, n) for n in (1, 0, 0)], [["r0"], ["r1", "r2"], []])
+
+    def test_status_from_the_file(self):
+        gh = self.GitHub()
+        gh.run(self.ROWS, 0)
+        gh.change(2, {"labels": ["status: to be fixed", "tag: Bug"]})
+        rows = [r | {"status": s} for r, s in zip(self.ROWS, ("pending beta testing", "fixed", "fixed"))] + [self.ROWS[0] | {"id": "r3", "status": "fixed"}, self.ROWS[0] | {"id": "r4"}]
+        self.assertEqual(gh.run(rows, 0), ["r3", "r4"])
+        want = [("pending beta testing", "open"), ("to be fixed", "open"), ("fixed", "closed"), ("fixed", "closed"), ("open", "open")]      # what somebody has set on GitHub stays
+        self.assertEqual(gh.status(), want)
+        self.assertEqual([x["name"] for x in gh.rows[0]["labels"]], ["status: pending beta testing", "edition: beta", "tag: Bug", "tag: Event"])
+        gh.run(rows, 0)
+        self.assertEqual(gh.status(), want)
+
+    def test_facts_reach_the_page(self):
+        body = imp.body(self.ROWS[0] | {"facts": {"Stellaris version": "4.6.2", "Map": "3K Map"}}, "a/b")
+        r = build.report({"number": 1, "title": "[Bug] T", "state": "open", "created_at": "2026-12-25T1", "updated_at": "2026-12-25T1", "html_url": "https://github.com/a/b", "user": {"login": "github-actions[bot]"}, "body": body})
+        self.assertEqual((r["game_version"], r["map"], r["summary"]), ("4.6.2", "3K Map", "S"))
 
     def test_imported_report_reads_back(self):
         i = {"number": 1, "title": "[Bug] T", "state": "open", "created_at": "2026-12-25T1", "updated_at": "2026-12-25T1", "html_url": "https://github.com/a/b", "labels": [{"name": "status: open"}, {"name": "tag: Bug"}, {"name": "tag: Event"}]}
