@@ -263,6 +263,17 @@ class Import(unittest.TestCase):
         gh = self.GitHub()
         self.assertEqual([gh.run(self.ROWS, n) for n in (1, 0, 0)], [["r0"], ["r1", "r2"], []])
 
+    def test_already_reported_by_the_tool(self):
+        """The tool sends no mark, only the link to the post. Reports from the file may share a link."""
+        rows = [r | {"discord": f"https://discord.com/channels/1/{n}"} for n, r in enumerate(self.ROWS)]
+        for text in ("### Problem\n\nP\n\n### Discord\n\nhttps://discord.com/channels/1/1", "### Discord\r\n\r\nhttps://discord.com/channels/1/1\r\n\r\n### Problem\r\n\r\nP"):
+            gh = self.GitHub()
+            gh.create({"title": "T1", "body": text, "labels": []})
+            self.assertEqual([gh.run(rows, 0), gh.run(rows, 0)], [["r0", "r2"], []])
+        gh = self.GitHub()
+        gh.create({"title": "T", "body": "### Problem\n\nlike https://discord.com/channels/1/1", "labels": []})      # only mentioned
+        self.assertEqual(gh.run(rows, 0), ["r0", "r1", "r2"])
+
     def test_status_from_the_file(self):
         gh = self.GitHub()
         gh.run(self.ROWS, 0)

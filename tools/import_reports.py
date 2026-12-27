@@ -13,6 +13,7 @@ from pathlib import Path
 from build import DONE, label
 
 MARK = re.compile(r"<!-- report (\S+) -->")
+POST = re.compile(r"^### +Discord[ \t]*\r?\n\s*(https://discord\.com/channels/[\d/]+)[ \t]*\r?$", re.M)      # the tool sends this field too, but no mark
 
 
 def body(r: dict, repo: str) -> str:
@@ -34,13 +35,15 @@ def closing(status: str) -> dict:
 
 def run(rows: list[dict], count: int, repo: str, list_issues, create, change) -> list[str]:
     """count: at most this many new reports, 0 = all. create(data) returns the number, change(number, data) changes a report."""
-    there = {m[1]: i for i in list_issues() if (m := MARK.search(i.get("body") or ""))}
+    issues = list_issues()
+    there = {m[1]: i for i in issues if (m := MARK.search(i.get("body") or ""))}
+    posts = {m[1].rstrip("/") for i in issues if not MARK.search(i.get("body") or "") and (m := POST.search(i.get("body") or ""))}
     for r in rows:
         i = there.get(r["id"])
         if i and i["state"] == "open" and i["user"]["login"] == "github-actions[bot]" and label(i, "status") in ("", "open") and r["status"] != "open":
             names = [x["name"] for x in i["labels"] if not x["name"].startswith("status: ")]
             change(i["number"], {"labels": [f"status: {r['status']}", *names], **closing(r["status"])})
-    todo = [r for r in rows if r["id"] not in there]
+    todo = [r for r in rows if r["id"] not in there and r["discord"].rstrip("/") not in posts]
     todo = todo[:count] if count else todo
     for r in todo:
         number = create({"title": f"[Bug] {r['title']}", "body": body(r, repo), "labels": [f"status: {r['status']}", f"edition: {r['edition']}", *(f"tag: {t}" for t in r["tags"])]})
