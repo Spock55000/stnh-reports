@@ -114,6 +114,8 @@
  "The new file is larger than 25 MB, GitHub does not take it. Please choose fewer files.": "Новый файл больше 25 МБ, GitHub его не примет. Выберите меньше файлов.",
  "Done.": "Готово.",
  "Store": "Магазин",
+ "Graphics card": "Видеокарта",
+ "RAM": "Оперативная память",
  "Most urgent": "Самые срочные",
  "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Только открытые сообщения. Учитываются вылеты, 👍, <b>still there</b> (всё ещё есть), заметки и возраст. Сообщения, которые уже в работе, стоят в конце.",
  "Text for Discord": "Текст для Discord",

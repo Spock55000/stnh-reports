@@ -62,7 +62,10 @@ function start() {
     if (form.version.selectedIndex < 0) form.version.selectedIndex = 0;      // this version is not in the list any more
     if (!form.kind.value) form.kind.value = "bug";
   } catch {}
-  form.addEventListener("input", () => { show(); keep() });
+  form.addEventListener("input", e => {
+    if (e.target === crash && crash.checked) form.querySelector("details").open = true;      // a crash needs the system, the graphics card and the RAM
+    show(); keep();
+  });
   addEventListener("spoken", show);
   $("clear").addEventListener("click", () => { form.reset(); $("miss").hidden = true; for (const e of form.querySelectorAll(".wrong")) e.classList.remove("wrong"); show(); keep() });
   form.addEventListener("submit", async e => {

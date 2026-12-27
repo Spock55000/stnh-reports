@@ -114,6 +114,8 @@
  "The new file is larger than 25 MB, GitHub does not take it. Please choose fewer files.": "Le nouveau fichier dépasse 25 Mo, GitHub ne l'accepte pas. Choisissez moins de fichiers.",
  "Done.": "Terminé.",
  "Store": "Boutique",
+ "Graphics card": "Carte graphique",
+ "RAM": "Mémoire vive (RAM)",
  "Most urgent": "Les plus urgents",
  "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Uniquement les rapports ouverts. Comptent les plantages, les 👍, <b>still there</b> (toujours là), les notes et l'ancienneté. Les rapports déjà en cours sont à la fin.",
  "Text for Discord": "Texte pour Discord",

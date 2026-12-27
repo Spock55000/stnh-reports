@@ -112,7 +112,7 @@ def kind_of(issue: dict) -> str:
 
 
 FIELDS = (("summary", "Summary"), ("problem", "Problem"), ("now", "Now"), ("idea", "Suggestion"), ("why", "Why"), ("cause", "Cause"), ("fix", "Suggested fix"), ("images", "Screenshots"))
-FACTS = (("where", "What / Where"), ("mode", "Game mode"), ("os", "OS"), ("store", "Store"), ("map", "Map"), ("empire", "Empire"), ("year", "Year"), ("recent_action", "Recent action"), ("recent_event", "Recent event"),
+FACTS = (("where", "What / Where"), ("mode", "Game mode"), ("os", "OS"), ("store", "Store"), ("gpu", "Graphics card"), ("ram", "RAM"), ("map", "Map"), ("empire", "Empire"), ("year", "Year"), ("recent_action", "Recent action"), ("recent_event", "Recent event"),
          ("save", "Save game"), ("save_start", "Mod version at the start of the save game"))
 
 

@@ -220,6 +220,14 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
     def test_empty_fields(self):
         self.assertEqual(build.sections("### Save game\n\nNone\n\n### Cause\n\n_No response_\n\n### Map\n\n3K"), {"map": "3K"})
 
+    def test_graphics_card_and_ram(self):
+        page = (self.out / "report/2.html").read_text(encoding="utf-8")
+        for name, value in (("Graphics card", "NVIDIA GeForce RTX 4070, driver 566.14"), ("RAM", "32 GB")):
+            self.assertIn(f'data-t="{name}"', page)
+            self.assertIn(value, page)
+            self.assertIn(value, (self.out / "report/2.md").read_text(encoding="utf-8"))
+            self.assertIn(f'name="{name}"', (self.out / "new.html").read_text(encoding="utf-8"))
+
     def test_closed_is_not_open(self):
         i = {"number": 9, "title": "x", "state": "closed", "state_reason": "not_planned", "created_at": "2026-01-01T", "updated_at": "2026-01-01T", "html_url": "https://github.com/a/b", "body": None}
         self.assertEqual(build.report(i)["status"], "rejected")
