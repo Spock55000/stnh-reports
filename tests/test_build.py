@@ -196,8 +196,13 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
             need |= {html.unescape(x) for x in re.findall(r' data-t[tp]?="([^"]*)"', f.read_text(encoding="utf-8"))}
         need = {x for x in need | need_js if x not in ("All: ", "")}
         files = sorted((build.ROOT / "lang").glob("*.json"))
-        self.assertEqual(len(files), 6)
         self.assertEqual({f.stem for f in (self.out / "flags").glob("*.svg")}, {f.stem for f in files} | {"en"})
+        jokes = [f for f in files if "_egg" in json.loads(f.read_text(encoding="utf-8"))]
+        self.assertEqual([f.stem for f in jokes], ["tlh", "vul"])
+        for f in jokes:
+            self.assertEqual(set(json.loads(f.read_text(encoding="utf-8"))) - need, {"_egg"}, f.name)
+        files = [f for f in files if f not in jokes]
+        self.assertEqual(len(files), 9)
         for f in files:
             words = json.loads(f.read_text(encoding="utf-8"))
             self.assertEqual((need - set(words), set(words) - need), (set(), set()), f.name)
@@ -206,6 +211,7 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
                 self.assertEqual(marks, re.findall(r"<[^>]*>", v)[:max(4, len(marks))], (f.name, k))
             guide = (build.ROOT / "howto" / f"{f.stem}.md").read_text(encoding="utf-8")
             english = (build.ROOT / "HOWTO.md").read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r"\((\w+)\.md\)|\(\.\./(HOWTO)\.md\)", guide), re.findall(r"\((\w+)\.md\)|\(\.\./(HOWTO)\.md\)", english.replace("](howto/", "](").replace("English ·", "[English](../HOWTO.md) ·").replace(f"({f.stem}.md)", "")), f.name)
             for part in (r"^\|", r"^\d\.", r"^   - ", r"^## "):
                 self.assertEqual(len(re.findall(part, guide, re.M)), len(re.findall(part, english, re.M)), (f.name, part))
             for token in re.findall(r"`[^`]+`", english) + re.findall(r"\(https://[^)]+\)", english):

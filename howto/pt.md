@@ -1,6 +1,6 @@
 # Como relatar um bug
 
-[English](../HOWTO.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · Português (Brasil) · [Polski](pl.md) · [Русский](ru.md)
+[English](../HOWTO.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · Português (Brasil) · [Polski](pl.md) · [Русский](ru.md) · [Suomi](fi.md) · [Cymraeg](cy.md)
 
 *Traduzido com IA, sem revisão de um falante nativo.*
 

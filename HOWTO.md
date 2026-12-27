@@ -1,6 +1,6 @@
 # How to report a bug
 
-English · [Deutsch](howto/de.md) · [Français](howto/fr.md) · [Español](howto/es.md) · [Português (Brasil)](howto/pt.md) · [Polski](howto/pl.md) · [Русский](howto/ru.md)
+English · [Deutsch](howto/de.md) · [Français](howto/fr.md) · [Español](howto/es.md) · [Italiano](howto/it.md) · [Português (Brasil)](howto/pt.md) · [Polski](howto/pl.md) · [Русский](howto/ru.md) · [Suomi](howto/fi.md) · [Cymraeg](howto/cy.md)
 
 You need a free GitHub account. That is all.
 

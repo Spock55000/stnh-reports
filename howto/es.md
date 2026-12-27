@@ -1,6 +1,6 @@
 # Cómo informar de un error
 
-[English](../HOWTO.md) · [Deutsch](de.md) · [Français](fr.md) · Español · [Português (Brasil)](pt.md) · [Polski](pl.md) · [Русский](ru.md)
+[English](../HOWTO.md) · [Deutsch](de.md) · [Français](fr.md) · Español · [Italiano](it.md) · [Português (Brasil)](pt.md) · [Polski](pl.md) · [Русский](ru.md) · [Suomi](fi.md) · [Cymraeg](cy.md)
 
 *Traducido con IA, sin revisión de un hablante nativo.*
 

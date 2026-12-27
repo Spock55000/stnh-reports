@@ -45,7 +45,7 @@ Fixed in: 7e555e79
 
 ## Sprachen
 
-Die Seite gibt es in sieben Sprachen: Englisch, Deutsch, Französisch, Spanisch, Portugiesisch (Brasilien), Polnisch und Russisch. Sie richtet sich nach dem Browser, oben kann man umschalten. Status, Tags, Formular und Berichte bleiben Englisch, damit alle dasselbe lesen. Die Anleitungen für Tester liegen in `howto`, die Wörter der Seite in `lang`. **Alles ist mit KI übersetzt und nicht von Muttersprachlern geprüft.**
+Die Seite gibt es in zehn Sprachen: Englisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Polnisch, Russisch, Finnisch und Walisisch. Sie richtet sich nach dem Browser, oben kann man umschalten. Status, Tags, Formular und Berichte bleiben Englisch, damit alle dasselbe lesen. Die Anleitungen für Tester liegen in `howto`, die Wörter der Seite in `lang`. **Alles ist mit KI übersetzt und nicht von Muttersprachlern geprüft.** Dazu kommen zwei Scherzsprachen: Wer in der Suche `Qapla'` tippt, bekommt Klingonisch, mit `Kaiidth` oder `LLAP` Vulkanisch. Danach stehen sie im Sprachmenü. Beide kennen nur einige Wörter, der Rest bleibt Englisch.
 
 ## Notizen
 

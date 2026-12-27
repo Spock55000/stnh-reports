@@ -1,6 +1,6 @@
 # Jak zgłosić błąd
 
-[English](../HOWTO.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Português (Brasil)](pt.md) · Polski · [Русский](ru.md)
+[English](../HOWTO.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português (Brasil)](pt.md) · Polski · [Русский](ru.md) · [Suomi](fi.md) · [Cymraeg](cy.md)
 
 *Przetłumaczone przez AI, niesprawdzone przez rodzimego użytkownika języka.*
 

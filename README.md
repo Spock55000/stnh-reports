@@ -29,7 +29,7 @@ Every report is an issue. Labels carry status, tags and kind. Edition and versio
 - `tools/remind.py` (workflow *Remind*) reminds once if a question or a retest gets no answer for two weeks.
 - `tools/build.py` (workflow *Build overview*) rebuilds the page after every change.
 
-The page and the guide exist in seven languages. `lang/*.json` holds the words of the page, `howto/*.md` the guides. A new language needs one file in each folder. The translations were made with AI and not checked by native speakers, corrections are welcome. Reports, status and tags stay English.
+The page and the guide exist in ten languages. `lang/*.json` holds the words of the page, `howto/*.md` the guides. A new language needs one file in each folder and its flag as `lang/*.svg`. Files with `_egg` are jokes with few words. The translations were made with AI and not checked by native speakers, corrections are welcome. Reports, status and tags stay English.
 
 Nothing has dependencies.
 

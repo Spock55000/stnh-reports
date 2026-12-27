@@ -1,6 +1,6 @@
 # Как сообщить об ошибке
 
-[English](../HOWTO.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Português (Brasil)](pt.md) · [Polski](pl.md) · Русский
+[English](../HOWTO.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Italiano](it.md) · [Português (Brasil)](pt.md) · [Polski](pl.md) · Русский · [Suomi](fi.md) · [Cymraeg](cy.md)
 
 *Переведено ИИ, не проверено носителем языка.*
 
