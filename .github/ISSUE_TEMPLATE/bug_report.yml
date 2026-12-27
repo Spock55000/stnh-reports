@@ -62,6 +62,12 @@ body:
       description: Where is your Stellaris from?
       options: [Steam, GOG, Microsoft Store / Game Pass, other]
   - type: input
+    id: gpu
+    attributes: {label: Graphics card, description: "For crashes and graphics bugs, with the driver if you know it.", placeholder: "e.g. NVIDIA GeForce RTX 4070, driver 566.14"}
+  - type: input
+    id: ram
+    attributes: {label: RAM, placeholder: "e.g. 32 GB"}
+  - type: input
     id: map
     attributes: {label: Map, placeholder: "e.g. 1400+ Map, 3K Map"}
   - type: input
