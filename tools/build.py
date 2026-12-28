@@ -15,6 +15,7 @@ from pathlib import Path
 import argus
 import dev
 import form
+import howto
 import plans
 import stats
 
@@ -250,7 +251,7 @@ addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("theme"
 # English is in the page. lang.js holds the other languages, the script puts them in. Only our own words are marked with T, never the text of a user
 LANG_SCRIPT = """const LG=window.STNH_LANG||{},pick=x=>x&&(x==="en"||LG[x])?x:"";let lang="en";try{lang=pick(localStorage.getItem("lang"))||(navigator.languages||[navigator.language]).map(x=>pick(x.slice(0,2).toLowerCase())).find(Boolean)||"en"}catch{}
 const tr=s=>(LG[lang]||{})[s]||s;function speak(){document.documentElement.lang=lang==="vul"?"en":lang;for(const e of document.querySelectorAll("[data-t]"))e.innerHTML=tr(e.dataset.t);for(const e of document.querySelectorAll("[data-tt]"))e.title=tr(e.dataset.tt);for(const e of document.querySelectorAll("[data-tp]"))e.placeholder=tr(e.dataset.tp);
-const h=document.getElementById("howto");h.href=lang==="en"||LG[lang]._egg?h.dataset.en:h.dataset.other.replace("LANG",lang);dispatchEvent(new Event("spoken"))}
+dispatchEvent(new Event("spoken"))}
 addEventListener("DOMContentLoaded",()=>{const s=document.getElementById("lang"),up=s.dataset.up,b=s.querySelector("summary"),found=()=>{try{return(localStorage.getItem("eggs")||"").split(" ")}catch{return[]}},show=x=>`<img src="${up}flags/${x}.svg" alt="">${x==="en"?"English":LG[x]._name}`;
 const set=()=>{const eggs=[lang,...found()];s.querySelector("div").innerHTML=["en",...Object.keys(LG).filter(x=>!LG[x]._egg),...Object.keys(LG).filter(x=>LG[x]._egg&&eggs.includes(x))].map(x=>`<button type="button" lang="${x}">${show(x)}</button>`).join("");b.innerHTML=show(lang);for(const o of s.querySelectorAll("button"))o.lang===lang?o.setAttribute("aria-current","true"):o.removeAttribute("aria-current")};
 const choose=x=>{lang=x;try{localStorage.setItem("lang",x)}catch{}set();speak()};
@@ -277,7 +278,7 @@ def shell(title: str, body: str, repo: str, up: str = "", path: str = "", about:
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{head}<link rel="icon" href="{up}icon.svg" type="image/svg+xml"><script src="{up}lang.js?v={NOW}"></script><script>{LANG_SCRIPT};{THEME}</script>'
             f'<link rel="stylesheet" href="{up}style.css?v={NOW}"><link rel="alternate" type="application/atom+xml" title="STNH Reports" href="{up}feed.xml"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a><a class="go" href="{up}new.html">{T("New report")}</a>'
-            f'<nav><a href="{up}index.html">{T("All reports")}</a><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#kind=bug&amp;sort=urgent">{T("Most urgent bugs")}</a><a href="{up}versions.html"{" aria-current=" + chr(34) + "page" + chr(34) if path == "versions.html" else ""}>{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}developers.html#comments">{T("What you can write in a comment")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}argus.html">A.R.G.U.S.</a><a href="{up}developers.html">{T("For developers")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a><a href="{up}changes.html">{T("Version")} {CHANGES[0]["version"]}</a></footer></body></html>')
+            f'<nav><a href="{up}index.html">{T("All reports")}</a><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#kind=bug&amp;sort=urgent">{T("Most urgent bugs")}</a><a href="{up}versions.html"{" aria-current=" + chr(34) + "page" + chr(34) if path == "versions.html" else ""}>{T("Versions")}</a><a href="{up}howto.html"{" aria-current=" + chr(34) + "page" + chr(34) if path == "howto.html" else ""}>{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}developers.html#comments">{T("What you can write in a comment")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}argus.html">A.R.G.U.S.</a><a href="{up}developers.html">{T("For developers")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a><a href="{up}changes.html">{T("Version")} {CHANGES[0]["version"]}</a></footer></body></html>')
 
 
 css = lambda light: light.replace(" ", "-")
@@ -340,6 +341,15 @@ def index(rows: list[dict], repo: str, built: str = "") -> str:
 <div class="line"><p class="mut" id="count" aria-live="polite">Reports: {len(rows)}</p><button class="plain" id="reset" type="button" hidden>{T("Reset filters")}</button><select id="sort" aria-label="Sort">{"".join(T(t, "option").replace("<option", f'<option value="{v}"', 1) for v, t in (("number", "Newest first"), ("updated", "Last changed"), ("too", "Most 👍"), ("comments", "Most notes"), ("urgent", "Most urgent")))}</select></div>
 <p class="mut" id="why" hidden>{T("Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.")}</p>
 <div id="list" data-built="{built}">{items}</div><script>{SCRIPT}</script>''', repo)
+
+
+def howto_page(rows: list[dict], repo: str) -> str:
+    def status(show: str) -> tuple[str, str]:
+        name, x = next((n, x) for n, x in STATUS.items() if x["show"] == show)
+        there = [r for r in rows if r["status"] == name and r["kind"] == "bug"]
+        example = f'<a href="report/{there[0]["number"]}.html">#{there[0]["number"]} {html.escape(there[0]["title"])}</a> · <a href="index.html#status={name.replace(" ", "+")}">{T("Show all")}</a>' if there else f'<span class="mut">{T("No report has this status right now.")}</span>'
+        return f'<span class="tag light l-{css(x["light"])}">{SYMBOL[x["light"]]} {html.escape(show)}</span>', example
+    return shell("How to report · STNH Reports", howto.page(ROOT, list(LANGUAGES), site(repo), status), repo, path="howto.html", about="How to report a bug, and what the colours mean")
 
 
 def link(r: dict, up: str = "") -> str:
@@ -440,7 +450,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "flags").mkdir(exist_ok=True)
     for f in (ROOT / "lang").glob("*.svg"):
         (out / "flags" / f.name).write_bytes(f.read_bytes())
-    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS, argus.CSS, dev.CSS)), encoding="utf-8")
+    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS, argus.CSS, dev.CSS, howto.CSS)), encoding="utf-8")
     (out / "index.html").write_text(index(rows, repo, built), encoding="utf-8")
     (out / "files.html").write_text(files_page(repo), encoding="utf-8")
     (out / "files.js").write_text((ROOT / "tools/files.js").read_text(encoding="utf-8"), encoding="utf-8")
@@ -450,6 +460,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "new.html").write_text(shell("New report · STNH Reports", form.page(versions, repo, T, TAGS, ROOT, offered, NOW), repo, path="new.html", about="Report a bug or make a suggestion"), encoding="utf-8")
     (out / "new.js").write_text((ROOT / "tools/new.js").read_text(encoding="utf-8"), encoding="utf-8")
     (out / "developers.html").write_text(shell("For developers · STNH Reports", dev.page(repo, T, [(x["show"], css(x["light"]), x["description"]) for x in STATUS.values()], (versions.get("beta") or ["7e555e79"])[0]), repo, path="developers.html", about="How to find reports, take them along and answer them"), encoding="utf-8")
+    (out / "howto.html").write_text(howto_page(rows, repo), encoding="utf-8")
     (out / "changes.html").write_text(changes_page(repo), encoding="utf-8")
     (out / "argus.html").write_text(shell("A.R.G.U.S. · STNH Reports", argus.page(T), repo, path="argus.html", about="How to report a bug straight from the tool A.R.G.U.S.", image=site(repo) + "argus.png"), encoding="utf-8")
     (out / "stats.html").write_text(shell("Numbers and thanks · STNH Reports", stats.page(rows, T), repo, path="stats.html", about="Numbers and thanks"), encoding="utf-8")

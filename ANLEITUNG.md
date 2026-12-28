@@ -8,8 +8,8 @@
 
 ## Neuer Bericht
 
-Wie jemand meldet, steht in [HOWTO.md](HOWTO.md). Diesen Link kannst du Testern schicken:
-`https://github.com/Spock55000/stnh-reports/blob/main/HOWTO.md`
+Wie jemand meldet, steht auf der Seite [How to report](https://spock55000.github.io/stnh-reports/howto.html). Sie entsteht aus [HOWTO.md](HOWTO.md) und den Dateien in `howto`. Diesen Link kannst du Testern schicken:
+`https://spock55000.github.io/stnh-reports/howto.html`
 
 ## Ampel und Status
 

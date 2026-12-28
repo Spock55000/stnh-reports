@@ -187,6 +187,17 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
             left = set(re.findall(r"label: ([^,}\n]+)", text)) - names
             self.assertEqual(left - {"Mod version", "Other Stellaris version", "Screenshots", "Attachments", "Mod version at the start of the save game"}, set(), f)
 
+    def test_guide_is_a_page(self):
+        text = (self.out / "howto.html").read_text(encoding="utf-8")
+        parts = text.split('<div class="how" lang="')[1:]
+        self.assertEqual([p[:2] for p in parts], ["en", *build.LANGUAGES])
+        for p in parts:
+            p = p.split("</div>")[0]
+            self.assertEqual([p.count(f"<{t}>") - p.count(f"</{t}>") for t in ("section", "table", "ol", "ul", "tr")], [0] * 5)
+            self.assertEqual((p.count('class="tag light'), p.count("<h2>"), re.findall(r"\*\*|\]\(|\||`|\.md", re.sub("<[^>]+>", "", p))), (len(build.STATUS), 1, []))
+        for f in self.out.rglob("*.html"):
+            self.assertNotIn("HOWTO.md", f.read_text(encoding="utf-8"), f.name)
+
     def test_list_of_comments_is_understood(self):
         """Every line on the page is one that triage.py or the page knows."""
         page = (self.out / "developers.html").read_text(encoding="utf-8")

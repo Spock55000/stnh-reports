@@ -3,7 +3,7 @@
 Bug reports and suggestions for the Stellaris mod **Star Trek New Horizons**, collected as GitHub issues, with a readable overview page.
 It covers the **release** and the **beta**; the page can be filtered by edition.
 
-- **How it works for testers:** [HOWTO.md](HOWTO.md), auf Deutsch für Betreuer: [ANLEITUNG.md](ANLEITUNG.md)
+- **How it works for testers:** [How to report](https://spock55000.github.io/stnh-reports/howto.html), made from [HOWTO.md](HOWTO.md), auf Deutsch für Betreuer: [ANLEITUNG.md](ANLEITUNG.md)
 - **Report a bug:** *Issues* → *New issue* → *Bug report* or *Suggestion*
 - **Read reports:** the overview page (Settings → Pages shows its address)
 - **Questions and answers about this repository:** [convo](convo/README.md)
