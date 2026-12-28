@@ -162,7 +162,7 @@ def report(issue: dict) -> dict:
     pick = lambda value, other: s.get(other, "") if value.lower() in ("", "other") else value
     kind, way = kind_of(issue), history(issue)
     return {"number": issue["number"], "title": re.sub(r"^\[(?:Bug|Suggestion|Test plan)\]", "", issue["title"], flags=re.I).strip(), "kind": kind,
-            "status": status, "light": STATUS[status]["light"], "tags": [x["name"][5:] for x in issue.get("labels", []) if x["name"].startswith("tag: ")] or tags_in(issue.get("body") or ""),
+            "status": status, "light": STATUS[status]["light"], "tags": [t for t in [x["name"][5:] for x in issue.get("labels", []) if x["name"].startswith("tag: ")] or tags_in(issue.get("body") or "") if (kind, t) != ("suggestion", "Bug")],
             "edition": edition if edition in EDITION else "", "mod_version": pick(version, "other mod version")[:60], "game_version": pick(s.get("stellaris version", ""), "other stellaris version")[:30],
             "fixed_in": s.get("fixed in", "")[:60] if status in (*TO_TEST, PARTLY, TESTER) else "", "closed": (issue.get("closed_at") or "")[:10] if closed else "",
             "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "bot": bot, "at": [issue["created_at"], issue["updated_at"]], "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],

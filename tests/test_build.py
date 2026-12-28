@@ -423,14 +423,40 @@ class Triage(unittest.TestCase):
         self.assertEqual((bot.add, bot.remove), ([], []))
 
     def test_kind_from_a_comment(self):
-        bug, idea = self.issue("status: open", "tag: Bug"), self.issue("status: open", "tag: Bug", "kind: suggestion", title="[Suggestion] T")
-        self.assertEqual(self.comment("Kind: Suggestion", bug), (["kind: suggestion"], [], {"title": "[Suggestion] T"}))       # the status stays
-        self.assertEqual(self.comment("**kind:** bug", idea), ([], ["kind: suggestion"], {"title": "[Bug] T"}))
-        self.assertEqual(self.comment("Kind: Bug", self.issue("status: open", title="[suggestion]T")), ([], [], {"title": "[Bug] T"}))      # only the title said so
-        self.assertEqual(self.comment("Kind: Suggestion\nStatus: To be Fixed", bug), (["kind: suggestion", "status: to be fixed"], ["status: open"], {"title": "[Suggestion] T"}))
+        bug, idea = self.issue("status: open", "tag: Bug", "tag: Event"), self.issue("status: open", "tag: Event", "kind: suggestion", title="[Suggestion] T")
+        self.assertEqual(self.comment("Kind: Suggestion", bug), (["kind: suggestion"], ["tag: Bug"], {"title": "[Suggestion] T"}))       # the status stays
+        self.assertEqual(self.comment("**kind:** bug", idea), (["tag: Bug"], ["kind: suggestion"], {"title": "[Bug] T"}))
+        self.assertEqual(self.comment("Kind: Bug", self.issue("status: open", title="[suggestion]T")), (["tag: Bug"], [], {"title": "[Bug] T"}))      # only the title said so
+        self.assertEqual(self.comment("Kind: Suggestion\nStatus: To be Fixed", bug), (["kind: suggestion", "status: to be fixed"], ["status: open", "tag: Bug"], {"title": "[Suggestion] T"}))
         for text, i, trusted in (("Kind: Suggestion", bug, False), ("Kind: Bug", bug, True), ("Kind: Suggestion", idea, True), ("Kind: Test plan", bug, True),
                                  ("Kind: Bug", self.issue("status: open", "kind: test plan", title="[Test plan] T"), True), ("```\nKind: Suggestion\n```", bug, True)):
             self.assertEqual(self.plan("created", i, trusted, name="issue_comment", comment={"user": {"login": "Boss"}, "body": text}), ([], [], {}), text)
+
+    def test_suggestion_or_bug_by_hand(self):
+        both, i = ("status: open", "tag: Bug", "tag: Event", "kind: suggestion"), self.issue
+        late = {"created_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-02T10:00:00Z"}
+
+        def label(action, name, issue, times=late):
+            c = triage.plan("issues", {"action": action, "label": {"name": name}, "issue": times}, issue, True, lambda: "")
+            return sorted(c.add), sorted(c.remove), c.patch
+
+        self.assertEqual(label("labeled", "kind: suggestion", i(*both)), ([], ["tag: Bug"], {"title": "[Suggestion] T"}))
+        self.assertEqual(label("labeled", "tag: Bug", i(*both, title="[Suggestion] T")), ([], ["kind: suggestion"], {"title": "[Bug] T"}))
+        for title, patch in (("[Suggestion] T", {"title": "[Bug] T"}), ("[Bug] T", {})):
+            self.assertEqual(label("unlabeled", "kind: suggestion", i("status: open", "tag: Event", title=title)), (["tag: Bug"], [], patch))
+        new = {"created_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-01T10:00:02Z"}                            # created with both labels
+        self.assertEqual(label("labeled", "tag: Bug", i(*both, title="[Suggestion] T"), times=new), ([], ["tag: Bug"], {}))
+        self.assertEqual(label("labeled", "tag: Event", i("status: open", "tag: Bug", "tag: Event")), ([], [], {}))
+
+    def test_suggestion_never_gets_the_tag_bug_from_its_text(self):
+        body = "### Tags\n\nBug, Event\n\n### Summary\n\nS"
+        i = self.issue("status: open", "kind: suggestion", title="[Suggestion] T", body=body)
+        self.assertEqual(self.plan("edited", i, changes={"body": {"from": "S"}}), (["tag: Event"], [], {}))
+        self.assertEqual(self.plan("opened", self.issue(title="[Suggestion] T", body=body))[0], ["kind: suggestion", "status: open", "tag: Event"])
+        old = self.issue("status: open", "kind: suggestion", "tag: Bug", title="[Suggestion] T", body="### Tags\n\nBug")
+        self.assertEqual(self.comment("Kind: Suggestion", old), ([], ["tag: Bug"], {}))                               # from before this rule
+        for x in (old, old | {"labels": old["labels"][:2]}):
+            self.assertEqual(build.report(x | {"created_at": "2026-12-01T1", "updated_at": "2026-12-01T1", "html_url": ""})["tags"], [])
 
     def test_answers_stay_when_a_tester_takes_it_back(self):
         say = lambda who, text, at: {"user": {"login": who}, "body": text, "created_at": at}

@@ -9,6 +9,7 @@
       Fixed in: 7e555e79
       Kind: Suggestion          (or Bug. Changes the label and the start of the title)
 
+  A suggestion never has the tag Bug, and a bug has it. That is also so if somebody sets the labels by hand: the last one counts.
   If the reporter answers a question, the report goes back to “seen”.
   Anybody can say “works now” to a fix that waits for a test: the report becomes “tester says fixed” and stays open. “still there” takes that back.
   Both in one comment, for example for two maps: “partly fixed”. After that only the team changes the status, nobody else knows if every case was tested.
@@ -28,6 +29,7 @@ from datetime import datetime
 from build import AGAIN, CRASH, DONE, PARTLY, SIMILAR, STATUS, TESTER, fetch, fetch_pages, kind_of, label, report, similar, site, status_name, tags_in
 
 COMMAND = re.compile(r"^[ \t]*\**(status|fixed in|kind)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
+BUG, SUGGESTION = "tag: Bug", "kind: suggestion"
 FIXED_IN = re.compile(r"^### +Fixed in[ \t]*\n.*?(?=^### |\Z)", re.I | re.M | re.S)
 
 
@@ -36,6 +38,11 @@ class Change:
     add: list[str] = field(default_factory=list)
     remove: list[str] = field(default_factory=list)
     patch: dict = field(default_factory=dict)                # state, state_reason, body
+
+
+def at_once(a: str, b: str) -> bool:
+    sec = lambda t: datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ")
+    return abs((sec(a) - sec(b)).total_seconds()) <= 15
 
 
 def lines(text: str) -> dict[str, str]:
@@ -49,6 +56,14 @@ def commands(text: str) -> tuple[str, str]:
     return status_name(got.get("status", "")), version
 
 
+def kind_by_hand(action: str, event: dict, names: list[str]) -> str:
+    """“bug” or “suggestion” if somebody has just set or removed the label by hand. Labels that a report was created with are no such change."""
+    set_ = (event.get("label") or {}).get("name", "")
+    if set_ == SUGGESTION:
+        return {("labeled", True): "suggestion", ("unlabeled", False): "bug"}.get((action, set_ in names), "")
+    return "bug" if (action, set_) == ("labeled", BUG) and {BUG, SUGGESTION} <= set(names) and not at_once(event["issue"]["created_at"], event["issue"]["updated_at"]) else ""
+
+
 def kind_in(text: str) -> str:
     """“bug” or “suggestion” from a line “Kind: …”, otherwise empty. A test plan has other fields, so nothing turns into one."""
     return got if (got := lines(text).get("kind", "").lower()) in ("bug", "suggestion") else ""
@@ -60,8 +75,7 @@ def with_version(body: str, version: str) -> str:
 
 def closed_with_command(comments: list[dict], who: str, closed_at: str) -> bool:
     """“Close with comment” sends two events at once. If the comment names a status, its run decides, not the one of the closing."""
-    sec = lambda t: datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ")
-    return any(any(commands(c.get("body"))) and c["user"]["login"] == who and abs((sec(closed_at) - sec(c["created_at"])).total_seconds()) <= 15 for c in comments)
+    return any(any(commands(c.get("body"))) and c["user"]["login"] == who and at_once(closed_at, c["created_at"]) for c in comments)
 
 
 def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str = "") -> Change:
@@ -73,6 +87,7 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
     if len(have) > 1:
         now = latest()
     want, act = now, action == "closed" and closed or action == "reopened" and not closed or action == "labeled" and event["label"]["name"].startswith("status: ")
+    kind, to = kind_of(issue), "" if name == "issue_comment" else kind_by_hand(action, event, names)
     if name == "issue_comment":
         who = event["comment"]["user"]["login"]
         status, version = commands(event["comment"].get("body")) if trusted else ("", "")
@@ -80,17 +95,13 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
         act = bool(status or version)
         if version:
             c.patch["body"] = with_version(body, version)
-        kind = kind_in(event["comment"].get("body")) if trusted else ""
-        if kind and kind_of(issue) not in (kind, "test plan"):       # label and title together, kind_of() reads both
-            c.patch["title"] = f"[{kind.capitalize()}] " + re.sub(r"^\s*\[(?:Bug|Suggestion)\]\s*", "", issue["title"], flags=re.I)
-            c.add += ["kind: suggestion"] if kind == "suggestion" else []
-            c.remove += ["kind: suggestion"] if kind == "bug" and "kind: suggestion" in names else []
+        to = kind_in(event["comment"].get("body")) if trusted else ""
         if want == now == "question" and not closed and who == issue["user"]["login"]:
             want = "seen"                                    # the question is answered, now it is the team's turn
-        if trusted and want in ("", "open") and not (status or kind) and not closed and who not in (issue["user"]["login"], owner):
+        if trusted and want in ("", "open") and not (status or to) and not closed and who not in (issue["user"]["login"], owner):
             want = "seen"
         said = {x[0].lower() for x in AGAIN.findall(event["comment"].get("body") or "")}
-        if said and not (status or version or closed) and kind_of(issue) == "bug" and event["comment"]["user"].get("type") != "Bot":
+        if said and not (status or version or closed) and kind == "bug" and event["comment"]["user"].get("type") != "Bot":
             waits = now in ("fixed in dev", "pending beta testing")
             if len(said) == 2 and (waits or now == TESTER):
                 want = PARTLY
@@ -107,7 +118,6 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
             status = commands(body)[0]
             if trusted and status and status != commands(before)[0]:
                 want = status
-        kind = kind_of(issue)
         if kind != "bug" and f"kind: {kind}" not in names:
             c.add.append(f"kind: {kind}")
         want = want or "open"
@@ -115,6 +125,15 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
         want = {"not_planned": "rejected", "duplicate": "duplicate"}.get(issue.get("state_reason") or "", "fixed")
     elif action == "reopened" and not closed and now in DONE:
         want = "open"
+    if to and kind != "test plan" and (to != kind or name != "issue_comment"):      # label and title together, kind_of() reads both
+        if not issue["title"].lower().startswith(f"[{to}]"):
+            c.patch["title"] = f"[{to.capitalize()}] " + re.sub(r"^\s*\[(?:Bug|Suggestion)\]\s*", "", issue["title"], flags=re.I)
+        want_, not_ = (SUGGESTION, BUG) if to == "suggestion" else (BUG, SUGGESTION)
+        c.add += [want_] if want_ not in names else []
+        c.remove += [not_] if not_ in names else []
+    elif kind == "suggestion":                               # also when the tag comes from the text of the report
+        c.add = [x for x in c.add if x != BUG]
+        c.remove += [BUG] if BUG in names and BUG not in c.remove else []
     if want:
         c.add += [] if want in have else [f"status: {want}"]
         c.remove += [f"status: {s}" for s in have if s != want]
