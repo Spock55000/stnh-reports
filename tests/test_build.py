@@ -422,6 +422,16 @@ class Triage(unittest.TestCase):
         bot = triage.plan("issue_comment", {"action": "created", "comment": {"user": {"login": "github-actions[bot]", "type": "Bot"}, "body": "works now"}}, self.issue("status: pending beta testing"), False, lambda: "")
         self.assertEqual((bot.add, bot.remove), ([], []))
 
+    def test_kind_from_a_comment(self):
+        bug, idea = self.issue("status: open", "tag: Bug"), self.issue("status: open", "tag: Bug", "kind: suggestion", title="[Suggestion] T")
+        self.assertEqual(self.comment("Kind: Suggestion", bug), (["kind: suggestion"], [], {"title": "[Suggestion] T"}))       # the status stays
+        self.assertEqual(self.comment("**kind:** bug", idea), ([], ["kind: suggestion"], {"title": "[Bug] T"}))
+        self.assertEqual(self.comment("Kind: Bug", self.issue("status: open", title="[suggestion]T")), ([], [], {"title": "[Bug] T"}))      # only the title said so
+        self.assertEqual(self.comment("Kind: Suggestion\nStatus: To be Fixed", bug), (["kind: suggestion", "status: to be fixed"], ["status: open"], {"title": "[Suggestion] T"}))
+        for text, i, trusted in (("Kind: Suggestion", bug, False), ("Kind: Bug", bug, True), ("Kind: Suggestion", idea, True), ("Kind: Test plan", bug, True),
+                                 ("Kind: Bug", self.issue("status: open", "kind: test plan", title="[Test plan] T"), True), ("```\nKind: Suggestion\n```", bug, True)):
+            self.assertEqual(self.plan("created", i, trusted, name="issue_comment", comment={"user": {"login": "Boss"}, "body": text}), ([], [], {}), text)
+
     def test_answers_stay_when_a_tester_takes_it_back(self):
         say = lambda who, text, at: {"user": {"login": who}, "body": text, "created_at": at}
         notes = [say("a", "works now", "2026-12-03"), say("b", "still there", "2026-12-04T1")]

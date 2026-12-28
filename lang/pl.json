@@ -174,6 +174,7 @@
  "How to find reports, take them along and answer them. You need no program for it.": "Jak znaleźć zgłoszenia, zabrać je ze sobą i na nie odpowiedzieć. Nie potrzebujesz do tego żadnego programu.",
  "Take one case along": "Zabierz jeden przypadek",
  "At the end of every report: download it as a text file or copy it for an AI. Pictures, logs and save games are linked there and can be downloaded without an account.": "Na końcu każdego zgłoszenia: pobierz je jako plik tekstowy lub skopiuj dla AI. Obrazy, logi i zapisy gry są tam podlinkowane i można je pobrać bez konta.",
+ "<b>Kind: Suggestion</b> turns a bug into a suggestion, <b>Kind: Bug</b> turns it back. The status stays.": "<b>Kind: Suggestion</b> zmienia błąd w propozycję, <b>Kind: Bug</b> to cofa. Status się nie zmienia.",
  "Change the status": "Zmień status",
  "Only with write access: write a comment under the report on GitHub, one line each. The label, the color and closing the report follow by themselves.": "Tylko z prawem zapisu: napisz komentarz pod zgłoszeniem na GitHubie, każda rzecz w osobnym wierszu. Etykieta, kolor i zamknięcie zgłoszenia następują same.",
  "<b>Fixed in</b> alone is enough for a solved report. Testers then answer with <b>works now</b> or <b>still there</b>.": "Samo <b>Fixed in</b> wystarczy dla rozwiązanego zgłoszenia. Testerzy odpowiadają potem <b>works now</b> (już działa) lub <b>still there</b> (nadal jest).",

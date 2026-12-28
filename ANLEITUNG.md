@@ -41,6 +41,8 @@ Status: To be Fixed
 Fixed in: 7e555e79
 ```
 
+Aus einem Fehler einen Vorschlag machen: `Kind: Suggestion`. Zurück geht es mit `Kind: Bug`. Label und Titel ändern sich von selbst, der Status bleibt. Beides geht auch zusammen mit `Status:` in einem Kommentar. Bei Testplänen ändert die Zeile nichts.
+
 `Fixed in:` allein genügt für „gelöst“. Die Version oder der Push steht dann mit dem Datum auf der Seite.
 
 **Von selbst:** Antwortet ein Entwickler auf einen neuen Bericht, wird er gelb. Das gilt nicht für den Besitzer des Repos und nicht für den, der den Bericht geschrieben hat.

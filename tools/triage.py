@@ -7,6 +7,7 @@
   Team members can also write into a comment, each on its own line:
       Status: To be Fixed
       Fixed in: 7e555e79
+      Kind: Suggestion          (or Bug. Changes the label and the start of the title)
 
   If the reporter answers a question, the report goes back to “seen”.
   Anybody can say “works now” to a fix that waits for a test: the report becomes “tester says fixed” and stays open. “still there” takes that back.
@@ -26,7 +27,7 @@ from datetime import datetime
 
 from build import AGAIN, CRASH, DONE, PARTLY, SIMILAR, STATUS, TESTER, fetch, fetch_pages, kind_of, label, report, similar, site, status_name, tags_in
 
-COMMAND = re.compile(r"^[ \t]*\**(status|fixed in)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
+COMMAND = re.compile(r"^[ \t]*\**(status|fixed in|kind)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
 FIXED_IN = re.compile(r"^### +Fixed in[ \t]*\n.*?(?=^### |\Z)", re.I | re.M | re.S)
 
 
@@ -37,11 +38,20 @@ class Change:
     patch: dict = field(default_factory=dict)                # state, state_reason, body
 
 
+def lines(text: str) -> dict[str, str]:
+    return {m[1].lower(): m[2].strip("`* ") for m in COMMAND.finditer(re.sub(r"^```.*?^```", "", (text or "").replace("\r\n", "\n"), flags=re.M | re.S))}
+
+
 def commands(text: str) -> tuple[str, str]:
     """Status and version from a text, empty if there is none or the status is unknown."""
-    got = {m[1].lower(): m[2].strip("`* ") for m in COMMAND.finditer(re.sub(r"^```.*?^```", "", (text or "").replace("\r\n", "\n"), flags=re.M | re.S))}
+    got = lines(text)
     version = re.sub(r"[^\w.\- ]", "", got.get("fixed in", ""))[:60].strip()
     return status_name(got.get("status", "")), version
+
+
+def kind_in(text: str) -> str:
+    """“bug” or “suggestion” from a line “Kind: …”, otherwise empty. A test plan has other fields, so nothing turns into one."""
+    return got if (got := lines(text).get("kind", "").lower()) in ("bug", "suggestion") else ""
 
 
 def with_version(body: str, version: str) -> str:
@@ -70,9 +80,14 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
         act = bool(status or version)
         if version:
             c.patch["body"] = with_version(body, version)
+        kind = kind_in(event["comment"].get("body")) if trusted else ""
+        if kind and kind_of(issue) not in (kind, "test plan"):       # label and title together, kind_of() reads both
+            c.patch["title"] = f"[{kind.capitalize()}] " + re.sub(r"^\s*\[(?:Bug|Suggestion)\]\s*", "", issue["title"], flags=re.I)
+            c.add += ["kind: suggestion"] if kind == "suggestion" else []
+            c.remove += ["kind: suggestion"] if kind == "bug" and "kind: suggestion" in names else []
         if want == now == "question" and not closed and who == issue["user"]["login"]:
             want = "seen"                                    # the question is answered, now it is the team's turn
-        if trusted and want in ("", "open") and not status and not closed and who not in (issue["user"]["login"], owner):
+        if trusted and want in ("", "open") and not (status or kind) and not closed and who not in (issue["user"]["login"], owner):
             want = "seen"
         said = {x[0].lower() for x in AGAIN.findall(event["comment"].get("body") or "")}
         if said and not (status or version or closed) and kind_of(issue) == "bug" and event["comment"]["user"].get("type") != "Bot":

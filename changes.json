@@ -1,4 +1,5 @@
 [
+{"version": "1.8", "date": "2026-12-28", "en": ["For the team: a comment with “Kind: Suggestion” turns a bug into a suggestion, “Kind: Bug” turns it back"], "de": ["Für das Team: Ein Kommentar mit „Kind: Suggestion“ macht aus einem Fehler einen Vorschlag, „Kind: Bug“ macht es rückgängig"]},
 {"version": "1.7", "date": "2026-12-28", "en": ["Purple: partly fixed. The bug is gone in some cases and still there in others, for example on another map"], "de": ["Violett: teilweise behoben. Der Fehler ist in manchen Fällen weg und in anderen noch da, etwa auf einer anderen Karte"]},
 {"version": "1.6", "date": "2026-12-27", "en": ["Light green: a tester says the bug is fixed. A comment that starts with “works now” is enough"], "de": ["Hellgrün: Ein Tester sagt, der Fehler ist behoben. Ein Kommentar, der mit „works now“ beginnt, genügt"]},
 {"version": "1.5", "date": "2026-12-27", "en": ["Reports can name the graphics card and the RAM. The form opens these fields by itself for a crash"], "de": ["Berichte können Grafikkarte und Arbeitsspeicher nennen. Bei einem Absturz klappt das Formular diese Felder von selbst auf"]},
