@@ -206,6 +206,9 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
         self.assertEqual([triage.commands(x)[0] for x in status], list(build.STATUS))
         for x in lines:
             self.assertTrue(any(triage.commands(x)) or triage.kind_in(x) or build.AGAIN.search(x), x)
+        for f in self.out.rglob("*.html"):
+            quick = re.findall(r'data-copy="([^"]*)"', f.read_text(encoding="utf-8"))
+            self.assertEqual([x.split(": ")[0] if x.startswith("Fixed") else x for x in quick], [x.split(": ")[0] if x.startswith("Fixed") else x for x in lines], f.name)
         self.assertIn("../developers.html#comments", (self.out / "report/1.html").read_text(encoding="utf-8"))
 
     def test_every_language_is_complete(self):
