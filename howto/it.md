@@ -33,6 +33,7 @@ Ti serve solo un account GitHub gratuito.
 | → azzurro | To be Fixed | Il team vuole correggerlo |
 | → azzurro | Fixed in Dev | Corretto dagli sviluppatori, non ancora nella versione dei giocatori |
 | → azzurro | Pending Beta Testing | Riprova nella beta e scrivi un commento |
+| ◐ viola | Partly Fixed | L'errore è sparito in alcuni casi e c'è ancora in altri |
 | ✓? verde chiaro | Tester Says Fixed | Un tester non vede più l'errore, il team non l'ha ancora chiuso |
 | ✓ verde | Fixed | Risolto, con data e versione |
 | ✗ bordeaux | Working as Intended | Non è un errore, è voluto così |
@@ -42,7 +43,7 @@ Ti serve solo un account GitHub gratuito.
 
 **Da ricontrollare:** questo filtro della panoramica mostra le segnalazioni aperte di versioni precedenti. Se ne vedi una nella versione più recente, o non la vedi più, scrivi un commento.
 
-**Hai provato una correzione?** Scrivi un commento che inizia con `works now` (ora funziona) o `still there` (c'è ancora), se vuoi con la versione. La panoramica li conta. Dopo una correzione, `works now` colora la segnalazione di verde chiaro. Resta aperta finché il team non la chiude.
+**Hai provato una correzione?** Scrivi un commento che inizia con `works now` (ora funziona) o `still there` (c'è ancora), se vuoi con la versione. La panoramica li conta. Dopo una correzione, `works now` colora la segnalazione di verde chiaro. Entrambi in un solo commento, per esempio per due mappe, la colorano di viola. Resta aperta finché il team non la chiude.
 
 **Piani di test:** gli sviluppatori elencano i punti da controllare. Rispondi con un commento, una riga per punto: `1.1 ok`, `1.1 bug cosa è successo` o `1.1 skip`.
 

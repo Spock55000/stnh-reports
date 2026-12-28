@@ -45,7 +45,7 @@ def page(rows: list[dict], T) -> str:
     count = Counter(r["light"] for r in rows if r["kind"] != "test plan")
     people, by_month = thanks(rows), months([r for r in rows if r["kind"] != "test plan"])
     tile = lambda n, label: f'<div class="tile"><span>{T(label)}</span><b>{n}</b></div>'
-    out = ('<div class="tiles">' + tile(sum(count.values()), "Reports") + tile(sum(count[x] for x in ("new", "seen", "question", "in progress", "tester fixed")), "Still open")
+    out = ('<div class="tiles">' + tile(sum(count.values()), "Reports") + tile(sum(count[x] for x in ("new", "seen", "question", "in progress", "partly fixed", "tester fixed")), "Still open")
            + tile(count["solved"], "Solved") + tile(len(people), "People who helped") + "</div>")
     if by_month:
         top = max(max(a, b) for _, a, b in by_month)

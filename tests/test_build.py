@@ -47,7 +47,7 @@ class Build(unittest.TestCase):
     def test_light_is_never_only_a_colour(self):
         page = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertEqual({r["light"] for r in self.rows}, set(build.LIGHTS))
-        for text in ("✓ Fixed · 2026-12-24 in 0a1b2c3d", "✓? Tester Says Fixed · in 0a1b2c3d", "→ To be Fixed", "? Question", "✗ Working as Intended", "◉ Seen", "● Open"):
+        for text in ("✓ Fixed · 2026-12-24 in 0a1b2c3d", "◐ Partly Fixed · in 0a1b2c3d", "✓? Tester Says Fixed · in 0a1b2c3d", "→ To be Fixed", "? Question", "✗ Working as Intended", "◉ Seen", "● Open"):
             self.assertIn(text, page)
         for light in build.LIGHTS:
             self.assertIn(f'.l-{light.replace(" ", "-")}{{', build.CSS)
@@ -108,7 +108,7 @@ class Build(unittest.TestCase):
         self.assertEqual((self.out / "report/3.html").read_text(encoding="utf-8").count("<img ") - build.LANG_SCRIPT.count("<img "), 1)
 
     def test_thanks(self):
-        self.assertEqual(stats.thanks(self.rows)[:2], [("tester", 8, 0), ("tester2", 0, 4)])
+        self.assertEqual(stats.thanks(self.rows)[:2], [("tester", 9, 0), ("tester2", 0, 5)])
         old = self.rows[-1] | {"reporter": "Spock"}
         self.assertEqual(stats.thanks([old, old | {"reporter": "Spock55000"}, old | {"reporter": "github-actions[bot]"}, old | {"light": "duplicate"}]), [("Spock55000", 2, 0)])
 
@@ -122,7 +122,7 @@ class Build(unittest.TestCase):
         ns = {"a": "http://www.w3.org/2005/Atom"}
         got = ElementTree.parse(self.out / "feed.xml").getroot()
         titles = [e.text for e in got.findall("a:entry/a:title", ns)]
-        self.assertEqual((len(titles), titles[0]), (12, "Solved: Sample: fleet name is empty in STH_mia_event.5 (#1)"))
+        self.assertEqual((len(titles), titles[0]), (13, "Solved: Sample: fleet name is empty in STH_mia_event.5 (#1)"))
         self.assertIn('New bug: Sample: <script>alert(1)</script> & "quotes" (#3)', titles)
         ElementTree.fromstring(stats.feed([self.rows[0] | {"title": "a\x00\x0b\ud800<b>"}], "https://a.github.io/b/").encode())
         ElementTree.fromstring(stats.feed([], "https://a.github.io/b/").encode())
@@ -402,11 +402,17 @@ class Triage(unittest.TestCase):
         for status in ("status: fixed in dev", "status: pending beta testing"):
             i = self.issue(status, "tag: Bug")
             self.assertEqual(self.comment("works now in f97c0bb9", i, False, "tester"), (["status: tester says fixed"], [status], {}))      # stays open, needs no rights
-            for text in ("still there", both, "I think it works now", "> works now"):
+            for text in ("still there", "I think it works now", "> works now"):
                 self.assertEqual(self.comment(text, i, False, "tester"), ([], [], {}), text)
         light = self.issue("status: tester says fixed")
-        for text in ("still there", both):
-            self.assertEqual(self.comment(text, light, False, "tester"), (["status: pending beta testing"], ["status: tester says fixed"], {}))
+        self.assertEqual(self.comment("still there", light, False, "tester"), (["status: pending beta testing"], ["status: tester says fixed"], {}))
+        for status in ("status: fixed in dev", "status: pending beta testing", "status: tester says fixed"):
+            self.assertEqual(self.comment(both, self.issue(status), False, "tester"), (["status: partly fixed"], [status], {}))
+        partly = self.issue("status: partly fixed")
+        for text in ("works now", "still there", both):                                                               # only the team knows if every case was tested
+            self.assertEqual(self.comment(text, partly, False, "tester"), ([], [], {}), text)
+        self.assertEqual(self.comment("works now\nStatus: Tester Says Fixed", partly), (["status: tester says fixed"], ["status: partly fixed"], {}))
+        self.assertEqual(self.comment(both + "\nStatus: Partly Fixed", self.issue("status: confirmed")), (["status: partly fixed"], ["status: confirmed"], {}))
         self.assertEqual(self.comment("works now", light, False, "tester"), ([], [], {}))
         for i in (self.issue("status: open"), self.issue("status: to be fixed"), self.issue("status: fixed", state="closed"), self.issue("status: pending beta testing", title="[Suggestion] T")):
             self.assertEqual(self.comment("works now", i, False, "tester"), ([], [], {}))

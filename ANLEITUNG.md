@@ -22,6 +22,7 @@ Wie jemand meldet, steht in [HOWTO.md](HOWTO.md). Diesen Link kannst du Testern 
 | → hellblau, in Bearbeitung | to be fixed | angenommen |
 | → hellblau, in Bearbeitung | fixed in dev | in Entwicklung behoben |
 | → hellblau, in Bearbeitung | pending beta testing | bitte nachtesten |
+| ◐ violett, teilweise behoben | partly fixed | teilweise behoben |
 | ✓? hellgrün, Tester sagt behoben | tester says fixed | Tester sagt: behoben |
 | ✓ grün, gelöst | fixed | behoben |
 | ✗ weinrot, zurückgewiesen | working as intended | so gewollt |
@@ -59,7 +60,8 @@ Tester schreiben in einen Kommentar `works now` oder `still there`, am Anfang ei
 Wartet ein Bericht auf einen Test („fixed in dev“ oder „pending beta testing“), ändert die Antwort auch den Status:
 
 - Nur `works now`: Der Bericht wird hellgrün, „tester says fixed“. Das kann jeder mit einem GitHub-Konto auslösen.
-- `still there`, wenn er schon hellgrün ist: zurück auf „pending beta testing“. Stehen beide Antworten in einem Kommentar, etwa für zwei Karten, zählt er als „noch da“.
+- Nur `still there`, wenn er schon hellgrün ist: zurück auf „pending beta testing“.
+- Beide Antworten in einem Kommentar, etwa für zwei Karten: Der Bericht wird violett, „partly fixed“. Das gilt auch, wenn er schon hellgrün ist. Danach ändern weitere Antworten den Status nicht mehr, denn die Seite weiß nicht, ob alles getestet ist. Weiter geht es mit einer Zeile `Status:` vom Team, auch das Werkzeug schickt sie.
 
 Der Bericht bleibt dabei immer offen. Abschließen kann ihn nur das Team, mit „fixed“. Eine Zeile `Status:` vom Team geht vor.
 

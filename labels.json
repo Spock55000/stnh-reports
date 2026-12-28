@@ -6,6 +6,7 @@
  {"name": "status: to be fixed", "show": "To be Fixed", "light": "in progress", "color": "5bb8f0", "description": "The team wants to fix it", "tool": "angenommen", "was": ["status: accepted"]},
  {"name": "status: fixed in dev", "show": "Fixed in Dev", "light": "in progress", "color": "5bb8f0", "description": "Fixed by the developers, not in the players' version yet", "tool": "in Entwicklung behoben", "was": []},
  {"name": "status: pending beta testing", "show": "Pending Beta Testing", "light": "in progress", "color": "5bb8f0", "description": "Please retest in the beta and comment", "tool": "bitte nachtesten", "was": []},
+ {"name": "status: partly fixed", "show": "Partly Fixed", "light": "partly fixed", "color": "8822ff", "description": "The bug is gone in some cases and still there in others", "tool": "teilweise behoben", "was": []},
  {"name": "status: tester says fixed", "show": "Tester Says Fixed", "light": "tester fixed", "color": "a6e3a1", "description": "A tester does not see the bug any more, the team has not closed it yet", "tool": "Tester sagt: behoben", "was": []},
  {"name": "status: fixed", "show": "Fixed", "light": "solved", "color": "1a9c3a", "description": "Solved, with date and version", "tool": "behoben", "was": []},
  {"name": "status: working as intended", "show": "Working as Intended", "light": "rejected", "color": "8c1c3a", "description": "Not a bug, it is meant to be like this", "tool": "so gewollt", "was": ["status: intended"]},

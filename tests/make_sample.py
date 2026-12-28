@@ -30,5 +30,7 @@ rows = [
           notes=[("tester2", "NONE", "1.1 ok\n1.2 bug the value is 0 <img src=x>"), ("tester3", "NONE", "1.1: ok\n9.9 ok")]),
     issue(11, "Sample: Xindi missing on the map", "tester says fixed", "Bug, Generation (Map)", "### Summary\n\nThe Xindi are not on the map.", extra="\n\n### Fixed in\n\n0a1b2c3d", way=((21, "open"), (22, "pending beta testing"), (25, "tester says fixed")),
           notes=[("tester2", "NONE", "Retested:\nworks now in 0a1b2c3d: 3K Map, new game")]),
+    issue(12, "Sample: start fleets missing on one map", "partly fixed", "Bug, Event", "### Summary\n\nNo fleets after one month.", extra="\n\n### Fixed in\n\n0a1b2c3d", way=((21, "open"), (22, "pending beta testing"), (25, "partly fixed")),
+          notes=[("tester2", "NONE", "Retested:\nworks now in 0a1b2c3d: 3K Map, new game\nstill there in 0a1b2c3d: 1400+ Map, new game")]),
 ]
 Path(__file__).with_name("sample.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

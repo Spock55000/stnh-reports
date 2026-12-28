@@ -33,6 +33,7 @@ Il vous faut seulement un compte GitHub gratuit.
 | → bleu clair | To be Fixed | L'équipe veut le corriger |
 | → bleu clair | Fixed in Dev | Corrigé par les développeurs, pas encore dans la version des joueurs |
 | → bleu clair | Pending Beta Testing | Retestez dans la bêta et commentez |
+| ◐ violet | Partly Fixed | Le bug a disparu dans certains cas et persiste dans d'autres |
 | ✓? vert clair | Tester Says Fixed | Un testeur ne voit plus le bug, l'équipe ne l'a pas encore clos |
 | ✓ vert | Fixed | Résolu, avec date et version |
 | ✗ bordeaux | Working as Intended | Pas un bug, c'est voulu |
@@ -42,7 +43,7 @@ Il vous faut seulement un compte GitHub gratuit.
 
 **À vérifier de nouveau :** ce filtre montre les rapports ouverts d'anciennes versions. Si vous en voyez un dans la version la plus récente, ou plus du tout, écrivez un commentaire.
 
-**Vous avez testé une correction ?** Écrivez un commentaire qui commence par `works now` (ça marche) ou `still there` (toujours là), avec la version si possible. La vue d'ensemble les compte. Après une correction, `works now` colore le rapport en vert clair. Il reste ouvert jusqu'à ce que l'équipe le ferme.
+**Vous avez testé une correction ?** Écrivez un commentaire qui commence par `works now` (ça marche) ou `still there` (toujours là), avec la version si possible. La vue d'ensemble les compte. Après une correction, `works now` colore le rapport en vert clair. Les deux dans un même commentaire, par exemple pour deux cartes, le colorent en violet. Il reste ouvert jusqu'à ce que l'équipe le ferme.
 
 **Plans de test :** les développeurs listent des points à vérifier. Répondez par un commentaire, une ligne par point : `1.1 ok`, `1.1 bug ce qui s'est passé` (en anglais) ou `1.1 skip` (impossible à tester).
 

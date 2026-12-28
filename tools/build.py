@@ -26,7 +26,7 @@ LABELS = json.loads((ROOT / "labels.json").read_text(encoding="utf-8"))         
 STATUS = {x["name"][8:]: x for x in LABELS if x["name"].startswith("status: ")}
 TAGS = [x["name"][5:] for x in LABELS if x["name"].startswith("tag: ")]
 LIGHTS = {x["light"]: x["color"] for x in STATUS.values()}
-SYMBOL = {"new": "●", "seen": "◉", "question": "?", "in progress": "→", "tester fixed": "✓?", "solved": "✓", "rejected": "✗", "duplicate": "="}
+SYMBOL = {"new": "●", "seen": "◉", "question": "?", "in progress": "→", "partly fixed": "◐", "tester fixed": "✓?", "solved": "✓", "rejected": "✗", "duplicate": "="}
 DONE = [s for s, x in STATUS.items() if x["light"] in ("solved", "rejected", "duplicate")]      # a closed issue has one of these
 OLD_STATUS = {w[8:]: s for s, x in STATUS.items() for w in x["was"]}
 EDITION = ("release", "beta")
@@ -41,6 +41,7 @@ SIMILAR, REMINDER, CRASH = "<!-- similar -->", "<!-- reminder -->", "<!-- crash 
 KINDS = {"suggestion": "[Suggestion]", "test plan": "[Test plan]"}      # everything else is a bug report
 AGAIN = re.compile(r"^[ \t]*\**(works now|still there)\b\**[ \t.:,!-]*(?:in[ \t]+)?`?([0-9a-f]{6,12}\b)?", re.I | re.M)
 TO_TEST = ("fixed in dev", "pending beta testing", "fixed")
+PARTLY = "partly fixed"                                     # the same, if a comment says “works now” and “still there”
 TESTER = "tester says fixed"                                # set by triage.py after a “works now”, the report stays open
 DISCORD = re.compile(r"https://discord\.com/channels/[\d/]+\Z")
 SAFE_IMAGE = re.compile(r"https://(?:github\.com/user-attachments/|user-images\.githubusercontent\.com/|raw\.githubusercontent\.com/)[\w./%\-?=&]+\Z")
@@ -163,7 +164,7 @@ def report(issue: dict) -> dict:
     return {"number": issue["number"], "title": re.sub(r"^\[(?:Bug|Suggestion|Test plan)\]", "", issue["title"], flags=re.I).strip(), "kind": kind,
             "status": status, "light": STATUS[status]["light"], "tags": [x["name"][5:] for x in issue.get("labels", []) if x["name"].startswith("tag: ")] or tags_in(issue.get("body") or ""),
             "edition": edition if edition in EDITION else "", "mod_version": pick(version, "other mod version")[:60], "game_version": pick(s.get("stellaris version", ""), "other stellaris version")[:30],
-            "fixed_in": s.get("fixed in", "")[:60] if status in (*TO_TEST, TESTER) else "", "closed": (issue.get("closed_at") or "")[:10] if closed else "",
+            "fixed_in": s.get("fixed in", "")[:60] if status in (*TO_TEST, PARTLY, TESTER) else "", "closed": (issue.get("closed_at") or "")[:10] if closed else "",
             "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "bot": bot, "at": [issue["created_at"], issue["updated_at"]], "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],
             "comments": issue.get("comments", 0), "too": (issue.get("reactions") or {}).get("+1", 0), "history": way, "again": retests(issue, way) if kind == "bug" else [], "points": plans.read(s.get("points", ""), issue.get("notes", [])) if kind == "test plan" else [], "url": issue["html_url"],
             "discord": s.get("discord", "") if DISCORD.match(s.get("discord", "")) else "",
@@ -228,7 +229,7 @@ input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-r
 html:not([lang=de]) .only-de,html[lang=de] .only-en{display:none}
 .rank .item:not([hidden]) b.t:before{counter-increment:r;content:counter(r) ". ";color:var(--mut)}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:0 9px;font-size:.85rem;margin:2px 6px 2px 0;white-space:nowrap}.warn{border-style:dashed;border-color:var(--mut)}
-.light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-tester-fixed{--light:#a6e3a1}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
+.light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-partly-fixed{--light:#8822ff}.l-tester-fixed{--light:#a6e3a1}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
 .light.l-seen,.light.l-in-progress,.light.l-tester-fixed{color:#1b1f24}.lights{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.lights button{font:inherit;font-weight:600;padding:6px 14px;border:0;border-radius:99px;cursor:pointer}.lights button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.lights button.none{opacity:.5}
 .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.line p{margin:0 auto 0 0}.plain{font:inherit;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:8px 0}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:14px 18px;margin:14px 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
@@ -304,7 +305,7 @@ let base="";const built=q("list").dataset.built;try{const o=JSON.parse(localStor
 let news=0;for(const e of I){const[made,last]=e.dataset.at.split(" "),x=!base?"":made>base?"New":last>base?"Changed":"";e.dataset.news=x;if(x){news++;const b=document.createElement("span");b.className="fresh";b.dataset.t=b.textContent=x;e.querySelector(".t").prepend(b," ")}}
 q("news").lastElementChild.textContent=news;if(news)q("news").hidden=false;
 // Reports nobody works on yet stand above those in progress. 0 = solved, rejected, or a test plan
-const urgent=e=>{const d=e.dataset,open=["new","seen","question"].includes(d.light);if(d.kind==="test plan"||!open&&d.light!=="in progress")return 0;return(open?1000:1)+(d.tag.split("|").includes("Crash")?10:0)+3*d.too+5*d.still+Math.min(5,d.comments)+Math.min(8,Math.max(0,Math.floor((Date.now()-Date.parse(d.created))/6048e5)))};
+const urgent=e=>{const d=e.dataset,open=["new","seen","question"].includes(d.light);if(d.kind==="test plan"||!open&&!["in progress","partly fixed"].includes(d.light))return 0;return(open?1000:1)+(d.tag.split("|").includes("Crash")?10:0)+3*d.too+5*d.still+Math.min(5,d.comments)+Math.min(8,Math.max(0,Math.floor((Date.now()-Date.parse(d.created))/6048e5)))};
 function f(){const t=q("find").value,r=q("rx").checked;let test,bad=false;if(r){try{const x=new RegExp(t,"i");test=s=>x.test(s)}catch{bad=true;test=()=>true}}else{const w=t.toLowerCase().split(/\s+/).filter(Boolean);test=s=>w.every(x=>s.toLowerCase().includes(x))}
 const k=q("sort").value,hot=k==="urgent";let n=0;const c={};for(const e of I){const d=e.dataset,base=test(d.find)&&S.every(s=>s==="sort"||!q(s).value||(s==="tag"?d.tag.split("|").includes(q(s).value):d[s]===q(s).value))&&(!q("old").checked||d.old==="1")&&(!q("fresh").checked||d.news)&&(!hot||urgent(e));if(base)c[d.light]=(c[d.light]||0)+1;const ok=base&&(!light||d.light===light);e.hidden=!ok;n+=ok}
 for(const b of L){const x=c[b.dataset.light]||0;b.setAttribute("aria-pressed",b.dataset.light===light);b.classList.toggle("none",!x);b.lastElementChild.textContent=x}

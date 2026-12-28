@@ -14,6 +14,8 @@
  "Seen": "Wedi'i weld",
  "Question": "Cwestiwn",
  "In progress": "Ar y gweill",
+ "Partly fixed": "Wedi'i drwsio'n rhannol",
+ "The bug is gone in some cases and still there in others": "Mae'r gwall wedi mynd mewn rhai achosion ac yn dal yno mewn eraill",
  "Tester fixed": "Profwr yn dweud: wedi'i drwsio",
  "A tester does not see the bug any more, the team has not closed it yet": "Nid yw profwr yn gweld y gwall mwyach, nid yw'r tîm wedi'i gau eto",
  "Solved": "Wedi'i ddatrys",

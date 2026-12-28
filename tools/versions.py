@@ -22,7 +22,7 @@ OTHER = "other"
 
 
 def checked(issue: dict, r: dict) -> bool:
-    return r["bot"] or issue.get("author_association") in TEAM or r["light"] in ("seen", "question", "in progress", "tester fixed", "solved")
+    return r["bot"] or issue.get("author_association") in TEAM or r["light"] in ("seen", "question", "in progress", "partly fixed", "tester fixed", "solved")
 
 
 def learn(known: dict, issues: list[dict]) -> dict:

@@ -14,6 +14,8 @@
  "Seen": "Nähty",
  "Question": "Kysymys",
  "In progress": "Työn alla",
+ "Partly fixed": "Osittain korjattu",
+ "The bug is gone in some cases and still there in others": "Vika on poissa joissakin tapauksissa ja yhä jäljellä toisissa",
  "Tester fixed": "Testaaja sanoo: korjattu",
  "A tester does not see the bug any more, the team has not closed it yet": "Testaaja ei enää näe vikaa, tiimi ei ole vielä sulkenut sitä",
  "Solved": "Ratkaistu",

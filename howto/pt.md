@@ -33,6 +33,7 @@ Você só precisa de uma conta gratuita no GitHub.
 | → azul claro | To be Fixed | A equipe quer corrigir |
 | → azul claro | Fixed in Dev | Corrigido pelos desenvolvedores, ainda não na versão dos jogadores |
 | → azul claro | Pending Beta Testing | Teste novamente na beta e comente |
+| ◐ roxo | Partly Fixed | O erro sumiu em alguns casos e continua em outros |
 | ✓? verde claro | Tester Says Fixed | Um testador não vê mais o erro, a equipe ainda não o encerrou |
 | ✓ verde | Fixed | Resolvido, com data e versão |
 | ✗ vinho | Working as Intended | Não é um bug, é assim de propósito |
@@ -42,7 +43,7 @@ Você só precisa de uma conta gratuita no GitHub.
 
 **Verificar novamente:** este filtro mostra relatos abertos de versões mais antigas. Se você vir um deles na versão mais recente, ou se ele não acontecer mais, escreva um comentário.
 
-**Testou uma correção?** Escreva um comentário que comece com `works now` (funciona agora) ou `still there` (ainda acontece), de preferência com a versão. A visão geral faz a contagem. Depois de uma correção, `works now` deixa o relato verde claro. Ele continua aberto até a equipe encerrá-lo.
+**Testou uma correção?** Escreva um comentário que comece com `works now` (funciona agora) ou `still there` (ainda acontece), de preferência com a versão. A visão geral faz a contagem. Depois de uma correção, `works now` deixa o relato verde claro. Os dois no mesmo comentário, por exemplo para dois mapas, deixam o relato roxo. Ele continua aberto até a equipe encerrá-lo.
 
 **Planos de teste:** os desenvolvedores listam pontos a verificar. Responda com um comentário, uma linha por ponto: `1.1 ok`, `1.1 bug o que aconteceu` (em inglês) ou `1.1 skip` (não dá para testar).
 

@@ -14,6 +14,8 @@
  "Seen": "Visto",
  "Question": "Pergunta",
  "In progress": "Em andamento",
+ "Partly fixed": "Corrigido em parte",
+ "The bug is gone in some cases and still there in others": "O erro sumiu em alguns casos e continua em outros",
  "Tester fixed": "Testador diz: corrigido",
  "A tester does not see the bug any more, the team has not closed it yet": "Um testador não vê mais o erro, a equipe ainda não o encerrou",
  "Solved": "Resolvido",

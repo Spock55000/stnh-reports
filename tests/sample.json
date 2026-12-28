@@ -417,5 +417,62 @@
    }
   ],
   "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, Generation (Map)\n\n### Summary\n\nThe Xindi are not on the map.\n\n### Fixed in\n\n0a1b2c3d"
+ },
+ {
+  "number": 12,
+  "title": "[Bug] Sample: start fleets missing on one map",
+  "state": "open",
+  "state_reason": null,
+  "user": {
+   "login": "tester"
+  },
+  "author_association": "NONE",
+  "labels": [
+   {
+    "name": "status: partly fixed"
+   }
+  ],
+  "created_at": "2026-12-22T10:00:00Z",
+  "updated_at": "2026-12-22T11:00:00Z",
+  "closed_at": null,
+  "comments": 1,
+  "html_url": "https://github.com/owner/stnh-reports/issues/12",
+  "reactions": {
+   "+1": 0
+  },
+  "events": [
+   {
+    "event": "labeled",
+    "label": {
+     "name": "status: open"
+    },
+    "created_at": "2026-12-21T10:00:00Z"
+   },
+   {
+    "event": "labeled",
+    "label": {
+     "name": "status: pending beta testing"
+    },
+    "created_at": "2026-12-22T10:00:00Z"
+   },
+   {
+    "event": "labeled",
+    "label": {
+     "name": "status: partly fixed"
+    },
+    "created_at": "2026-12-25T10:00:00Z"
+   }
+  ],
+  "notes": [
+   {
+    "user": {
+     "login": "tester2"
+    },
+    "author_association": "NONE",
+    "created_at": "2026-12-25T10:00:00Z",
+    "body": "Retested:\nworks now in 0a1b2c3d: 3K Map, new game\nstill there in 0a1b2c3d: 1400+ Map, new game"
+   }
+  ],
+  "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Tags\n\nBug, Event\n\n### Summary\n\nNo fleets after one month.\n\n### Fixed in\n\n0a1b2c3d"
  }
 ]

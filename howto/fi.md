@@ -33,6 +33,7 @@ Tarvitset vain ilmaisen GitHub-tilin.
 | → vaaleansininen | To be Fixed | Tiimi aikoo korjata sen |
 | → vaaleansininen | Fixed in Dev | Kehittäjät ovat korjanneet sen, mutta se ei ole vielä pelaajien versiossa |
 | → vaaleansininen | Pending Beta Testing | Testaa uudelleen betassa ja kirjoita kommentti |
+| ◐ violetti | Partly Fixed | Vika on poissa joissakin tapauksissa ja yhä jäljellä toisissa |
 | ✓? vaaleanvihreä | Tester Says Fixed | Testaaja ei enää näe vikaa, tiimi ei ole vielä sulkenut sitä |
 | ✓ vihreä | Fixed | Ratkaistu, päivämäärä ja versio mukana |
 | ✗ viininpunainen | Working as Intended | Ei vika, näin on tarkoitus |
@@ -42,7 +43,7 @@ Tarvitset vain ilmaisen GitHub-tilin.
 
 **Tarkista uudelleen:** tämä yleiskatsauksen suodatin näyttää avoimet raportit vanhemmista versioista. Jos näet jonkin niistä uusimmassa versiossa tai et näe sitä enää, kirjoita kommentti.
 
-**Testasitko korjauksen?** Kirjoita kommentti, jonka alussa on `works now` (toimii nyt) tai `still there` (yhä jäljellä), halutessasi myös versio. Yleiskatsaus laskee ne. Korjauksen jälkeen `works now` muuttaa raportin vaaleanvihreäksi. Se pysyy avoinna, kunnes tiimi sulkee sen.
+**Testasitko korjauksen?** Kirjoita kommentti, jonka alussa on `works now` (toimii nyt) tai `still there` (yhä jäljellä), halutessasi myös versio. Yleiskatsaus laskee ne. Korjauksen jälkeen `works now` muuttaa raportin vaaleanvihreäksi. Molemmat samassa kommentissa, esimerkiksi kahdelle kartalle, muuttavat sen violetiksi. Se pysyy avoinna, kunnes tiimi sulkee sen.
 
 **Testaussuunnitelmat:** kehittäjät luettelevat tarkistettavia kohtia. Vastaa kommentilla, yksi rivi kohtaa kohden: `1.1 ok`, `1.1 bug mitä tapahtui` tai `1.1 skip`.
 

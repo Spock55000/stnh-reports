@@ -14,6 +14,8 @@
  "Seen": "Просмотрено",
  "Question": "Вопрос",
  "In progress": "В работе",
+ "Partly fixed": "Частично исправлено",
+ "The bug is gone in some cases and still there in others": "В одних случаях ошибка исчезла, в других осталась",
  "Tester fixed": "Тестер говорит: исправлено",
  "A tester does not see the bug any more, the team has not closed it yet": "Тестер больше не видит ошибку, команда ещё не закрыла её",
  "Solved": "Решено",
