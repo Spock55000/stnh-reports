@@ -12,6 +12,9 @@ QUICK_CSS = """#quick{position:relative}#quick summary{list-style:none;cursor:po
 QUICK = """(()=>{const d=document.getElementById("quick"),p=d.querySelector("div"),s=d.querySelector("summary");d.addEventListener("toggle",()=>{p.style.left=0;if(d.open)p.style.left=Math.min(0,document.documentElement.clientWidth-8-p.getBoundingClientRect().right)+"px"});
 d.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1500)}catch{getSelection().selectAllChildren(b)}});
 document.addEventListener("click",e=>{if(!d.contains(e.target)||e.target.closest("#quick a"))d.open=false});d.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;s.focus()}})})()"""
+SET_CSS = """#set{margin:12px 0}#set summary{display:inline-block;list-style:none;cursor:pointer;font-weight:700;padding:9px 18px;border:2px solid var(--acc);border-radius:10px;background:var(--soft);background:color-mix(in srgb,var(--acc) 15%,var(--card))}#set summary::-webkit-details-marker{display:none}#set summary:after{content:" ▾"}#set summary:hover{background:color-mix(in srgb,var(--acc) 25%,var(--card))}
+#set p{margin:4px 0}#set .all{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}#set button{font:600 .95rem system-ui,sans-serif;padding:7px 14px;border-radius:99px;background:var(--light,var(--soft));color:var(--fg);border:1px solid var(--line);cursor:pointer}#set .light{color:#fff}#set .l-seen,#set .l-in-progress,#set .l-tester-fixed{color:#1b1f24}#set button:hover{outline:2px solid var(--acc)}#set button:disabled{opacity:.4;cursor:default;outline:0}"""
+SET = """document.getElementById("set").addEventListener("click",async e=>{const b=e.target.closest("button"),go=document.getElementById("go");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);go.hidden=false;go.firstElementChild.textContent=b.dataset.copy;open(go.lastElementChild.href,"_blank","noopener")}catch{getSelection().selectAllChildren(b)}})"""
 COPY_LINE = """for(const b of document.querySelectorAll(".cmds button"))b.addEventListener("click",async()=>{const c=b.parentElement.firstElementChild;try{await navigator.clipboard.writeText(c.textContent);b.innerHTML=tr("Copied");setTimeout(()=>b.innerHTML=tr("Copy"),1500)}catch{getSelection().selectAllChildren(c)}})"""
 
 COPY = """document.getElementById("ai").addEventListener("click",async e=>{const b=e.currentTarget;try{const r=await fetch(b.dataset.file);if(!r.ok)throw 0;await navigator.clipboard.writeText(await r.text());b.innerHTML=tr("Copied")}catch{open(b.dataset.file)}})"""
@@ -60,6 +63,17 @@ def quick(T, T_title, status: list[tuple[str, str, str]], up: str) -> str:
             + f'</p><p>{T("Only for invited people, for others nothing happens:")}</p><p class="all">' + "".join(line(f"Status: {name}", more, colour) for name, colour, more in status)
             + line("Fixed in: ", "The version in which it is fixed. Alone in a comment it also sets the status to Fixed.") + line("Kind: Suggestion", "Turns a bug into a suggestion. The status stays.") + line("Kind: Bug", "Turns a suggestion back into a bug. The status stays.")
             + f'</p><p><a href="{up}developers.html#comments">{T("What you can write in a comment")}</a></p></div></details><script>{QUICK}</script>')
+
+
+def choose(r: dict, T, T_title, status: list[tuple[str, str, str]], url: str) -> str:
+    """The status of one report to choose from. GitHub has no link that fills in a comment, so the line is copied and the report opened. url: where to go there."""
+    line = lambda copy, show, more, colour="", off=False: f'<button type="button" class="{"light l-" + colour if colour else ""}" data-copy="{html.escape(copy)}" {T_title(more)}{" disabled" if off else ""}>{html.escape(show)}</button>'
+    now = next(name for name, _, _ in status if name.lower() == r["status"])
+    tested = f'<p>{T("For everyone")}:</p><p class="all">' + line("works now", "✓ works now", "The bug is gone. After a fix the report turns light green.") + line("still there", "✗ still there", "The bug is still there. A light green report goes back.") + "</p>" if r["kind"] == "bug" else ""
+    kind = {"bug": line("Kind: Suggestion", "Kind: Suggestion", "Turns a bug into a suggestion. The status stays."), "suggestion": line("Kind: Bug", "Kind: Bug", "Turns a suggestion back into a bug. The status stays.")}.get(r["kind"], "")
+    return (f'<details id="set"><summary>{T("Set status")}</summary><section><p>{T("1. Click a line below. It is copied, and GitHub opens in a new tab.")}</p><p>{T("2. On GitHub click into the comment field at the very bottom and press <b>Ctrl + V</b>.")}</p><p>{T("3. Click the green button <b>Comment</b>. After a few minutes the new status is on this page.")}</p>{tested}<p>{T("Only for invited people, for others nothing happens:")}</p><p class="all">'
+            + "".join(line(f"Status: {name}", name, more, colour, name == now) for name, colour, more in status) + kind
+            + f'</p><p id="go" role="status" hidden><code></code> <a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{T("Copied. If GitHub did not open, click here.")}</a></p><p class="mut">{T("Without typing: on GitHub click the gear next to <b>Labels</b> and choose the new status. The old one disappears by itself.")}</p></section></details><script>{SET}</script>')
 
 
 def page(repo: str, T, status: list[tuple[str, str, str]], version: str) -> str:

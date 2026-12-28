@@ -1,4 +1,5 @@
 [
+{"version": "1.15", "date": "2026-12-28", "en": ["Every report has a button “Set status”: choose, paste on GitHub, done"], "de": ["Jeder Bericht hat einen Knopf „Status setzen“: auswählen, auf GitHub einfügen, fertig"]},
 {"version": "1.14", "date": "2026-12-28", "en": ["The lines for comments open at the top of every page. A click copies one"], "de": ["Die Zeilen für Kommentare klappen oben auf jeder Seite auf. Ein Klick kopiert eine"]},
 {"version": "1.13", "date": "2026-12-28", "en": ["“How to report” is now a page of its own in all languages. The colors have an example each"], "de": ["„So meldest du“ ist jetzt eine eigene Seite in allen Sprachen. Zu jeder Farbe gibt es ein Beispiel"]},
 {"version": "1.12", "date": "2026-12-28", "en": ["A list of everything you can write in a comment, with a button to copy. Every report links to it"], "de": ["Eine Liste mit allem, was du in einen Kommentar schreiben kannst, mit Knopf zum Kopieren. Jeder Bericht verlinkt sie"]},

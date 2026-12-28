@@ -207,9 +207,20 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
         for x in lines:
             self.assertTrue(any(triage.commands(x)) or triage.kind_in(x) or build.AGAIN.search(x), x)
         for f in self.out.rglob("*.html"):
-            quick = re.findall(r'data-copy="([^"]*)"', f.read_text(encoding="utf-8"))
+            quick = re.findall(r'data-copy="([^"]*)"', f.read_text(encoding="utf-8").split('<details id="set"')[0])
             self.assertEqual([x.split(": ")[0] if x.startswith("Fixed") else x for x in quick], [x.split(": ")[0] if x.startswith("Fixed") else x for x in lines], f.name)
         self.assertIn("../developers.html#comments", (self.out / "report/1.html").read_text(encoding="utf-8"))
+
+    def test_set_status_on_a_report(self):
+        text = {r["number"]: (self.out / f'report/{r["number"]}.html').read_text(encoding="utf-8").partition('<details id="set"')[2].split("</details>")[0] for r in self.rows}
+        for r in self.rows:
+            got = [html.unescape(x) for x in re.findall(r'data-copy="([^"]*)"', text[r["number"]])]
+            self.assertEqual([triage.commands(x)[0] for x in got if x.startswith("Status")], [] if r["kind"] == "test plan" else list(build.STATUS))
+            self.assertEqual("works now" in got, r["kind"] == "bug")
+            self.assertEqual(text[r["number"]].count(" disabled>"), int(r["kind"] != "test plan"))                      # the one it already has
+        issue = json.loads((build.ROOT / "tests/sample.json").read_text(encoding="utf-8"))[0]
+        note = {"body": "x", "created_at": "2026-12-01T1", "html_url": issue["html_url"] + "#issuecomment-7"}
+        self.assertEqual([build.report(issue | {"notes": n})["last_note"] for n in ([], [note], [note | {"html_url": "javascript:1"}])], ["", note["html_url"], ""])
 
     def test_every_language_is_complete(self):
         code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8") + (build.ROOT / "tools/new.js").read_text(encoding="utf-8") + (build.ROOT / "tools/dev.py").read_text(encoding="utf-8")

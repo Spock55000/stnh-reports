@@ -45,6 +45,7 @@ AGAIN = re.compile(r"^[ \t]*\**(works now|still there)\b\**[ \t.:,!-]*(?:in[ \t]
 TO_TEST = ("fixed in dev", "pending beta testing", "fixed")
 PARTLY = "partly fixed"                                     # the same, if a comment says “works now” and “still there”
 TESTER = "tester says fixed"                                # set by triage.py after a “works now”, the report stays open
+NOTE = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/issues/\d+#issuecomment-\d+")
 DISCORD = re.compile(r"https://discord\.com/channels/[\d/]+\Z")
 SAFE_IMAGE = re.compile(r"https://(?:github\.com/user-attachments/|user-images\.githubusercontent\.com/|raw\.githubusercontent\.com/)[\w./%\-?=&]+\Z")
 
@@ -172,6 +173,7 @@ def report(issue: dict) -> dict:
             "discord": s.get("discord", "") if DISCORD.match(s.get("discord", "")) else "",
             **{k: s.get(n.lower(), "") for k, n in FIELDS + FACTS},
             "files": [{"name": m[1], "url": m[2]} for m in LINK.finditer(s.get("attachments", ""))],
+            "last_note": next((u for c in reversed(issue.get("notes", [])) if NOTE.fullmatch(u := c.get("html_url") or "")), ""),       # the comment field stands right below it
             "notes": [{"by": (c.get("user") or {}).get("login", ""), "team": c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"), "date": c["created_at"][:10], "text": c.get("body") or ""} for c in issue.get("notes", []) if not (c.get("body") or "").startswith((SIMILAR, REMINDER, CRASH))]}
 
 
@@ -439,7 +441,7 @@ def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> s
     body += dev.take(r, T)
     status = STATUS[r["status"]]
     about = " · ".join(x for x in (status["show"], ", ".join(r["tags"]), " ".join((r["mod_version"], r["edition"])).strip()) if x) + "\n" + " ".join(IMAGE.sub("", r["summary"] or r["idea"]).split())[:240]
-    return shell(f'#{r["number"]} {r["title"]}', f'<p><a href="../index.html">← {T("All reports")}</a></p><h1>{html.escape(r["title"])}</h1><p>{tags(r)}</p>{body}'
+    return shell(f'#{r["number"]} {r["title"]}', f'<p><a href="../index.html">← {T("All reports")}</a></p><h1>{html.escape(r["title"])}</h1><p>{tags(r)}</p>{dev.choose(r, T, T_title, lines(), r["last_note"] or r["url"]) if r["kind"] != "test plan" else ""}{body}'
                  f'<p><a href="{html.escape(r["url"], quote=True)}">{T("Open on GitHub")}</a> {discord}</p>', repo, "../", f'report/{r["number"]}.html', about, first_picture(r), "#" + status["color"])
 
 
@@ -455,7 +457,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "flags").mkdir(exist_ok=True)
     for f in (ROOT / "lang").glob("*.svg"):
         (out / "flags" / f.name).write_bytes(f.read_bytes())
-    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS, argus.CSS, dev.CSS, dev.QUICK_CSS, howto.CSS)), encoding="utf-8")
+    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS, argus.CSS, dev.CSS, dev.QUICK_CSS, dev.SET_CSS, howto.CSS)), encoding="utf-8")
     (out / "index.html").write_text(index(rows, repo, built), encoding="utf-8")
     (out / "files.html").write_text(files_page(repo), encoding="utf-8")
     (out / "files.js").write_text((ROOT / "tools/files.js").read_text(encoding="utf-8"), encoding="utf-8")
