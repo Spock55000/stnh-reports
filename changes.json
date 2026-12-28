@@ -1,4 +1,5 @@
 [
+{"version": "1.11", "date": "2026-12-28", "en": ["Menu: “All reports” leads back to the overview, and the current page is marked", "“Most urgent” is now “Most urgent bugs” and shows only bugs", "New order of the languages"], "de": ["Menü: „Alle Berichte“ führt zurück zur Übersicht, und die aktuelle Seite ist markiert", "„Am dringendsten“ heißt jetzt „Dringendste Fehler“ und zeigt nur Fehler", "Neue Reihenfolge der Sprachen"]},
 {"version": "1.10", "date": "2026-12-28", "en": ["New report: “More details” is now a large colored bar and names what is in it"], "de": ["Neuer Bericht: „Weitere Angaben“ ist jetzt ein großer farbiger Balken und nennt, was darin steckt"]},
 {"version": "1.9", "date": "2026-12-28", "en": ["A suggestion no longer has the tag Bug as well"], "de": ["Ein Vorschlag trägt nicht mehr zugleich das Tag „Bug“"]},
 {"version": "1.8", "date": "2026-12-28", "en": ["For the team: a comment with “Kind: Suggestion” turns a bug into a suggestion, “Kind: Bug” turns it back"], "de": ["Für das Team: Ein Kommentar mit „Kind: Suggestion“ macht aus einem Fehler einen Vorschlag, „Kind: Bug“ macht es rückgängig"]},
