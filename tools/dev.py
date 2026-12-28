@@ -5,6 +5,9 @@ import html
 
 import argus
 
+CSS = """.cmds{list-style:none;margin:8px 0;padding:0}.cmds li{display:grid;grid-template-columns:300px 1fr auto;align-items:center;gap:4px 14px;padding:7px 0;border-top:1px solid var(--line)}.cmds code{justify-self:start;border-radius:10px;font-size:.95rem;padding:4px 12px;margin:0}.cmds button{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--fg);padding:5px 12px;cursor:pointer}.cmds button:hover{border-color:var(--acc)}@media(max-width:600px){.cmds li{grid-template-columns:1fr auto}.cmds span{grid-column:1/3;grid-row:2}}"""
+COPY_LINE = """for(const b of document.querySelectorAll(".cmds button"))b.addEventListener("click",async()=>{const c=b.parentElement.firstElementChild;try{await navigator.clipboard.writeText(c.textContent);b.innerHTML=tr("Copied");setTimeout(()=>b.innerHTML=tr("Copy"),1500)}catch{getSelection().selectAllChildren(c)}})"""
+
 COPY = """document.getElementById("ai").addEventListener("click",async e=>{const b=e.currentTarget;try{const r=await fetch(b.dataset.file);if(!r.ok)throw 0;await navigator.clipboard.writeText(await r.text());b.innerHTML=tr("Copied")}catch{open(b.dataset.file)}})"""
 
 
@@ -33,11 +36,21 @@ def take(r: dict, T) -> str:
             f'<button type="button" class="big" id="ai" data-file="{n}.md" data-t="Copy for an AI">Copy for an AI</button></p></section><script>{COPY}</script>')
 
 
-def page(repo: str, T) -> str:
+def comments(T, status: list[tuple[str, str, str]], version: str) -> str:
+    """What triage.py understands. status: name, class of the colour and meaning, from labels.json. version: the newest beta, so that nobody copies an old one."""
+    row = lambda line, more, colour="": f'<li><code class="tag{" light l-" + colour if colour else ""}">{html.escape(line)}</code><span>{T(more)}</span><button type="button">{T("Copy")}</button></li>'
+    return (f'<section id="comments"><h2>{T("What you can write in a comment")}</h2><p>{T("Several lines can stand in one comment. The words stay English.")}</p></section><section><h2>{T("For everyone")}</h2><ul class="cmds">'
+            + row("works now", "The bug is gone. After a fix the report turns light green.") + row("still there", "The bug is still there. A light green report goes back.") + f'</ul><p>{T("Both lines in one comment, for example for two maps: the report turns purple.")}</p></section>'
+            f'<section><h2>{T("Change the status")}</h2><p>{T("Only with write access: write a comment under the report on GitHub, one line each. The label, the color and closing the report follow by themselves.")}</p><ul class="cmds">'
+            + "".join(row(f"Status: {name}", more, colour) for name, colour, more in status) + row(f"Fixed in: {version}", "The version in which it is fixed. Alone in a comment it also sets the status to Fixed.")
+            + row("Kind: Suggestion", "Turns a bug into a suggestion. The status stays.") + row("Kind: Bug", "Turns a suggestion back into a bug. The status stays.") + f"</ul></section><script>{COPY_LINE}</script>")
+
+
+def page(repo: str, T, status: list[tuple[str, str, str]], version: str) -> str:
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
     return f'''<h1>{T("For developers")}</h1><p class="mut">{T("How to find reports, take them along and answer them. You need no program for it.")}</p>
+{comments(T, status, version)}
 <section><h2>{T("Take one case along")}</h2><p>{T("At the end of every report: download it as a text file or copy it for an AI. Pictures, logs and save games are linked there and can be downloaded without an account.")}</p><p><a href="index.html#kind=bug&amp;sort=urgent">{T("Most urgent bugs")}</a></p></section>
-<section><h2>{T("Change the status")}</h2><p>{T("Only with write access: write a comment under the report on GitHub, one line each. The label, the color and closing the report follow by themselves.")}</p><pre>Status: To be Fixed</pre><p>{T("<b>Kind: Suggestion</b> turns a bug into a suggestion, <b>Kind: Bug</b> turns it back. The status stays.")}</p><p>{T("<b>Fixed in</b> alone is enough for a solved report. Testers then answer with <b>works now</b> or <b>still there</b>.")}</p><pre>Fixed in: 7e555e79</pre></section>
 <section><h2>{T("Let testers check something")}</h2><p>{T("Write a test plan with single points. The page counts the results.")}</p><p><a href="{gh}/issues/new?template=test_plan.yml">{T("New test plan")}</a></p></section>
 <section><h2>{T("Your own tool")}</h2><p>{T("All data is open and is renewed with every change:")}</p><ul class="short"><li><a href="index.json">index.json</a>: {T("all reports with all fields")}</li><li><code>report/5.md</code>: {T("one report as text, with its number")}</li><li><a href="llms.txt">llms.txt</a>: {T("a short list for an AI")}</li><li><a href="feed.xml">feed.xml</a>: {T("new and solved reports for a feed reader")}</li></ul></section>
 <section>{argus.head("h2", "")}<p>{T("It searches the mod, save games and logs for the cause of a bug and writes a report from it. It speaks English, German and Finnish.")}</p><p>{T("Get a report from here as your own case, by its number or link.")}</p><p><a href="{argus.TOOL}">{T("Get A.R.G.U.S.")}</a> · <a href="argus.html">{T("Report from A.R.G.U.S.")}</a></p></section>'''

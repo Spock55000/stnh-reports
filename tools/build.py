@@ -277,7 +277,7 @@ def shell(title: str, body: str, repo: str, up: str = "", path: str = "", about:
     gh = f"https://github.com/{html.escape(repo, quote=True)}"
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{head}<link rel="icon" href="{up}icon.svg" type="image/svg+xml"><script src="{up}lang.js?v={NOW}"></script><script>{LANG_SCRIPT};{THEME}</script>'
             f'<link rel="stylesheet" href="{up}style.css?v={NOW}"><link rel="alternate" type="application/atom+xml" title="STNH Reports" href="{up}feed.xml"></head><body><header class="top"><div><a class="home" href="{up}index.html">STNH Reports{T("Bugs and suggestions for Star Trek New Horizons", "small")}</a><a class="go" href="{up}new.html">{T("New report")}</a>'
-            f'<nav><a href="{up}index.html">{T("All reports")}</a><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#kind=bug&amp;sort=urgent">{T("Most urgent bugs")}</a><a href="{up}versions.html"{" aria-current=" + chr(34) + "page" + chr(34) if path == "versions.html" else ""}>{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}argus.html">A.R.G.U.S.</a><a href="{up}developers.html">{T("For developers")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a><a href="{up}changes.html">{T("Version")} {CHANGES[0]["version"]}</a></footer></body></html>')
+            f'<nav><a href="{up}index.html">{T("All reports")}</a><a href="{up}index.html#kind=suggestion">{T("Suggestions")}</a><a href="{up}index.html#kind=test+plan">{T("Test plans")}</a><a href="{up}index.html#kind=bug&amp;sort=urgent">{T("Most urgent bugs")}</a><a href="{up}versions.html"{" aria-current=" + chr(34) + "page" + chr(34) if path == "versions.html" else ""}>{T("Versions")}</a><a id="howto" href="{gh}/blob/main/HOWTO.md" data-en="{gh}/blob/main/HOWTO.md" data-other="{gh}/blob/main/howto/LANG.md">{T("How to report")}</a><details id="lang" data-up="{up}" hidden><summary aria-label="Language"></summary><div></div></details><button type="button" id="theme" aria-label="Light or dark" hidden></button></nav></div></header><main>{body}</main><footer class="foot"><a href="{up}stats.html">{T("Numbers and thanks")}</a><a href="{up}developers.html#comments">{T("What you can write in a comment")}</a><a href="{up}files.html">{T("Files for your report")}</a><a href="{up}argus.html">A.R.G.U.S.</a><a href="{up}developers.html">{T("For developers")}</a><a href="{up}feed.xml" {T_title("Put this address into a feed reader. It tells you about new and solved reports.")}>{T("Subscribe (feed)")}</a><a href="{up}changes.html">{T("Version")} {CHANGES[0]["version"]}</a></footer></body></html>')
 
 
 css = lambda light: light.replace(" ", "-")
@@ -420,7 +420,7 @@ def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> s
     notes = "".join(f'<div class="note"><b>{esc(n["by"])}</b>{" <span class=tag>Team</span>" if n["team"] else ""} <span class="mut">{n["date"]}</span>{text(n["text"])}</div>' for n in r["notes"])
     ask = {"bug": "Do you have this too? Give it a 👍 there.", "suggestion": "Do you like it? Give it a 👍 there."}.get(r["kind"], "")
     body += (f'<section><h2>{T("Notes")}</h2>{notes or "<p class=mut>" + T("None yet.") + "</p>"}<p><a href="{esc(r["url"])}">{T("Write a note on GitHub")}</a>. {T(ask) if ask else ""}{f" 👍 {r['too']}" if r["too"] else ""}</p>'
-             + (f'<p>{T("Tested again? Write <b>works now</b> or <b>still there</b>, with the version if you like.")}</p>' if r["kind"] == "bug" else "") + "</section>")
+             + (f'<p>{T("Tested again? Write <b>works now</b> or <b>still there</b>, with the version if you like.")}</p>' if r["kind"] == "bug" else "") + f'<p><a href="../developers.html#comments">{T("What you can write in a comment")}</a></p></section>')
     body += dev.take(r, T)
     status = STATUS[r["status"]]
     about = " · ".join(x for x in (status["show"], ", ".join(r["tags"]), " ".join((r["mod_version"], r["edition"])).strip()) if x) + "\n" + " ".join(IMAGE.sub("", r["summary"] or r["idea"]).split())[:240]
@@ -440,7 +440,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "flags").mkdir(exist_ok=True)
     for f in (ROOT / "lang").glob("*.svg"):
         (out / "flags" / f.name).write_bytes(f.read_bytes())
-    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS, argus.CSS)), encoding="utf-8")
+    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS, argus.CSS, dev.CSS)), encoding="utf-8")
     (out / "index.html").write_text(index(rows, repo, built), encoding="utf-8")
     (out / "files.html").write_text(files_page(repo), encoding="utf-8")
     (out / "files.js").write_text((ROOT / "tools/files.js").read_text(encoding="utf-8"), encoding="utf-8")
@@ -449,7 +449,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     offered = [f"{v} ({e})" for e in EDITION for v in versions.get(e, [])[:10]] + [f"other ({e})" for e in EDITION]
     (out / "new.html").write_text(shell("New report · STNH Reports", form.page(versions, repo, T, TAGS, ROOT, offered, NOW), repo, path="new.html", about="Report a bug or make a suggestion"), encoding="utf-8")
     (out / "new.js").write_text((ROOT / "tools/new.js").read_text(encoding="utf-8"), encoding="utf-8")
-    (out / "developers.html").write_text(shell("For developers · STNH Reports", dev.page(repo, T), repo, path="developers.html", about="How to find reports, take them along and answer them"), encoding="utf-8")
+    (out / "developers.html").write_text(shell("For developers · STNH Reports", dev.page(repo, T, [(x["show"], css(x["light"]), x["description"]) for x in STATUS.values()], (versions.get("beta") or ["7e555e79"])[0]), repo, path="developers.html", about="How to find reports, take them along and answer them"), encoding="utf-8")
     (out / "changes.html").write_text(changes_page(repo), encoding="utf-8")
     (out / "argus.html").write_text(shell("A.R.G.U.S. · STNH Reports", argus.page(T), repo, path="argus.html", about="How to report a bug straight from the tool A.R.G.U.S.", image=site(repo) + "argus.png"), encoding="utf-8")
     (out / "stats.html").write_text(shell("Numbers and thanks · STNH Reports", stats.page(rows, T), repo, path="stats.html", about="Numbers and thanks"), encoding="utf-8")

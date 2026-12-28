@@ -187,6 +187,16 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
             left = set(re.findall(r"label: ([^,}\n]+)", text)) - names
             self.assertEqual(left - {"Mod version", "Other Stellaris version", "Screenshots", "Attachments", "Mod version at the start of the save game"}, set(), f)
 
+    def test_list_of_comments_is_understood(self):
+        """Every line on the page is one that triage.py or the page knows."""
+        page = (self.out / "developers.html").read_text(encoding="utf-8")
+        lines = [html.unescape(x) for x in re.findall(r"<li><code[^>]*>([^<]+)</code>", page.split('id="comments"')[1].split("</script>")[0])]
+        status = [x for x in lines if x.startswith("Status:")]
+        self.assertEqual([triage.commands(x)[0] for x in status], list(build.STATUS))
+        for x in lines:
+            self.assertTrue(any(triage.commands(x)) or triage.kind_in(x) or build.AGAIN.search(x), x)
+        self.assertIn("../developers.html#comments", (self.out / "report/1.html").read_text(encoding="utf-8"))
+
     def test_every_language_is_complete(self):
         code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8") + (build.ROOT / "tools/new.js").read_text(encoding="utf-8") + (build.ROOT / "tools/dev.py").read_text(encoding="utf-8")
         need_js = set(re.findall(r'(?:say|add)\("([^"]+)"\)', (build.ROOT / "tools/files.js").read_text(encoding="utf-8")))

@@ -1,4 +1,5 @@
 [
+{"version": "1.12", "date": "2026-12-28", "en": ["A list of everything you can write in a comment, with a button to copy. Every report links to it"], "de": ["Eine Liste mit allem, was du in einen Kommentar schreiben kannst, mit Knopf zum Kopieren. Jeder Bericht verlinkt sie"]},
 {"version": "1.11", "date": "2026-12-28", "en": ["Menu: “All reports” leads back to the overview, and the current page is marked", "“Most urgent” is now “Most urgent bugs” and shows only bugs", "New order of the languages"], "de": ["Menü: „Alle Berichte“ führt zurück zur Übersicht, und die aktuelle Seite ist markiert", "„Am dringendsten“ heißt jetzt „Dringendste Fehler“ und zeigt nur Fehler", "Neue Reihenfolge der Sprachen"]},
 {"version": "1.10", "date": "2026-12-28", "en": ["New report: “More details” is now a large colored bar and names what is in it"], "de": ["Neuer Bericht: „Weitere Angaben“ ist jetzt ein großer farbiger Balken und nennt, was darin steckt"]},
 {"version": "1.9", "date": "2026-12-28", "en": ["A suggestion no longer has the tag Bug as well"], "de": ["Ein Vorschlag trägt nicht mehr zugleich das Tag „Bug“"]},

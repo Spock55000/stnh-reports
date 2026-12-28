@@ -34,7 +34,7 @@ Wie jemand meldet, steht in [HOWTO.md](HOWTO.md). Diesen Link kannst du Testern 
 
 **Versehentlich geschlossen?** Unten im Bericht auf **Reopen issue** klicken. Zum Kommentieren den grünen Knopf **Comment** nehmen, nicht „Close with comment“ daneben.
 
-**Mit einem Kommentar:** je eine eigene Zeile, das geht nur mit Rechten im Repo.
+**Mit einem Kommentar** (Liste zum Kopieren für Mitarbeiter: https://spock55000.github.io/stnh-reports/developers.html#comments): je eine eigene Zeile, das geht nur mit Rechten im Repo.
 
 ```
 Status: To be Fixed
