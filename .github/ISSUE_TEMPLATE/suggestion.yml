@@ -13,7 +13,7 @@ body:
     attributes:
       label: Mod version
       description: Which version of the mod is the suggestion for? The main menu shows it. Not in the list? Choose "other" for your edition and write it into the next field.
-      options: ["287b59 (release)", "f97c0bb9 (beta)", "7e555e79 (beta)", "46479a94 (beta)", "2f84d094 (beta)", "other (release)", "other (beta)"]  # auto: mod
+      options: ["287b59 (release)", "1246eb5e (beta)", "f97c0bb9 (beta)", "7e555e79 (beta)", "46479a94 (beta)", "2f84d094 (beta)", "other (release)", "other (beta)"]  # auto: mod
     validations: {required: true}
   - type: input
     id: other_mod_version
