@@ -238,5 +238,16 @@
  "More that A.R.G.U.S. can do with this page": "O que mais o A.R.G.U.S. pode fazer com esta página",
  "Get a report from here as your own case, by its number or link.": "Trazer um relato daqui como um caso seu, pelo número ou link.",
  "Compare your cases with this page: what is new, where is the status different, what is still missing here.": "Comparar os seus casos com esta página: o que é novo, onde o status é diferente e o que ainda falta aqui.",
- "Get test plans of the developers.": "Trazer os planos de teste dos desenvolvedores."
+ "Get test plans of the developers.": "Trazer os planos de teste dos desenvolvedores.",
+ "Collect the points here. Nothing is sent before you click <b>Create</b> on GitHub.": "Junte aqui os pontos. Nada é enviado antes de você clicar em <b>Create</b> no GitHub.",
+ "Add a point": "Adicionar um ponto",
+ "From a report": "De um relatório",
+ "What to do": "O que fazer",
+ "Add to the list": "Adicionar à lista",
+ "Nothing in the list yet.": "Ainda não há nada na lista.",
+ "Remove": "Remover",
+ "Where do the points go?": "Para onde vão os pontos?",
+ "What is the plan about?": "Sobre o que é o plano?",
+ "Let testers check this": "Pedir aos testadores que verifiquem",
+ "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Os pontos foram copiados. No GitHub escolha <b>Edit</b> na primeira publicação, cole-os abaixo do último ponto e salve."
 }

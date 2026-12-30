@@ -263,10 +263,18 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
         note = {"body": "x", "created_at": "2026-12-01T1", "html_url": issue["html_url"] + "#issuecomment-7"}
         self.assertEqual([build.report(issue | {"notes": n})["last_note"] for n in ([], [note], [note | {"html_url": "javascript:1"}])], ["", note["html_url"], ""])
 
+    @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_the_points_of_the_page_can_be_read(self):
+        js = f"""const p=require({json.dumps(str(build.ROOT / "tools/plan.js"))});console.log(JSON.stringify([p.points([{{title:"Trade\\nroute",steps:"Open the market\\n- [ ] 9 no point\\n## no heading",expect:"A price\\nin blue",from:10}},{{title:"Map",steps:"",expect:"",from:0}}],4),p.next({{points:[{{no:"1.2"}},{{no:"7"}},{{no:"a"}}]}}),p.next({{points:[]}})]))"""
+        text, after, first = json.loads(subprocess.run(["node", "-e", js], capture_output=True, check=True, encoding="utf-8").stdout)
+        got = plans.read(build.sections("### Points\n\n" + text)["points"])
+        self.assertEqual([(p["no"], p["title"], p["steps"], p["expect"]) for p in got], [("4", "Trade route", "Open the market\n9 no point\nno heading\nSee #10", "A price\nin blue"), ("5", "Map", "", "")])
+        self.assertEqual((after, first), (8, 1))
+
     def test_every_language_is_complete(self):
-        code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8") + (build.ROOT / "tools/new.js").read_text(encoding="utf-8") + (build.ROOT / "tools/dev.py").read_text(encoding="utf-8")
+        code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plan.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plan.js").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8") + (build.ROOT / "tools/new.js").read_text(encoding="utf-8") + (build.ROOT / "tools/dev.py").read_text(encoding="utf-8")
         need_js = set(re.findall(r'(?:say|add)\("([^"]+)"\)', (build.ROOT / "tools/files.js").read_text(encoding="utf-8")))
-        need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", ""), ("Reports", ""), ("Still open", ""), ("Changed", ""), ("GitHub is open in a new tab. No new tab? Then click here:", ""), ("The text is long, so it was copied. On GitHub click into the field <b>Report</b> and press Ctrl + V.", ""), ("The text is too long and could not be copied. Please shorten it a little.", ""), ("Solved", ""), ("People who helped", "")}
+        need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", ""), ("Reports", ""), ("Still open", ""), ("Changed", ""), ("GitHub is open in a new tab. No new tab? Then click here:", ""), ("The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.", ""), ("The text is long, so it was copied. On GitHub click into the field <b>Report</b> and press Ctrl + V.", ""), ("The text is too long and could not be copied. Please shorten it a little.", ""), ("Solved", ""), ("People who helped", "")}
         need = {a or b for a, b in need} | {n for _, n in build.FIELDS + build.FACTS} | {x["description"] for x in build.STATUS.values()} | {x.capitalize() for x in build.LIGHTS}
         for f in self.out.rglob("*.html"):
             need |= {html.unescape(x) for x in re.findall(r' data-t[tp]?="([^"]*)"', f.read_text(encoding="utf-8"))}

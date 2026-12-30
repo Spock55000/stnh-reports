@@ -87,5 +87,5 @@ function start() {
   show();
   fetch("index.json").then(r => r.json()).then(x => { rows = x; show() }).catch(() => {});
 }
-if (typeof document !== "undefined") addEventListener("DOMContentLoaded", start);
+if (typeof document !== "undefined") addEventListener("DOMContentLoaded", () => document.getElementById("form") && start());
 if (typeof module !== "undefined") module.exports = {address, like, write};

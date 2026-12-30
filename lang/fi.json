@@ -238,5 +238,16 @@
  "More that A.R.G.U.S. can do with this page": "Mitä muuta A.R.G.U.S. osaa tehdä tämän sivun kanssa",
  "Get a report from here as your own case, by its number or link.": "Hae täältä raportti omaksi tapaukseksesi numerolla tai linkillä.",
  "Compare your cases with this page: what is new, where is the status different, what is still missing here.": "Vertaa tapauksiasi tähän sivuun: mikä on uutta, missä tila on eri ja mitä täältä vielä puuttuu.",
- "Get test plans of the developers.": "Hae kehittäjien testaussuunnitelmia."
+ "Get test plans of the developers.": "Hae kehittäjien testaussuunnitelmia.",
+ "Collect the points here. Nothing is sent before you click <b>Create</b> on GitHub.": "Kerää kohdat tähän. Mitään ei lähetetä, ennen kuin napsautat GitHubissa <b>Create</b>.",
+ "Add a point": "Lisää kohta",
+ "From a report": "Raportista",
+ "What to do": "Mitä tehdään",
+ "Add to the list": "Lisää luetteloon",
+ "Nothing in the list yet.": "Luettelo on vielä tyhjä.",
+ "Remove": "Poista",
+ "Where do the points go?": "Minne kohdat menevät?",
+ "What is the plan about?": "Mistä suunnitelmassa on kyse?",
+ "Let testers check this": "Anna testaajien tarkistaa",
+ "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Kohdat on kopioitu. Valitse GitHubissa ensimmäisestä viestistä <b>Edit</b>, liitä ne viimeisen kohdan alle ja tallenna."
 }

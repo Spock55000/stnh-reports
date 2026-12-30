@@ -16,6 +16,7 @@ import argus
 import dev
 import form
 import howto
+import plan
 import plans
 import stats
 
@@ -457,7 +458,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "flags").mkdir(exist_ok=True)
     for f in (ROOT / "lang").glob("*.svg"):
         (out / "flags" / f.name).write_bytes(f.read_bytes())
-    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS, argus.CSS, dev.CSS, dev.QUICK_CSS, dev.SET_CSS, howto.CSS)), encoding="utf-8")
+    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS, argus.CSS, dev.CSS, dev.QUICK_CSS, dev.SET_CSS, plan.CSS, howto.CSS)), encoding="utf-8")
     (out / "index.html").write_text(index(rows, repo, built), encoding="utf-8")
     (out / "files.html").write_text(files_page(repo), encoding="utf-8")
     (out / "files.js").write_text((ROOT / "tools/files.js").read_text(encoding="utf-8"), encoding="utf-8")
@@ -466,6 +467,9 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     offered = [f"{v} ({e})" for e in EDITION for v in versions.get(e, [])[:10]] + [f"other ({e})" for e in EDITION]
     (out / "new.html").write_text(shell("New report · STNH Reports", form.page(versions, repo, T, TAGS, ROOT, offered, NOW), repo, path="new.html", about="Report a bug or make a suggestion"), encoding="utf-8")
     (out / "new.js").write_text((ROOT / "tools/new.js").read_text(encoding="utf-8"), encoding="utf-8")
+    beta = [x for x in offered if x.endswith("(beta)") and not x.startswith("other")]
+    (out / "plan.html").write_text(shell("New test plan · STNH Reports", plan.page(repo, T, beta + [x for x in offered if x.endswith("(release)") and not x.startswith("other")], NOW), repo, path="plan.html", about="Collect points for the testers"), encoding="utf-8")
+    (out / "plan.js").write_text((ROOT / "tools/plan.js").read_text(encoding="utf-8"), encoding="utf-8")
     (out / "developers.html").write_text(shell("For developers · STNH Reports", dev.page(repo, T, lines(), (versions.get("beta") or ["7e555e79"])[0]), repo, path="developers.html", about="How to find reports, take them along and answer them"), encoding="utf-8")
     (out / "howto.html").write_text(howto_page(rows, repo), encoding="utf-8")
     (out / "changes.html").write_text(changes_page(repo), encoding="utf-8")

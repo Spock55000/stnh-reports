@@ -238,5 +238,16 @@
  "More that A.R.G.U.S. can do with this page": "Что ещё A.R.G.U.S. умеет с этой страницей",
  "Get a report from here as your own case, by its number or link.": "Забрать отсюда сообщение как собственный случай, по номеру или ссылке.",
  "Compare your cases with this page: what is new, where is the status different, what is still missing here.": "Сравнить ваши случаи с этой страницей: что нового, где статус отличается и чего здесь ещё не хватает.",
- "Get test plans of the developers.": "Забрать планы тестов разработчиков."
+ "Get test plans of the developers.": "Забрать планы тестов разработчиков.",
+ "Collect the points here. Nothing is sent before you click <b>Create</b> on GitHub.": "Соберите здесь пункты. Ничего не отправляется, пока вы не нажмёте <b>Create</b> на GitHub.",
+ "Add a point": "Добавить пункт",
+ "From a report": "Из отчёта",
+ "What to do": "Что сделать",
+ "Add to the list": "В список",
+ "Nothing in the list yet.": "В списке пока ничего нет.",
+ "Remove": "Убрать",
+ "Where do the points go?": "Куда добавить пункты?",
+ "What is the plan about?": "О чём этот план?",
+ "Let testers check this": "Дать тестерам на проверку",
+ "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Пункты скопированы. На GitHub выберите <b>Edit</b> в первом сообщении, вставьте их под последним пунктом и сохраните."
 }

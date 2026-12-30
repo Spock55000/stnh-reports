@@ -238,5 +238,16 @@
  "More that A.R.G.U.S. can do with this page": "Beth arall y gall A.R.G.U.S. ei wneud gyda'r dudalen hon",
  "Get a report from here as your own case, by its number or link.": "Cael adroddiad o'r fan hon fel eich achos eich hun, yn ôl ei rif neu ei ddolen.",
  "Compare your cases with this page: what is new, where is the status different, what is still missing here.": "Cymharu eich achosion â'r dudalen hon: beth sy'n newydd, ble mae'r statws yn wahanol, beth sydd ar goll yma o hyd.",
- "Get test plans of the developers.": "Cael cynlluniau profi'r datblygwyr."
+ "Get test plans of the developers.": "Cael cynlluniau profi'r datblygwyr.",
+ "Collect the points here. Nothing is sent before you click <b>Create</b> on GitHub.": "Casglwch y pwyntiau yma. Ni anfonir dim cyn i chi glicio <b>Create</b> ar GitHub.",
+ "Add a point": "Ychwanegu pwynt",
+ "From a report": "O adroddiad",
+ "What to do": "Beth i'w wneud",
+ "Add to the list": "Ychwanegu at y rhestr",
+ "Nothing in the list yet.": "Dim byd yn y rhestr eto.",
+ "Remove": "Tynnu",
+ "Where do the points go?": "Ble mae'r pwyntiau'n mynd?",
+ "What is the plan about?": "Am beth mae'r cynllun?",
+ "Let testers check this": "Gofyn i brofwyr wirio hyn",
+ "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Mae'r pwyntiau wedi'u copïo. Ar GitHub dewiswch <b>Edit</b> yn y neges gyntaf, gludwch nhw o dan y pwynt olaf a chadwch."
 }

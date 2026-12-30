@@ -62,7 +62,7 @@ def quick(T, T_title, status: list[tuple[str, str, str]], up: str) -> str:
             + line("works now", "The bug is gone. After a fix the report turns light green.") + line("still there", "The bug is still there. A light green report goes back.")
             + f'</p><p>{T("Only for invited people, for others nothing happens:")}</p><p class="all">' + "".join(line(f"Status: {name}", more, colour) for name, colour, more in status)
             + line("Fixed in: ", "The version in which it is fixed. Alone in a comment it also sets the status to Fixed.") + line("Kind: Suggestion", "Turns a bug into a suggestion. The status stays.") + line("Kind: Bug", "Turns a suggestion back into a bug. The status stays.")
-            + f'</p><p><a href="{up}developers.html#comments">{T("What you can write in a comment")}</a></p></div></details><script>{QUICK}</script>')
+            + f'</p><p><a href="{up}developers.html#comments">{T("What you can write in a comment")}</a> · <a href="{up}plan.html">{T("New test plan")}</a></p></div></details><script>{QUICK}</script>')
 
 
 def choose(r: dict, T, T_title, status: list[tuple[str, str, str]], url: str) -> str:
@@ -73,7 +73,7 @@ def choose(r: dict, T, T_title, status: list[tuple[str, str, str]], url: str) ->
     kind = {"bug": line("Kind: Suggestion", "Kind: Suggestion", "Turns a bug into a suggestion. The status stays."), "suggestion": line("Kind: Bug", "Kind: Bug", "Turns a suggestion back into a bug. The status stays.")}.get(r["kind"], "")
     return (f'<details id="set"><summary>{T("Set status")}</summary><section><p>{T("1. Click a line below. It is copied, and GitHub opens in a new tab.")}</p><p>{T("2. On GitHub click into the comment field at the very bottom and press <b>Ctrl + V</b>.")}</p><p>{T("3. Click the green button <b>Comment</b>. After a few minutes the new status is on this page.")}</p>{tested}<p>{T("Only for invited people, for others nothing happens:")}</p><p class="all">'
             + "".join(line(f"Status: {name}", name, more, colour, name == now) for name, colour, more in status) + kind
-            + f'</p><p id="go" role="status" hidden><code></code> <a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{T("Copied. If GitHub did not open, click here.")}</a></p><p class="mut">{T("Without typing: on GitHub click the gear next to <b>Labels</b> and choose the new status. The old one disappears by itself.")}</p></section></details><script>{SET}</script>')
+            + f'</p><p id="go" role="status" hidden><code></code> <a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{T("Copied. If GitHub did not open, click here.")}</a></p><p class="mut">{T("Without typing: on GitHub click the gear next to <b>Labels</b> and choose the new status. The old one disappears by itself.")}</p></section></details><p><a class="ask" href="../plan.html#{r["number"]}">＋ {T("Let testers check this")}</a></p><script>{SET}</script>')
 
 
 def page(repo: str, T, status: list[tuple[str, str, str]], version: str) -> str:
@@ -81,6 +81,6 @@ def page(repo: str, T, status: list[tuple[str, str, str]], version: str) -> str:
     return f'''<h1>{T("For developers")}</h1><p class="mut">{T("How to find reports, take them along and answer them. You need no program for it.")}</p>
 {comments(T, status, version)}
 <section><h2>{T("Take one case along")}</h2><p>{T("At the end of every report: download it as a text file or copy it for an AI. Pictures, logs and save games are linked there and can be downloaded without an account.")}</p><p><a href="index.html#kind=bug&amp;sort=urgent">{T("Most urgent bugs")}</a></p></section>
-<section><h2>{T("Let testers check something")}</h2><p>{T("Write a test plan with single points. The page counts the results.")}</p><p><a href="{gh}/issues/new?template=test_plan.yml">{T("New test plan")}</a></p></section>
+<section><h2>{T("Let testers check something")}</h2><p>{T("Write a test plan with single points. The page counts the results.")}</p><p><a href="plan.html">{T("New test plan")}</a></p></section>
 <section><h2>{T("Your own tool")}</h2><p>{T("All data is open and is renewed with every change:")}</p><ul class="short"><li><a href="index.json">index.json</a>: {T("all reports with all fields")}</li><li><code>report/5.md</code>: {T("one report as text, with its number")}</li><li><a href="llms.txt">llms.txt</a>: {T("a short list for an AI")}</li><li><a href="feed.xml">feed.xml</a>: {T("new and solved reports for a feed reader")}</li></ul></section>
 <section>{argus.head("h2", "")}<p>{T("It searches the mod, save games and logs for the cause of a bug and writes a report from it. It speaks English, German and Finnish.")}</p><p>{T("Get a report from here as your own case, by its number or link.")}</p><p><a href="{argus.TOOL}">{T("Get A.R.G.U.S.")}</a> · <a href="argus.html">{T("Report from A.R.G.U.S.")}</a></p></section>'''
