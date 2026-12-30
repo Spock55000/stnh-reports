@@ -45,7 +45,7 @@ Tarvitset vain ilmaisen GitHub-tilin.
 
 **Testasitko korjauksen?** Kirjoita kommentti, jonka alussa on `works now` (toimii nyt) tai `still there` (yhä jäljellä), halutessasi myös versio. Yleiskatsaus laskee ne. Korjauksen jälkeen `works now` muuttaa raportin vaaleanvihreäksi. Molemmat samassa kommentissa, esimerkiksi kahdelle kartalle, muuttavat sen violetiksi. Se pysyy avoinna, kunnes tiimi sulkee sen.
 
-**Testaussuunnitelmat:** kehittäjät luettelevat tarkistettavia kohtia. Vastaa kommentilla, yksi rivi kohtaa kohden: `1.1 ok`, `1.1 bug mitä tapahtui` tai `1.1 skip`.
+**Testaussuunnitelmat:** kehittäjät luettelevat tarkistettavia kohtia. Vastaa kommentilla, yksi rivi kohtaa kohden: `1.1 ok`, `1.1 bug mitä tapahtui` tai `1.1 skip`. `Taking: 1.1` kertoo muille, että testaat kohtaa, `Giving back: 1.1` vapauttaa sen.
 
 **Käytätkö A.R.G.U.S.-työkalua?** Se voi lähettää raportin itse, [näin se toimii](https://spock55000.github.io/stnh-reports/argus.html).
 

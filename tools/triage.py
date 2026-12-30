@@ -13,6 +13,7 @@
   If the reporter answers a question, the report goes back to “seen”.
   Anybody can say “works now” to a fix that waits for a test: the report becomes “tester says fixed” and stays open. “still there” takes that back.
   Both in one comment, for example for two maps: “partly fixed”. After that only the team changes the status, nobody else knows if every case was tested.
+  If a point of a test plan asks for something else after an edit, a comment says so, and older results no longer count for it.
   A new report that names the same event or key as an older one gets a comment with links to it.
 """
 from __future__ import annotations
@@ -26,7 +27,8 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from build import AGAIN, CRASH, DONE, PARTLY, SIMILAR, STATUS, TESTER, fetch, fetch_pages, kind_of, label, report, similar, site, status_name, tags_in
+import plans
+from build import AGAIN, CRASH, DONE, PARTLY, SIMILAR, STATUS, TESTER, fetch, fetch_pages, kind_of, label, report, sections, similar, site, status_name, tags_in
 
 COMMAND = re.compile(r"^[ \t]*\**(status|fixed in|kind)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
 BUG, SUGGESTION = "tag: Bug", "kind: suggestion"
@@ -157,6 +159,19 @@ def ask_for_crash(issue: dict, repo: str) -> str:
             "The page takes out user names and leaves out `minidump.dmp`. Please do not upload that file, it can contain your account. No folder there? Then please add `error.log`.\n")
 
 
+def changed_points(event: dict, issue: dict, notes) -> str:
+    """Comment after a test plan was edited, empty if nobody has answered to the changed points. notes(): the comments."""
+    before = (event.get("changes", {}).get("body") or {}).get("from")
+    if event.get("action") != "edited" or before is None or kind_of(issue) != "test plan":
+        return ""
+    old, new = (sections(x).get("points", "") for x in (before, issue.get("body") or ""))
+    if not (other := plans.changed(old, new)):
+        return ""
+    known = {p["no"] for p in plans.read(new, notes()) if p["takers"] or p["results"]}
+    nos = ", ".join(n for n in other if n in known)
+    return f"{plans.CHANGED}\nThese points ask for something else now. Results from before count for the old wording, please have another look.\n\nChanged: {nos}\n" if nos else ""
+
+
 def call(method: str, url: str, token: str, data: dict | None = None):
     req = urllib.request.Request(url, method=method, data=json.dumps(data).encode() if data is not None else None,
                                  headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
@@ -210,6 +225,8 @@ def main():
     if name == "issues" and event["action"] == "opened" and kind_of(issue) != "test plan":
         for text in filter(None, (hint(fetch(repo, token), issue), ask_for_crash(issue, repo))):
             call("POST", f"{url}/comments", token, {"body": text})
+    if name == "issues" and (text := changed_points(event, issue, lambda: fetch_pages(f"{url}/comments", token))):
+        call("POST", f"{url}/comments", token, {"body": text})
 
 
 if __name__ == "__main__":

@@ -79,7 +79,48 @@ class Build(unittest.TestCase):
         self.assertIn('2/3 <span data-t="points tested">', (self.out / "index.html").read_text(encoding="utf-8"))
         self.assertNotIn("<b>no route", (self.out / "report/10.html").read_text(encoding="utf-8"))
         again = plans.read((self.out / "report/10.txt").read_text(encoding="utf-8"))
-        self.assertEqual([p | {"results": []} for p in r["points"]], again)
+        self.assertEqual([p | {"results": [], "takers": []} for p in r["points"]], again)
+
+    def pool(self, *notes, text="- [ ] 1 Trade\n- [ ] 2 Map"):
+        """notes: who, text, day it was written, and optionally: day it was edited, role, kind of account"""
+        rows = [{"user": {"login": n[0], "type": (n + (n[2], "NONE", "User")[len(n) - 3:])[5]}, "body": n[1], "created_at": f"2026-12-{n[2]}T12:00:00Z", "updated_at": f"2026-12-{(n + (n[2],))[3]}T12:00:00Z", "author_association": (n + (n[2], "NONE")[len(n) - 3:])[4]} for n in notes]
+        return plans.read(text, rows)
+
+    def test_who_tests_what(self):
+        one, two = self.pool(("a", "Taking: 1, 2, 7", "01"), ("b", "**Taking:** 1", "02"), ("a", "Giving back: 2", "03"), ("c", "Giving back: 1", "04"))
+        self.assertEqual([one["takers"], two["takers"]], [[{"by": "a", "since": "2026-12-01", "last": "2026-12-03"}, {"by": "b", "since": "2026-12-02", "last": "2026-12-02"}], []])
+        one, _ = self.pool(("a", "Taking: 1", "01"), ("a", "Taking: 1", "20"))
+        self.assertEqual(one["takers"], [{"by": "a", "since": "2026-12-01", "last": "2026-12-20"}])
+        for text in ("> Taking: 1", "```\nTaking: 1\n1 ok\n```", "I am Taking: 1", "Changed: 1"):
+            one, _ = self.pool(("a", text, "01"))
+            self.assertEqual((one["takers"], one["results"]), ([], []), text)
+        one, _ = self.pool(("x[bot]", "Taking: 1\n1 ok", "01", "01", "NONE", "Bot"))
+        self.assertEqual((one["takers"], one["results"]), ([], []))
+
+    def test_result_ends_the_taking(self):
+        one, two = self.pool(("a", "Taking: 1, 2\n1 bug no route, Mod 7E555e79 see #45", "01"))
+        self.assertEqual((one["takers"], [t["by"] for t in two["takers"]]), ([], ["a"]))
+        self.assertEqual(one["results"], [{"by": "a", "state": "bug", "note": "no route, Mod 7E555e79 see #45", "date": "2026-12-01", "mod": "7e555e79", "report": 45, "old": False}])
+        one, two = self.pool(("a", "1 ok 2026-12-09\n2 ok 2027-01-01", "01", "10"))                 # added later. A day outside of the comment does not count
+        self.assertEqual([p["results"][0]["date"] for p in (one, two)], ["2026-12-09", "2026-12-01"])
+
+    def test_only_the_team_closes_a_point(self):
+        self.assertEqual([p["closed"] for p in self.pool(("a", "Close: 1", "01"), ("b", "Close: 2", "02", "02", "COLLABORATOR"))], ["", "2026-12-02"])
+        self.assertEqual([p["closed"] for p in self.pool(("b", "Close: 1, 2", "01", "01", "OWNER"), ("b", "Reopen: 1", "02", "02", "OWNER"))], ["", "2026-12-01"])
+
+    def test_a_point_that_asks_for_something_else(self):
+        self.assertEqual(plans.changed("- [ ] 1 Trade route\n- [ ] 2 Map", "- [ ] 1 Trade routes!\n- [ ] 2 Fleets\n- [ ] 3 New"), ["2"])
+        mark = ("github-actions[bot]", plans.CHANGED + "\nText\n\nChanged: 1", "05", "05", "NONE", "Bot")
+        one, two = self.pool(("a", "1 ok\n2 ok", "01"), ("c", "1 ok 2026-12-07", "02", "08"), mark, ("b", "1 ok", "06"))
+        self.assertEqual([[r["old"] for r in p["results"]] for p in (one, two)], [[True, False, False], [False]])
+        self.assertEqual([plans.tested(p) for p in self.pool(("a", "1 ok", "01"), mark)], [False, False])
+        body = lambda t: f"### Points\n\n- [ ] 1 {t}\n- [ ] 2 Map"
+        issue = {"title": "[Test plan] T", "labels": [], "body": body("Fleets")}
+        event = {"action": "edited", "changes": {"body": {"from": body("Trade")}}}
+        note = [{"user": {"login": "a"}, "body": "1 ok", "created_at": "2026-12-01T12:00:00Z"}]
+        text = triage.changed_points(event, issue, lambda: note)
+        self.assertTrue(text.startswith(plans.CHANGED) and text.endswith("Changed: 1\n"))
+        self.assertEqual([triage.changed_points(e, i, lambda: n) for e, i, n in ((event, issue, []), (event, issue | {"title": "[Bug] T"}, note), ({"action": "opened"}, issue, note), (event, issue | {"body": body("Trade!")}, note))], [""] * 4)
 
     def test_plan_without_numbers(self):
         self.assertEqual([p["no"] for p in plans.read("[ ] A thing\n[ ] 1 Other\n[ ] Third")], ["2", "1", "3"])

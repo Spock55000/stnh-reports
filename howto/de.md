@@ -45,7 +45,7 @@ Du brauchst nur ein kostenloses GitHub-Konto.
 
 **Eine Behebung getestet?** Schreib einen Kommentar, der mit `works now` (geht jetzt) oder `still there` (noch da) beginnt, gern mit Version. Die Übersicht zählt mit. Nach einer Behebung färbt `works now` den Bericht hellgrün. Beides in einem Kommentar, etwa für zwei Karten, färbt ihn violett. Er bleibt offen, bis das Team ihn abschließt.
 
-**Testpläne:** Die Entwickler nennen Punkte zum Prüfen. Antworte mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug was passiert ist` (auf Englisch) oder `1.1 skip` (nicht prüfbar).
+**Testpläne:** Die Entwickler nennen Punkte zum Prüfen. Antworte mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug was passiert ist` (auf Englisch) oder `1.1 skip` (nicht prüfbar). Mit `Taking: 1.1` sagst du den anderen, dass du einen Punkt testest, mit `Giving back: 1.1` gibst du ihn zurück.
 
 **Du nutzt das Werkzeug A.R.G.U.S.?** Es kann den Bericht selbst schicken, [so geht es](https://spock55000.github.io/stnh-reports/argus.html).
 

@@ -43,7 +43,7 @@ You need a free GitHub account. That is all.
 
 **Tested a fix?** Write a comment that starts with `works now` or `still there`, with the version if you like. The overview counts them. After a fix, `works now` turns the report light green. Both in one comment, for example for two maps, turn it purple. It stays open until the team closes it.
 
-**Test plans:** the developers list points to check. Answer with a comment, one line per point: `1.1 ok`, `1.1 bug what happened` or `1.1 skip`.
+**Test plans:** the developers list points to check. Answer with a comment, one line per point: `1.1 ok`, `1.1 bug what happened` or `1.1 skip`. `Taking: 1.1` tells the others that you are testing a point, `Giving back: 1.1` frees it again.
 
 **You use the tool A.R.G.U.S.?** It can send the report itself, [here is how](https://spock55000.github.io/stnh-reports/argus.html).
 

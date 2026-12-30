@@ -174,7 +174,7 @@ def report(issue: dict) -> dict:
             **{k: s.get(n.lower(), "") for k, n in FIELDS + FACTS},
             "files": [{"name": m[1], "url": m[2]} for m in LINK.finditer(s.get("attachments", ""))],
             "last_note": next((u for c in reversed(issue.get("notes", [])) if NOTE.fullmatch(u := c.get("html_url") or "")), ""),       # the comment field stands right below it
-            "notes": [{"by": (c.get("user") or {}).get("login", ""), "team": c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"), "date": c["created_at"][:10], "text": c.get("body") or ""} for c in issue.get("notes", []) if not (c.get("body") or "").startswith((SIMILAR, REMINDER, CRASH))]}
+            "notes": [{"by": (c.get("user") or {}).get("login", ""), "team": c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"), "date": c["created_at"][:10], "text": c.get("body") or ""} for c in issue.get("notes", []) if not (c.get("body") or "").startswith((SIMILAR, REMINDER, CRASH, plans.CHANGED))]}
 
 
 def connect(rows: list[dict], versions: dict):
@@ -302,7 +302,7 @@ def tags(r: dict) -> str:
     small = lambda s: f'<span class="tag">{html.escape(s)}</span>'
     game = f' · Stellaris {html.escape(r["game_version"])}' if r["game_version"] else ""
     good, bad = (sum(a["works"] is x for a in r["again"]) for x in (True, False))
-    done = sum(bool(p["results"]) for p in r["points"])
+    done = sum(plans.tested(p) for p in r["points"])
     return (pill(r) + (f'<span class="tag"><b>{T(r["kind"].capitalize())}</b></span>' if r["kind"] in KINDS else "") + (small(f"✓ works now: {good}") if good else "") + (small(f"✗ still there: {bad}") if bad else "")
             + (f'<span class="tag">{done}/{len(r["points"])} {T("points tested")}</span>' if r["points"] else "") + "".join(small(t) for t in r["tags"]) + (small(r["edition"]) if r["edition"] else f'<span class="tag">{T("edition unknown")}</span>')
             + ('' + f'<span class="tag warn" {T_title("There is a newer version. Does it still happen?")}>{T("older version")}</span>' if r.get("old_version") else "")

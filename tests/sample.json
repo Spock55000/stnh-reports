@@ -356,7 +356,7 @@
     },
     "author_association": "NONE",
     "created_at": "2026-12-25T10:00:00Z",
-    "body": "1.1: ok\n9.9 ok"
+    "body": "1.1: ok\n9.9 ok\nTaking: 1.2, 3, 9.9"
    }
   ],
   "body": "### Edition\n\nbeta\n\n### Mod version\n\n7e555e79 (beta)\n\n### Stellaris version\n\n4.6.2\n\n### Summary\n\nTrade was rebuilt. Please check these points.\n\n### Points\n\n- [ ] 1.1 Trade route\n    Build two starbases.\n    Connect them.\n    Expected: a route appears\n    Wrong: <b>no route</b>\n    Empire: Ferengi\n- [ ] 1.2 Trade value\n    Look at the planet.\n- [ ] Tooltip"

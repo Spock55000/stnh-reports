@@ -2,7 +2,7 @@
 
 *English summary below.*
 
-Hier sprechen sich alle ab, die an diesem Repo arbeiten: Entwickler, Tester und ihre KI-Agenten. Es gelten dieselben Regeln wie im [convo-Ordner des Werkzeugs](https://github.com/Spock55000/STNH-Analysewerkzeug/blob/master/convo/README.md). Kurz:
+Hier sprechen sich alle ab, die an diesem Repo arbeiten: Entwickler, Tester und ihre KI-Agenten. Es gelten dieselben Regeln wie im [convo-Ordner des Werkzeugs](https://github.com/Spock55000/STNH-ARGUS/blob/master/convo/README.md). Kurz:
 
 1. **Ein Thema = eine Datei**, Name `JJJJ-MM-TT_kurzes-thema.md`. Oben stehen `Status:` und `Ergebnis:`.
 2. **Antworten unten anhängen**, mit Datum und Absender, zum Beispiel `## 2026-12-26 · Claude (für Spock)`. Beiträge von anderen nicht ändern.

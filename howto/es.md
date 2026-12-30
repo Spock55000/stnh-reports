@@ -45,7 +45,7 @@ Solo necesitas una cuenta gratuita de GitHub.
 
 **¿Has probado una corrección?** Escribe un comentario que empiece por `works now` (ya funciona) o `still there` (sigue ahí), si quieres con la versión. La vista general los cuenta. Tras una corrección, `works now` pone el informe en verde claro. Ambos en un mismo comentario, por ejemplo para dos mapas, lo ponen en morado. Sigue abierto hasta que el equipo lo cierre.
 
-**Planes de prueba:** los desarrolladores indican puntos que comprobar. Responde con un comentario, una línea por punto: `1.1 ok`, `1.1 bug lo que ocurrió` (en inglés) o `1.1 skip` (no se puede probar).
+**Planes de prueba:** los desarrolladores indican puntos que comprobar. Responde con un comentario, una línea por punto: `1.1 ok`, `1.1 bug lo que ocurrió` (en inglés) o `1.1 skip` (no se puede probar). `Taking: 1.1` dice a los demás que estás probando un punto, `Giving back: 1.1` lo libera.
 
 **¿Usas la herramienta A.R.G.U.S.?** Puede enviar el informe ella misma, [así se hace](https://spock55000.github.io/stnh-reports/argus.html).
 

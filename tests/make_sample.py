@@ -27,7 +27,7 @@ rows = [
     issue(8, "Sample: sort the building list by name", "seen", "", "### Now\n\nThe order looks random.\n\n### Suggestion\n\nSort by name.\n\n### Why\n\nFaster to find.", kind="Suggestion"),
     issue(9, "Sample: the same as number 5", "duplicate", "Bug, 3D (Models)", "### Summary\n\nWhite ship.", "closed", closed="2026-12-24T10:00:00Z"),
     issue(10, "Sample: new trade system", "open", "", "### Summary\n\nTrade was rebuilt. Please check these points.\n\n### Points\n\n- [ ] 1.1 Trade route\n    Build two starbases.\n    Connect them.\n    Expected: a route appears\n    Wrong: <b>no route</b>\n    Empire: Ferengi\n- [ ] 1.2 Trade value\n    Look at the planet.\n- [ ] Tooltip", kind="Test plan",
-          notes=[("tester2", "NONE", "1.1 ok\n1.2 bug the value is 0 <img src=x>"), ("tester3", "NONE", "1.1: ok\n9.9 ok")]),
+          notes=[("tester2", "NONE", "1.1 ok\n1.2 bug the value is 0 <img src=x>"), ("tester3", "NONE", "1.1: ok\n9.9 ok\nTaking: 1.2, 3, 9.9")]),
     issue(11, "Sample: Xindi missing on the map", "tester says fixed", "Bug, Generation (Map)", "### Summary\n\nThe Xindi are not on the map.", extra="\n\n### Fixed in\n\n0a1b2c3d", way=((21, "open"), (22, "pending beta testing"), (25, "tester says fixed")),
           notes=[("tester2", "NONE", "Retested:\nworks now in 0a1b2c3d: 3K Map, new game")]),
     issue(12, "Sample: start fleets missing on one map", "partly fixed", "Bug, Event", "### Summary\n\nNo fleets after one month.", extra="\n\n### Fixed in\n\n0a1b2c3d", way=((21, "open"), (22, "pending beta testing"), (25, "partly fixed")),

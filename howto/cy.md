@@ -45,7 +45,7 @@ Dim ond cyfrif GitHub am ddim sydd ei angen arnoch.
 
 **Wedi profi ateb?** Ysgrifennwch sylw sy'n dechrau gyda `works now` (yn gweithio nawr) neu `still there` (yn dal yno), gyda'r fersiwn os hoffech. Mae'r trosolwg yn eu cyfrif. Ar ôl trwsio, mae `works now` yn troi'r adroddiad yn wyrdd golau. Mae'r ddau mewn un sylw, er enghraifft ar gyfer dau fap, yn ei droi'n borffor. Mae'n aros ar agor nes i'r tîm ei gau.
 
-**Cynlluniau profi:** mae'r datblygwyr yn rhestru pwyntiau i'w gwirio. Atebwch gyda sylw, un llinell i bob pwynt: `1.1 ok`, `1.1 bug beth ddigwyddodd` neu `1.1 skip`.
+**Cynlluniau profi:** mae'r datblygwyr yn rhestru pwyntiau i'w gwirio. Atebwch gyda sylw, un llinell i bob pwynt: `1.1 ok`, `1.1 bug beth ddigwyddodd` neu `1.1 skip`. Mae `Taking: 1.1` yn dweud wrth y lleill eich bod yn profi pwynt, mae `Giving back: 1.1` yn ei ryddhau.
 
 **Ydych chi'n defnyddio'r offeryn A.R.G.U.S.?** Gall anfon yr adroddiad ei hun, [dyma sut](https://spock55000.github.io/stnh-reports/argus.html).
 

@@ -81,6 +81,20 @@ Der Bericht bleibt dabei immer offen. Abschließen kann ihn nur das Team, mit �
 
 Tester antworten mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug no route` oder `1.1 skip`. Die Seite zeigt die Ergebnisse je Punkt. Auf der Seite des Plans gibt es auch eine Textdatei, die das Werkzeug unter **✅ Testplan → Aus Datei …** einliest.
 
+**Testpool: Wer testet was?** Auch das sind Zeilen in einem Kommentar unter dem Plan:
+
+| Zeile | Wer | Wirkung |
+|---|---|---|
+| `Taking: 1.1, 1.3` | alle | Auf der Seite steht, wer den Punkt testet und seit wann. Niemand wird ausgesperrt |
+| `Giving back: 1.3` | alle, nur für sich selbst | Der Punkt ist wieder frei |
+| `1.1 ok` | alle | Ergebnis. Dahinter dürfen Datum, `Mod 7e555e79` und die Nummer eines Berichts stehen, etwa `1.1 bug no route, Mod 7e555e79 #45` |
+| `Close: 1.3` und `Reopen: 1.3` | nur Team | Der Punkt ist für alle erledigt oder wieder offen |
+
+- Nach 14 Tagen ohne Kommentar gilt ein Punkt wieder als frei. Der Name bleibt sichtbar.
+- Ein Ergebnis ändert nie den Status eines Berichts.
+- **Benachrichtigungen:** GitHub meldet jeden neuen Kommentar allen, die dem Plan folgen. Wer eine Zeile in seinem alten Kommentar ergänzt, löst keine aus. Mit einem Datum in der Zeile stimmt dann auch der Tag: `1.1 ok 2026-12-30`.
+- Bekommt ein Punkt im Plan einen ganz anderen Titel, schreibt das Repo einen Kommentar dazu, und ältere Ergebnisse gelten als „zu einer älteren Fassung“.
+
 ## Das macht das Repo von selbst
 
 - Bleibt eine Frage oder ein „bitte nachtesten“ 14 Tage ohne Antwort, erinnert es einmal mit einem Kommentar.

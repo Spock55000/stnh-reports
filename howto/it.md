@@ -45,7 +45,7 @@ Ti serve solo un account GitHub gratuito.
 
 **Hai provato una correzione?** Scrivi un commento che inizia con `works now` (ora funziona) o `still there` (c'è ancora), se vuoi con la versione. La panoramica li conta. Dopo una correzione, `works now` colora la segnalazione di verde chiaro. Entrambi in un solo commento, per esempio per due mappe, la colorano di viola. Resta aperta finché il team non la chiude.
 
-**Piani di test:** gli sviluppatori elencano i punti da controllare. Rispondi con un commento, una riga per punto: `1.1 ok`, `1.1 bug cosa è successo` o `1.1 skip`.
+**Piani di test:** gli sviluppatori elencano i punti da controllare. Rispondi con un commento, una riga per punto: `1.1 ok`, `1.1 bug cosa è successo` o `1.1 skip`. `Taking: 1.1` dice agli altri che stai provando un punto, `Giving back: 1.1` lo libera.
 
 **Usi lo strumento A.R.G.U.S.?** Può inviare la segnalazione da solo, [ecco come](https://spock55000.github.io/stnh-reports/argus.html).
 

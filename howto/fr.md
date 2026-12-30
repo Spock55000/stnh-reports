@@ -45,7 +45,7 @@ Il vous faut seulement un compte GitHub gratuit.
 
 **Vous avez testé une correction ?** Écrivez un commentaire qui commence par `works now` (ça marche) ou `still there` (toujours là), avec la version si possible. La vue d'ensemble les compte. Après une correction, `works now` colore le rapport en vert clair. Les deux dans un même commentaire, par exemple pour deux cartes, le colorent en violet. Il reste ouvert jusqu'à ce que l'équipe le ferme.
 
-**Plans de test :** les développeurs listent des points à vérifier. Répondez par un commentaire, une ligne par point : `1.1 ok`, `1.1 bug ce qui s'est passé` (en anglais) ou `1.1 skip` (impossible à tester).
+**Plans de test :** les développeurs listent des points à vérifier. Répondez par un commentaire, une ligne par point : `1.1 ok`, `1.1 bug ce qui s'est passé` (en anglais) ou `1.1 skip` (impossible à tester). `Taking: 1.1` dit aux autres que vous testez un point, `Giving back: 1.1` le libère.
 
 **Vous utilisez l'outil A.R.G.U.S. ?** Il peut envoyer le rapport lui-même, [voici comment](https://spock55000.github.io/stnh-reports/argus.html).
 

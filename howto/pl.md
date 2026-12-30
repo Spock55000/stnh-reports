@@ -45,7 +45,7 @@ Potrzebujesz tylko darmowego konta na GitHubie.
 
 **Poprawka sprawdzona?** Napisz komentarz zaczynający się od `works now` (już działa) lub `still there` (nadal jest), najlepiej z wersją. Przegląd je zlicza. Po poprawce `works now` zmienia kolor zgłoszenia na jasnozielony. Oba w jednym komentarzu, na przykład dla dwóch map, zmieniają kolor na fioletowy. Pozostaje ono otwarte, dopóki zespół go nie zamknie.
 
-**Plany testów:** deweloperzy podają punkty do sprawdzenia. Odpowiedz komentarzem, jeden wiersz na punkt: `1.1 ok`, `1.1 bug co się stało` (po angielsku) lub `1.1 skip` (nie da się sprawdzić).
+**Plany testów:** deweloperzy podają punkty do sprawdzenia. Odpowiedz komentarzem, jeden wiersz na punkt: `1.1 ok`, `1.1 bug co się stało` (po angielsku) lub `1.1 skip` (nie da się sprawdzić). `Taking: 1.1` mówi innym, że testujesz punkt, `Giving back: 1.1` go zwalnia.
 
 **Używasz narzędzia A.R.G.U.S.?** Może samo wysłać zgłoszenie, [oto jak](https://spock55000.github.io/stnh-reports/argus.html).
 

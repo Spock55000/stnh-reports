@@ -1,7 +1,7 @@
 """The page argus.html: how a tester reports straight from the tool A.R.G.U.S. The buttons are named as in the tool, in German or English."""
 from __future__ import annotations
 
-TOOL = "https://github.com/Spock55000/STNH-Analysewerkzeug"
+TOOL = "https://github.com/Spock55000/STNH-ARGUS"
 CSS = """.tool{display:flex;gap:18px;align-items:center}.tool img{width:72px;height:72px;margin:0;flex:none}.tool h1,.tool p{margin:0}ol.steps{padding-left:24px;margin:6px 0}ol.steps li{margin:8px 0}"""
 
 
