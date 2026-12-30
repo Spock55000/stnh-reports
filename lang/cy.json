@@ -249,5 +249,8 @@
  "Where do the points go?": "Ble mae'r pwyntiau'n mynd?",
  "What is the plan about?": "Am beth mae'r cynllun?",
  "Let testers check this": "Gofyn i brofwyr wirio hyn",
- "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Mae'r pwyntiau wedi'u copïo. Ar GitHub dewiswch <b>Edit</b> yn y neges gyntaf, gludwch nhw o dan y pwynt olaf a chadwch."
+ "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Mae'r pwyntiau wedi'u copïo. Ar GitHub dewiswch <b>Edit</b> yn y neges gyntaf, gludwch nhw o dan y pwynt olaf a chadwch.",
+ "Already in this plan": "Eisoes yn y cynllun hwn",
+ "Add points": "Ychwanegu pwyntiau",
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Mae'r cam olaf yn digwydd ar GitHub, oherwydd mae angen dy gyfrif arnat yno. Ni all y dudalen hon gadw dim ei hun."
 }

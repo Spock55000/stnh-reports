@@ -127,7 +127,8 @@ def show(r: dict, T) -> str:
         closed = f'<li>{T("Closed by the team")} <span class="mut">{p["closed"]}</span></li>' if p["closed"] else ""
         out += f'<div class="point"><b>{esc(p["no"])} {esc(p["title"])}</b>{parts}' + (f'<ul class="short">{closed}{now}{results}</ul>' if closed + now + results else f'<p class="mut">{T("Not tested yet.")}</p>') + "</div>"
     first = esc(r["points"][0]["no"])
-    return (f'<section><h2>{T("Points")}</h2>{out}</section><section><h2>{T("Take a point")}</h2><p>{T("Tell the others what you are testing. Write a note on GitHub:")} <code>Taking: {first}</code> · <code>Giving back: {first}</code></p>'
+    add = f'<p><a class="ask" href="../plan.html#into={r["number"]}">＋ {T("Add points")}</a></p>' if r["status"] == "open" else ""
+    return (f'<section><h2>{T("Points")}</h2>{out}{add}</section><section><h2>{T("Take a point")}</h2><p>{T("Tell the others what you are testing. Write a note on GitHub:")} <code>Taking: {first}</code> · <code>Giving back: {first}</code></p>'
             f'<p class="mut">{T("Nobody is locked out, two results do no harm. After 14 quiet days a point is free again.")}</p></section><section><h2>{T("Send your result")}</h2><p>{T("Write a note on GitHub, one line per point:")} <code>{first} ok</code> · <code>{first} bug what happened</code> · <code>{first} skip</code>.</p>'
             f'<p><a href="{r["number"]}.txt" download="test-plan-{r["number"]}.txt">{T("Text file for the test plan in the STNH tool")}</a></p></section><script>{SCRIPT}</script>')
 

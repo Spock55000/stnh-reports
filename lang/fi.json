@@ -249,5 +249,8 @@
  "Where do the points go?": "Minne kohdat menevät?",
  "What is the plan about?": "Mistä suunnitelmassa on kyse?",
  "Let testers check this": "Anna testaajien tarkistaa",
- "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Kohdat on kopioitu. Valitse GitHubissa ensimmäisestä viestistä <b>Edit</b>, liitä ne viimeisen kohdan alle ja tallenna."
+ "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Kohdat on kopioitu. Valitse GitHubissa ensimmäisestä viestistä <b>Edit</b>, liitä ne viimeisen kohdan alle ja tallenna.",
+ "Already in this plan": "Jo tässä suunnitelmassa",
+ "Add points": "Lisää kohtia",
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Viimeinen vaihe tehdään GitHubissa, koska tarvitset siellä tilisi. Tämä sivu ei voi itse tallentaa mitään."
 }

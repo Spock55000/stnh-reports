@@ -1,5 +1,5 @@
 // The page "New test plan": collects points, also from reports, then hands them to a form on GitHub. It sends nothing itself. address, write and LONG come from new.js.
-const KEEP = "plan";
+const KEEP = "plan", INTO = "plan-into";                    // the points, and the plan they are meant for
 const flat = s => s.trim().split("\n").map(x => x.trim()).filter(Boolean);
 
 // The text that plans.py reads. A line of a point must not look like the start of another one or like a heading
@@ -13,12 +13,16 @@ function startPlan() {
   const $ = i => document.getElementById(i), form = $("plan"), f = form.elements;
   let list = [], rows = [];
   try { list = JSON.parse(localStorage.getItem(KEEP) || "[]").filter(p => ["title", "steps", "expect"].every(k => typeof p[k] === "string")) } catch {}
+  const chosen = () => rows.find(r => r.number === +$("into").querySelector(":checked").value);
   const show = () => {
     try { localStorage.setItem(KEEP, JSON.stringify(list)) } catch {}
     $("ready").hidden = true;
     $("none").hidden = !!list.length;
     $("send").disabled = !list.length;
-    $("fresh").hidden = f.into.value !== "";
+    const old = chosen();
+    $("fresh").hidden = !!old;
+    $("there").hidden = !old;
+    $("there").querySelector("ul").replaceChildren(...(old ? old.points : []).map(p => { const li = document.createElement("li"); li.textContent = `${p.no} ${p.title}`; return li }));
     $("list").replaceChildren(...list.map((p, n) => {
       const li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span"), x = document.createElement("button");
       b.textContent = p.title; s.className = "text"; s.textContent = points([p]).split("\n").slice(1).map(y => y.trim()).join("\n");
@@ -32,7 +36,7 @@ function startPlan() {
     if (r) f.title.value = r.title;
   };
   f.from.addEventListener("change", from);
-  f.into.addEventListener("change", show);
+  $("into").addEventListener("change", e => { try { localStorage.setItem(INTO, e.target.value) } catch {} show() });
   $("add").addEventListener("click", () => {
     if (!f.title.value.trim()) return f.title.focus();
     list.push({title: f.title.value, steps: f.steps.value, expect: f.expect.value, from: +f.from.value || 0});
@@ -42,7 +46,7 @@ function startPlan() {
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (!list.length) return;
-    const old = rows.find(r => r.number === +f.into.value), name = `[Test plan] ${f.name.value.trim() || f.version.value}`;
+    const old = chosen(), name = `[Test plan] ${f.name.value.trim() || f.version.value}`;
     const text = old ? points(list, next(old)) : write([["Mod version", f.version.value], ["Summary", f.name.value.trim() || f.version.value], ["Points", points(list)]]);
     const full = old ? old.url : address(form.dataset.repo, name, text), fits = !old && encodeURIComponent(full).length <= LONG;
     let copied = true;
@@ -58,8 +62,17 @@ function startPlan() {
   fetch("index.json").then(r => r.json()).then(x => {
     rows = x;
     const add = (e, r) => { const o = document.createElement("option"); o.value = r.number; o.textContent = `#${r.number} ${r.title}`; e.append(o) };
-    for (const r of rows) if (r.kind !== "test plan") add(f.from, r); else if (r.status === "open") add(f.into, r);
-    const n = /^#\d+$/.test(location.hash) ? location.hash.slice(1) : "";
+    for (const r of rows) if (r.kind !== "test plan") add(f.from, r); else if (r.status === "open") {
+      const l = document.createElement("label"), i = document.createElement("input"), s = document.createElement("span"), m = document.createElement("small");
+      i.type = "radio"; i.name = "into"; i.value = r.number; s.textContent = `#${r.number} ${r.title}`; m.className = "mut"; m.textContent = `${tr("Points")}: ${r.points.length}`;
+      s.append(m); l.append(i, s); $("into").append(l);
+    }
+    const n = /^#\d+$/.test(location.hash) ? location.hash.slice(1) : "", asked = /^#into=(\d+)$/.exec(location.hash);
+    let into = asked ? asked[1] : "";
+    try { if (asked) localStorage.setItem(INTO, into); else into = localStorage.getItem(INTO) || "" } catch {}
+    const box = [...$("into").querySelectorAll("input")].find(i => i.value === into);
+    if (box) box.checked = true;
+    show();
     if (n) { f.from.value = n; from(); f.steps.focus() }
   }).catch(() => {});
 }

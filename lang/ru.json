@@ -249,5 +249,8 @@
  "Where do the points go?": "Куда добавить пункты?",
  "What is the plan about?": "О чём этот план?",
  "Let testers check this": "Дать тестерам на проверку",
- "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Пункты скопированы. На GitHub выберите <b>Edit</b> в первом сообщении, вставьте их под последним пунктом и сохраните."
+ "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Пункты скопированы. На GitHub выберите <b>Edit</b> в первом сообщении, вставьте их под последним пунктом и сохраните.",
+ "Already in this plan": "Уже в этом плане",
+ "Add points": "Добавить пункты",
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Последний шаг выполняется на GitHub, потому что там нужна твоя учётная запись. Сама эта страница ничего не сохраняет."
 }

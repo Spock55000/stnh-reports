@@ -249,5 +249,8 @@
  "Where do the points go?": "Para onde vão os pontos?",
  "What is the plan about?": "Sobre o que é o plano?",
  "Let testers check this": "Pedir aos testadores que verifiquem",
- "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Os pontos foram copiados. No GitHub escolha <b>Edit</b> na primeira publicação, cole-os abaixo do último ponto e salve."
+ "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Os pontos foram copiados. No GitHub escolha <b>Edit</b> na primeira publicação, cole-os abaixo do último ponto e salve.",
+ "Already in this plan": "Já neste plano",
+ "Add points": "Adicionar pontos",
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "O último passo acontece no GitHub, porque precisas da tua conta lá. Esta página não consegue guardar nada sozinha."
 }
