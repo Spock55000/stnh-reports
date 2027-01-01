@@ -41,6 +41,8 @@ Potrzebujesz tylko darmowego konta na GitHubie.
 | ✗ bordowy | Rejected | Nie zostanie zmienione |
 | = szary | Duplicate | Już zgłoszone, zobacz powiązane zgłoszenie |
 
+## Dla testerów
+
 **Sprawdź ponownie:** ten filtr pokazuje otwarte zgłoszenia ze starszych wersji. Jeśli któreś z nich występuje w najnowszej wersji albo już nie występuje, napisz komentarz.
 
 **Poprawka sprawdzona?** Napisz komentarz zaczynający się od `works now` (już działa) lub `still there` (nadal jest), najlepiej z wersją. Przegląd je zlicza. Po poprawce `works now` zmienia kolor zgłoszenia na jasnozielony. Oba w jednym komentarzu, na przykład dla dwóch map, zmieniają kolor na fioletowy. Pozostaje ono otwarte, dopóki zespół go nie zamknie.

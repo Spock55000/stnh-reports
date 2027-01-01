@@ -226,7 +226,7 @@
  "Report from A.R.G.U.S.": "Aus A.R.G.U.S. melden",
  "You need a free GitHub account and the newest version of the tool.": "Du brauchst ein kostenloses GitHub-Konto und die neueste Version des Werkzeugs.",
  "<b>Beginner</b>: follow the four steps in the window, in English please. After <b>Finish report</b> a preview opens. Nothing is sent yet.": "<b>Anfänger</b>: Folge den vier Schritten im Fenster, bitte auf Englisch. Nach <b>Bericht abschließen</b> öffnet sich eine Vorschau. Geschickt wird noch nichts.",
- "<b>Advanced</b> and <b>Expert</b>: open your case, go to the tab <b>Bug report</b> and click <b>Report to the reports repo …</b>. The same preview opens. Title, problem and mod version are required.": "<b>Fortgeschritten</b> und <b>Experte</b>: Öffne deinen Fall, geh zum Reiter <b>Bugreport</b> und klick auf <b>Ins Berichte-Repo melden …</b>. Dieselbe Vorschau öffnet sich. Titel, Problem und Mod-Version sind Pflicht.",
+ "<b>Advanced</b> and <b>Expert</b>: open your case, choose <b>3 Report</b> on the left and click <b>Report to the reports repo …</b>. The same preview opens. Title, problem and mod version are required.": "<b>Fortgeschritten</b> und <b>Experte</b>: Öffne deinen Fall, wähl links <b>3 Bericht</b> und klick auf <b>Ins Berichte-Repo melden …</b>. Dieselbe Vorschau öffnet sich. Titel, Problem und Mod-Version sind Pflicht.",
  "Only the first time: click <b>Sign in to GitHub</b> and enter the code from the tool on github.com/login/device. The tool never sees your password. Never enter a code that somebody else gave you.": "Nur beim ersten Mal: Klick auf <b>Bei GitHub anmelden</b> und gib den Code aus dem Werkzeug auf github.com/login/device ein. Dein Passwort sieht das Werkzeug nie. Gib nie einen Code ein, den dir jemand anderes gegeben hat.",
  "Read the preview. If the report may already be here, the tool shows the link. Then please add a note there instead.": "Lies die Vorschau. Gibt es den Bericht hier vielleicht schon, zeigt das Werkzeug den Link. Schreib dann bitte lieber dort eine Notiz.",
  "Click <b>Report publicly</b>. Afterwards the link is in your case, and a few minutes later the report is in the overview.": "Klick auf <b>Öffentlich melden</b>. Danach steht der Link in deinem Fall, und ein paar Minuten später ist der Bericht in der Übersicht.",
@@ -259,5 +259,9 @@
  "The game crashes or hangs, a save game breaks, or an empire cannot go on": "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt, oder ein Reich kommt nicht weiter",
  "Something does not work, but the game goes on": "Etwas funktioniert nicht, aber das Spiel geht weiter",
  "Only looks or reads wrong: text, icon, small display error": "Sieht nur falsch aus oder liest sich falsch: Text, Symbol, kleiner Anzeigefehler",
- "Takes the severity away again.": "Nimmt die Schwere wieder weg."
+ "Takes the severity away again.": "Nimmt die Schwere wieder weg.",
+"For developers: all open reports under <b>Tasks</b>. Take one, ask the reporter, set the severity or close it with one click. This needs rights in this repository, everybody else can only read.": "Für Entwickler: alle offenen Berichte unter <b>Aufgaben</b>. Übernehmen, nachfragen, Schwere setzen oder abschließen geht mit einem Klick. Dafür brauchst du Rechte in diesem Repository, alle anderen können nur lesen.",
+"Before you send anything, you see the finished report and what is still missing.": "Bevor du etwas sendest, siehst du den fertigen Bericht und was noch fehlt.",
+"<b>Tasks</b> for developers, with invented reports": "<b>Aufgaben</b> für Entwickler, mit erfundenen Berichten",
+"Close the picture": "Bild schließen"
 }

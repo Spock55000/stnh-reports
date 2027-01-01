@@ -4,7 +4,7 @@
 
 - **Issues** sind die Berichte. Dort wird gemeldet, gefragt und der Status geändert.
 - **Die Webseite** zeigt dieselben Berichte übersichtlich an. Sie baut sich nach jeder Änderung von selbst neu, das dauert ein bis zwei Minuten. Auf der Seite selbst ändert man nichts.
-- **Fork** braucht man nur, um die Seite oder diese Anleitung zu ändern.
+- **Fork** braucht man nur, um die Seite oder diese Anleitung zu ändern. Wie alles aufgebaut ist und welche Datei wofür da ist, steht in [AUFBAU.md](AUFBAU.md).
 
 ## Neuer Bericht
 

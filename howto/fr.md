@@ -41,6 +41,8 @@ Il vous faut seulement un compte GitHub gratuit.
 | ✗ bordeaux | Rejected | Ne sera pas modifié |
 | = gris | Duplicate | Déjà signalé, voir le rapport lié |
 
+## Pour les testeurs
+
 **À vérifier de nouveau :** ce filtre montre les rapports ouverts d'anciennes versions. Si vous en voyez un dans la version la plus récente, ou plus du tout, écrivez un commentaire.
 
 **Vous avez testé une correction ?** Écrivez un commentaire qui commence par `works now` (ça marche) ou `still there` (toujours là), avec la version si possible. La vue d'ensemble les compte. Après une correction, `works now` colore le rapport en vert clair. Les deux dans un même commentaire, par exemple pour deux cartes, le colorent en violet. Il reste ouvert jusqu'à ce que l'équipe le ferme.

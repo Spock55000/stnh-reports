@@ -226,7 +226,7 @@
  "Report from A.R.G.U.S.": "Сообщить из A.R.G.U.S.",
  "You need a free GitHub account and the newest version of the tool.": "Нужны бесплатный аккаунт GitHub и последняя версия инструмента.",
  "<b>Beginner</b>: follow the four steps in the window, in English please. After <b>Finish report</b> a preview opens. Nothing is sent yet.": "<b>Новичок</b>: пройдите четыре шага в окне, пожалуйста, на английском. После <b>Завершить отчёт</b> откроется предпросмотр. Пока ничего не отправлено.",
- "<b>Advanced</b> and <b>Expert</b>: open your case, go to the tab <b>Bug report</b> and click <b>Report to the reports repo …</b>. The same preview opens. Title, problem and mod version are required.": "<b>Продвинутый</b> и <b>Эксперт</b>: откройте свой случай, перейдите на вкладку <b>Баг-репорт</b> и нажмите <b>Сообщить в репозиторий отчётов …</b>. Откроется тот же предпросмотр. Заголовок, проблема и версия мода обязательны.",
+ "<b>Advanced</b> and <b>Expert</b>: open your case, choose <b>3 Report</b> on the left and click <b>Report to the reports repo …</b>. The same preview opens. Title, problem and mod version are required.": "<b>Продвинутый</b> и <b>Эксперт</b>: откройте свой случай, выберите слева <b>3 Отчёт</b> и нажмите <b>Сообщить в репозиторий отчётов …</b>. Откроется тот же предпросмотр. Заголовок, проблема и версия мода обязательны.",
  "Only the first time: click <b>Sign in to GitHub</b> and enter the code from the tool on github.com/login/device. The tool never sees your password. Never enter a code that somebody else gave you.": "Только в первый раз: нажмите <b>Войти в GitHub</b> и введите код из инструмента на github.com/login/device. Инструмент никогда не видит ваш пароль. Никогда не вводите код, который вам дал кто-то другой.",
  "Read the preview. If the report may already be here, the tool shows the link. Then please add a note there instead.": "Прочитайте предпросмотр. Если такое сообщение здесь, возможно, уже есть, инструмент покажет ссылку. Тогда лучше добавьте заметку там.",
  "Click <b>Report publicly</b>. Afterwards the link is in your case, and a few minutes later the report is in the overview.": "Нажмите <b>Сообщить публично</b>. После этого ссылка будет в вашем случае, а через несколько минут сообщение появится в обзоре.",
@@ -259,5 +259,9 @@
  "The game crashes or hangs, a save game breaks, or an empire cannot go on": "Игра вылетает или зависает, портится сохранение или империя не может развиваться дальше",
  "Something does not work, but the game goes on": "Что-то не работает, но игра продолжается",
  "Only looks or reads wrong: text, icon, small display error": "Только выглядит или читается неправильно: текст, значок, мелкая ошибка отображения",
- "Takes the severity away again.": "Убирает серьёзность."
+ "Takes the severity away again.": "Убирает серьёзность.",
+"For developers: all open reports under <b>Tasks</b>. Take one, ask the reporter, set the severity or close it with one click. This needs rights in this repository, everybody else can only read.": "Для разработчиков: все открытые отчёты в разделе <b>Задачи</b>. Взять отчёт, задать вопрос, указать серьёзность или закрыть его одним нажатием. Для этого нужны права в этом репозитории, остальные могут только читать.",
+"Before you send anything, you see the finished report and what is still missing.": "Прежде чем что-то отправить, вы видите готовый отчёт и то, чего ещё не хватает.",
+"<b>Tasks</b> for developers, with invented reports": "<b>Задачи</b> для разработчиков, с вымышленными отчётами",
+"Close the picture": "Закрыть изображение"
 }

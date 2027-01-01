@@ -226,7 +226,7 @@
  "Report from A.R.G.U.S.": "Adrodd o A.R.G.U.S.",
  "You need a free GitHub account and the newest version of the tool.": "Mae angen cyfrif GitHub am ddim a fersiwn ddiweddaraf yr offeryn arnoch.",
  "<b>Beginner</b>: follow the four steps in the window, in English please. After <b>Finish report</b> a preview opens. Nothing is sent yet.": "<b>Dechreuwr</b>: dilynwch y pedwar cam yn y ffenestr, yn Saesneg os gwelwch yn dda. Ar ôl <b>Gorffen yr adroddiad</b> mae rhagolwg yn agor. Does dim byd wedi'i anfon eto.",
- "<b>Advanced</b> and <b>Expert</b>: open your case, go to the tab <b>Bug report</b> and click <b>Report to the reports repo …</b>. The same preview opens. Title, problem and mod version are required.": "<b>Uwch</b> ac <b>Arbenigwr</b>: agorwch eich achos, ewch i'r tab <b>Adroddiad nam</b> a chliciwch <b>Adrodd i'r repo adroddiadau …</b>. Mae'r un rhagolwg yn agor. Mae angen teitl, problem a fersiwn y mod.",
+ "<b>Advanced</b> and <b>Expert</b>: open your case, choose <b>3 Report</b> on the left and click <b>Report to the reports repo …</b>. The same preview opens. Title, problem and mod version are required.": "<b>Uwch</b> ac <b>Arbenigwr</b>: agorwch eich achos, dewiswch <b>3 Adroddiad</b> ar y chwith a chliciwch <b>Adrodd i'r repo adroddiadau …</b>. Mae'r un rhagolwg yn agor. Mae angen teitl, problem a fersiwn y mod.",
  "Only the first time: click <b>Sign in to GitHub</b> and enter the code from the tool on github.com/login/device. The tool never sees your password. Never enter a code that somebody else gave you.": "Y tro cyntaf yn unig: cliciwch <b>Mewngofnodi i GitHub</b> a rhowch y cod o'r offeryn ar github.com/login/device. Nid yw'r offeryn byth yn gweld eich cyfrinair. Peidiwch byth â rhoi cod a gawsoch gan rywun arall.",
  "Read the preview. If the report may already be here, the tool shows the link. Then please add a note there instead.": "Darllenwch y rhagolwg. Os gall yr adroddiad fod yma eisoes, mae'r offeryn yn dangos y ddolen. Yna ychwanegwch nodyn yno yn lle hynny.",
  "Click <b>Report publicly</b>. Afterwards the link is in your case, and a few minutes later the report is in the overview.": "Cliciwch <b>Adrodd yn gyhoeddus</b>. Wedyn mae'r ddolen yn eich achos, ac ychydig funudau'n ddiweddarach mae'r adroddiad yn y trosolwg.",
@@ -259,5 +259,9 @@
  "The game crashes or hangs, a save game breaks, or an empire cannot go on": "Mae'r gêm yn chwalu neu'n rhewi, mae gêm wedi'i chadw yn torri, neu ni all ymerodraeth fynd ymlaen",
  "Something does not work, but the game goes on": "Nid yw rhywbeth yn gweithio, ond mae'r gêm yn parhau",
  "Only looks or reads wrong: text, icon, small display error": "Dim ond yn edrych neu'n darllen yn anghywir: testun, eicon, gwall arddangos bach",
- "Takes the severity away again.": "Yn tynnu'r difrifoldeb i ffwrdd."
+ "Takes the severity away again.": "Yn tynnu'r difrifoldeb i ffwrdd.",
+"For developers: all open reports under <b>Tasks</b>. Take one, ask the reporter, set the severity or close it with one click. This needs rights in this repository, everybody else can only read.": "I ddatblygwyr: pob adroddiad agored o dan <b>Tasgau</b>. Cymryd un, holi'r sawl a'i hysgrifennodd, gosod y difrifoldeb neu ei gau ag un clic. Mae angen hawliau yn yr ystorfa hon, dim ond darllen y gall pawb arall.",
+"Before you send anything, you see the finished report and what is still missing.": "Cyn i chi anfon dim, rydych yn gweld yr adroddiad gorffenedig a'r hyn sydd ar goll o hyd.",
+"<b>Tasks</b> for developers, with invented reports": "<b>Tasgau</b> i ddatblygwyr, gydag adroddiadau dychmygol",
+"Close the picture": "Cau'r llun"
 }

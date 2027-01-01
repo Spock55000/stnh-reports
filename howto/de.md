@@ -41,6 +41,8 @@ Du brauchst nur ein kostenloses GitHub-Konto.
 | ✗ weinrot | Rejected | Wird nicht geändert |
 | = grau | Duplicate | Schon gemeldet, siehe den verlinkten Bericht |
 
+## Für Tester
+
 **Bitte noch einmal prüfen:** Dieser Filter zeigt offene Berichte aus älteren Versionen. Siehst du einen davon in der neuesten Version oder nicht mehr, schreib einen Kommentar.
 
 **Eine Behebung getestet?** Schreib einen Kommentar, der mit `works now` (geht jetzt) oder `still there` (noch da) beginnt, gern mit Version. Die Übersicht zählt mit. Nach einer Behebung färbt `works now` den Bericht hellgrün. Beides in einem Kommentar, etwa für zwei Karten, färbt ihn violett. Er bleibt offen, bis das Team ihn abschließt.

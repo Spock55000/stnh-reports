@@ -226,7 +226,7 @@
  "Report from A.R.G.U.S.": "Ilmoita A.R.G.U.S.-työkalusta",
  "You need a free GitHub account and the newest version of the tool.": "Tarvitset ilmaisen GitHub-tilin ja työkalun uusimman version.",
  "<b>Beginner</b>: follow the four steps in the window, in English please. After <b>Finish report</b> a preview opens. Nothing is sent yet.": "<b>Aloittelija</b>: seuraa ikkunan neljää vaihetta, kirjoita englanniksi. Kun olet napsauttanut <b>Viimeistele raportti</b>, esikatselu avautuu. Mitään ei ole vielä lähetetty.",
- "<b>Advanced</b> and <b>Expert</b>: open your case, go to the tab <b>Bug report</b> and click <b>Report to the reports repo …</b>. The same preview opens. Title, problem and mod version are required.": "<b>Edistynyt</b> ja <b>Asiantuntija</b>: avaa tapauksesi, siirry välilehdelle <b>Vikaraportti</b> ja napsauta <b>Ilmoita raporttirepoon …</b>. Sama esikatselu avautuu. Otsikko, ongelma ja modin versio ovat pakollisia.",
+ "<b>Advanced</b> and <b>Expert</b>: open your case, choose <b>3 Report</b> on the left and click <b>Report to the reports repo …</b>. The same preview opens. Title, problem and mod version are required.": "<b>Edistynyt</b> ja <b>Asiantuntija</b>: avaa tapauksesi, valitse vasemmalta <b>3 Raportti</b> ja napsauta <b>Ilmoita raporttirepoon …</b>. Sama esikatselu avautuu. Otsikko, ongelma ja modin versio ovat pakollisia.",
  "Only the first time: click <b>Sign in to GitHub</b> and enter the code from the tool on github.com/login/device. The tool never sees your password. Never enter a code that somebody else gave you.": "Vain ensimmäisellä kerralla: napsauta <b>Kirjaudu GitHubiin</b> ja syötä työkalun näyttämä koodi osoitteessa github.com/login/device. Työkalu ei koskaan näe salasanaasi. Älä koskaan syötä koodia, jonka joku toinen on antanut sinulle.",
  "Read the preview. If the report may already be here, the tool shows the link. Then please add a note there instead.": "Lue esikatselu. Jos raportti saattaa olla jo täällä, työkalu näyttää linkin. Lisää silloin huomautus sinne.",
  "Click <b>Report publicly</b>. Afterwards the link is in your case, and a few minutes later the report is in the overview.": "Napsauta <b>Ilmoita julkisesti</b>. Sen jälkeen linkki on tapauksessasi, ja muutaman minuutin kuluttua raportti näkyy yleiskatsauksessa.",
@@ -259,5 +259,9 @@
  "The game crashes or hangs, a save game breaks, or an empire cannot go on": "Peli kaatuu tai jumittuu, tallennus hajoaa tai valtakunta ei pääse eteenpäin",
  "Something does not work, but the game goes on": "Jokin ei toimi, mutta peli jatkuu",
  "Only looks or reads wrong: text, icon, small display error": "Vain näyttää tai lukee väärin: teksti, kuvake, pieni näyttövirhe",
- "Takes the severity away again.": "Poistaa vakavuuden."
+ "Takes the severity away again.": "Poistaa vakavuuden.",
+"For developers: all open reports under <b>Tasks</b>. Take one, ask the reporter, set the severity or close it with one click. This needs rights in this repository, everybody else can only read.": "Kehittäjille: kaikki avoimet raportit kohdassa <b>Tehtävät</b>. Ota raportti, kysy lisää, aseta vakavuus tai sulje se yhdellä napsautuksella. Tämä vaatii oikeudet tähän repositorioon, muut voivat vain lukea.",
+"Before you send anything, you see the finished report and what is still missing.": "Ennen kuin lähetät mitään, näet valmiin raportin ja sen, mitä vielä puuttuu.",
+"<b>Tasks</b> for developers, with invented reports": "<b>Tehtävät</b> kehittäjille, keksityillä raporteilla",
+"Close the picture": "Sulje kuva"
 }

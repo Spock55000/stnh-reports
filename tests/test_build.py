@@ -228,6 +228,13 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
             left = set(re.findall(r"label: ([^,}\n]+)", text)) - names
             self.assertEqual(left - {"Mod version", "Other Stellaris version", "Screenshots", "Attachments", "Mod version at the start of the save game"}, set(), f)
 
+    def test_pictures_open_on_the_same_page(self):
+        p = (self.out / "argus.html").read_text(encoding="utf-8")
+        self.assertIn("big-picture", p)
+        for name in ("argus-report.png", "argus-tasks.png"):
+            self.assertIn(f'<a href="{name}"><img loading="lazy" alt="" src="{name}"></a>', p)
+            self.assertTrue((self.out / name).is_file())
+
     def test_guide_is_a_page(self):
         text = (self.out / "howto.html").read_text(encoding="utf-8")
         parts = text.split('<div class="how" lang="')[1:]
@@ -235,7 +242,7 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
         for p in parts:
             p = p.split("</div>")[0]
             self.assertEqual([p.count(f"<{t}>") - p.count(f"</{t}>") for t in ("section", "table", "ol", "ul", "tr")], [0] * 5)
-            self.assertEqual((p.count('class="tag light'), p.count("<h2>"), re.findall(r"\*\*|\]\(|\||`|\.md", re.sub("<[^>]+>", "", p))), (len(build.STATUS), 1, []))
+            self.assertEqual((p.count('class="tag light'), p.count("<h2>"), re.findall(r"\*\*|\]\(|\||`|\.md", re.sub("<[^>]+>", "", p))), (len(build.STATUS), 2, []))
         for f in self.out.rglob("*.html"):
             self.assertNotIn("HOWTO.md", f.read_text(encoding="utf-8"), f.name)
 

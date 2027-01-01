@@ -41,6 +41,8 @@ Tarvitset vain ilmaisen GitHub-tilin.
 | ✗ viininpunainen | Rejected | Ei muuteta |
 | = harmaa | Duplicate | Jo ilmoitettu, katso linkitetty raportti |
 
+## Testaajille
+
 **Tarkista uudelleen:** tämä yleiskatsauksen suodatin näyttää avoimet raportit vanhemmista versioista. Jos näet jonkin niistä uusimmassa versiossa tai et näe sitä enää, kirjoita kommentti.
 
 **Testasitko korjauksen?** Kirjoita kommentti, jonka alussa on `works now` (toimii nyt) tai `still there` (yhä jäljellä), halutessasi myös versio. Yleiskatsaus laskee ne. Korjauksen jälkeen `works now` muuttaa raportin vaaleanvihreäksi. Molemmat samassa kommentissa, esimerkiksi kahdelle kartalle, muuttavat sen violetiksi. Se pysyy avoinna, kunnes tiimi sulkee sen.

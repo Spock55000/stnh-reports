@@ -41,6 +41,8 @@ Ti serve solo un account GitHub gratuito.
 | ✗ bordeaux | Rejected | Non sarà cambiato |
 | = grigio | Duplicate | Già segnalato, vedi la segnalazione collegata |
 
+## Per i tester
+
 **Da ricontrollare:** questo filtro della panoramica mostra le segnalazioni aperte di versioni precedenti. Se ne vedi una nella versione più recente, o non la vedi più, scrivi un commento.
 
 **Hai provato una correzione?** Scrivi un commento che inizia con `works now` (ora funziona) o `still there` (c'è ancora), se vuoi con la versione. La panoramica li conta. Dopo una correzione, `works now` colora la segnalazione di verde chiaro. Entrambi in un solo commento, per esempio per due mappe, la colorano di viola. Resta aperta finché il team non la chiude.

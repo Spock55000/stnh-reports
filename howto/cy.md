@@ -41,6 +41,8 @@ Dim ond cyfrif GitHub am ddim sydd ei angen arnoch.
 | ✗ coch gwin | Rejected | Ni fydd yn cael ei newid |
 | = llwyd | Duplicate | Wedi'i adrodd eisoes, gweler yr adroddiad cysylltiedig |
 
+## I brofwyr
+
 **Gwiriwch eto:** mae'r hidlydd hwn ar y trosolwg yn dangos adroddiadau agored o fersiynau hŷn. Os gwelwch un ohonynt yn y fersiwn diweddaraf, neu os nad yw yno mwyach, ysgrifennwch sylw.
 
 **Wedi profi ateb?** Ysgrifennwch sylw sy'n dechrau gyda `works now` (yn gweithio nawr) neu `still there` (yn dal yno), gyda'r fersiwn os hoffech. Mae'r trosolwg yn eu cyfrif. Ar ôl trwsio, mae `works now` yn troi'r adroddiad yn wyrdd golau. Mae'r ddau mewn un sylw, er enghraifft ar gyfer dau fap, yn ei droi'n borffor. Mae'n aros ar agor nes i'r tîm ei gau.

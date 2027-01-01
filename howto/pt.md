@@ -41,6 +41,8 @@ Você só precisa de uma conta gratuita no GitHub.
 | ✗ vinho | Rejected | Não será alterado |
 | = cinza | Duplicate | Já relatado, veja o relato vinculado |
 
+## Para testadores
+
 **Verificar novamente:** este filtro mostra relatos abertos de versões mais antigas. Se você vir um deles na versão mais recente, ou se ele não acontecer mais, escreva um comentário.
 
 **Testou uma correção?** Escreva um comentário que comece com `works now` (funciona agora) ou `still there` (ainda acontece), de preferência com a versão. A visão geral faz a contagem. Depois de uma correção, `works now` deixa o relato verde claro. Os dois no mesmo comentário, por exemplo para dois mapas, deixam o relato roxo. Ele continua aberto até a equipe encerrá-lo.

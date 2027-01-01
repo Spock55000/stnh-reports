@@ -39,6 +39,8 @@ You need a free GitHub account. That is all.
 | ✗ wine red | Rejected | Will not be changed |
 | = grey | Duplicate | Already reported, see the linked issue |
 
+## For testers
+
 **Please check again:** this filter on the overview shows open reports from older versions. If you see one of them in the newest version, or not any more, write a comment.
 
 **Tested a fix?** Write a comment that starts with `works now` or `still there`, with the version if you like. The overview counts them. After a fix, `works now` turns the report light green. Both in one comment, for example for two maps, turn it purple. It stays open until the team closes it.

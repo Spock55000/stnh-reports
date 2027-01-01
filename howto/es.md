@@ -41,6 +41,8 @@ Solo necesitas una cuenta gratuita de GitHub.
 | ✗ burdeos | Rejected | No se cambiará |
 | = gris | Duplicate | Ya informado, consulta el informe enlazado |
 
+## Para testers
+
 **Volver a comprobar:** este filtro muestra informes abiertos de versiones anteriores. Si ves alguno en la versión más reciente, o ya no aparece, escribe un comentario.
 
 **¿Has probado una corrección?** Escribe un comentario que empiece por `works now` (ya funciona) o `still there` (sigue ahí), si quieres con la versión. La vista general los cuenta. Tras una corrección, `works now` pone el informe en verde claro. Ambos en un mismo comentario, por ejemplo para dos mapas, lo ponen en morado. Sigue abierto hasta que el equipo lo cierre.
