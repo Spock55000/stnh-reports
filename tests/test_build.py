@@ -246,6 +246,16 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
         for f in self.out.rglob("*.html"):
             self.assertNotIn("HOWTO.md", f.read_text(encoding="utf-8"), f.name)
 
+    def test_calm_look(self):
+        """Everyone can choose it, every report has its status for it, and every language knows the words."""
+        page = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<option value="calm"', page)
+        self.assertEqual(page.count('class="lamp"'), page.count('data-number='))
+        for f in (build.ROOT / "howto").glob("*.md"):
+            words = json.loads((build.ROOT / "lang" / f"{f.stem}.json").read_text(encoding="utf-8"))
+            for x in ("Look: colourful", "Look: calm"):
+                self.assertIn(f"*{words[x]}*", f.read_text(encoding="utf-8"), f.stem)
+
     def test_list_of_comments_is_understood(self):
         """Every line on the page is one that triage.py or the page knows."""
         page = (self.out / "developers.html").read_text(encoding="utf-8")

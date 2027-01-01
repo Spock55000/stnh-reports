@@ -39,6 +39,8 @@ You need a free GitHub account. That is all.
 | ✗ wine red | Rejected | Will not be changed |
 | = grey | Duplicate | Already reported, see the linked issue |
 
+**Too colourful?** Above the list you can switch from *Look: colourful* to *Look: calm*. It only counts for you, in this browser.
+
 ## For testers
 
 **Please check again:** this filter on the overview shows open reports from older versions. If you see one of them in the newest version, or not any more, write a comment.

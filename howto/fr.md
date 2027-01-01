@@ -41,6 +41,8 @@ Il vous faut seulement un compte GitHub gratuit.
 | ✗ bordeaux | Rejected | Ne sera pas modifié |
 | = gris | Duplicate | Déjà signalé, voir le rapport lié |
 
+**Trop de couleurs ?** Au-dessus de la liste, passez de *Affichage : coloré* à *Affichage : sobre*. Ce choix ne vaut que pour vous, dans ce navigateur.
+
 ## Pour les testeurs
 
 **À vérifier de nouveau :** ce filtre montre les rapports ouverts d'anciennes versions. Si vous en voyez un dans la version la plus récente, ou plus du tout, écrivez un commentaire.

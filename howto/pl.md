@@ -41,6 +41,8 @@ Potrzebujesz tylko darmowego konta na GitHubie.
 | ✗ bordowy | Rejected | Nie zostanie zmienione |
 | = szary | Duplicate | Już zgłoszone, zobacz powiązane zgłoszenie |
 
+**Za kolorowo?** Nad listą możesz zmienić *Wygląd: kolorowy* na *Wygląd: spokojny*. Dotyczy to tylko ciebie i tej przeglądarki.
+
 ## Dla testerów
 
 **Sprawdź ponownie:** ten filtr pokazuje otwarte zgłoszenia ze starszych wersji. Jeśli któreś z nich występuje w najnowszej wersji albo już nie występuje, napisz komentarz.

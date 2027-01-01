@@ -41,6 +41,8 @@ Du brauchst nur ein kostenloses GitHub-Konto.
 | ✗ weinrot | Rejected | Wird nicht geändert |
 | = grau | Duplicate | Schon gemeldet, siehe den verlinkten Bericht |
 
+**Zu bunt?** Über der Liste kannst du von *Ansicht: bunt* auf *Ansicht: ruhig* umschalten. Das gilt nur für dich und nur in diesem Browser.
+
 ## Für Tester
 
 **Bitte noch einmal prüfen:** Dieser Filter zeigt offene Berichte aus älteren Versionen. Siehst du einen davon in der neuesten Version oder nicht mehr, schreib einen Kommentar.

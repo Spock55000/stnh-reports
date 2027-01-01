@@ -41,6 +41,8 @@ Ti serve solo un account GitHub gratuito.
 | ✗ bordeaux | Rejected | Non sarà cambiato |
 | = grigio | Duplicate | Già segnalato, vedi la segnalazione collegata |
 
+**Troppi colori?** Sopra l'elenco puoi passare da *Aspetto: colorato* a *Aspetto: sobrio*. Vale solo per te e in questo browser.
+
 ## Per i tester
 
 **Da ricontrollare:** questo filtro della panoramica mostra le segnalazioni aperte di versioni precedenti. Se ne vedi una nella versione più recente, o non la vedi più, scrivi un commento.

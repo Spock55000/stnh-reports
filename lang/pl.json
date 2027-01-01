@@ -274,5 +274,8 @@
 "All: AI": "Wszystkie: AI",
 "Takes the AI mark away: somebody has checked it.": "Usuwa znak AI: ktoś to sprawdził.",
 "Marks a report as unchecked AI text.": "Oznacza zgłoszenie jako niesprawdzony tekst AI.",
-"Open reports from an AI that nobody has checked stand below the others.": "Otwarte zgłoszenia od AI, których nikt nie sprawdził, są pod innymi."
+"Open reports from an AI that nobody has checked stand below the others.": "Otwarte zgłoszenia od AI, których nikt nie sprawdził, są pod innymi.",
+"Look: colourful": "Wygląd: kolorowy",
+"Look: calm": "Wygląd: spokojny",
+"How the list looks. Only you see this choice.": "Wygląd listy. Ten wybór dotyczy tylko ciebie."
 }

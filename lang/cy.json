@@ -274,5 +274,8 @@
 "All: AI": "Pob un: AI",
 "Takes the AI mark away: somebody has checked it.": "Yn tynnu'r marc AI: mae rhywun wedi'i wirio.",
 "Marks a report as unchecked AI text.": "Yn marcio adroddiad fel testun AI heb ei wirio.",
-"Open reports from an AI that nobody has checked stand below the others.": "Mae adroddiadau agored gan AI nad oes neb wedi'u gwirio o dan y lleill."
+"Open reports from an AI that nobody has checked stand below the others.": "Mae adroddiadau agored gan AI nad oes neb wedi'u gwirio o dan y lleill.",
+"Look: colourful": "Golwg: lliwgar",
+"Look: calm": "Golwg: tawel",
+"How the list looks. Only you see this choice.": "Sut mae'r rhestr yn edrych. Dim ond chi sy'n gweld y dewis hwn."
 }

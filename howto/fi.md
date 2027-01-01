@@ -41,6 +41,8 @@ Tarvitset vain ilmaisen GitHub-tilin.
 | ✗ viininpunainen | Rejected | Ei muuteta |
 | = harmaa | Duplicate | Jo ilmoitettu, katso linkitetty raportti |
 
+**Liian värikästä?** Luettelon yläpuolella voit vaihtaa *Ulkoasu: värikäs* muotoon *Ulkoasu: rauhallinen*. Se koskee vain sinua ja tätä selainta.
+
 ## Testaajille
 
 **Tarkista uudelleen:** tämä yleiskatsauksen suodatin näyttää avoimet raportit vanhemmista versioista. Jos näet jonkin niistä uusimmassa versiossa tai et näe sitä enää, kirjoita kommentti.

@@ -274,5 +274,8 @@
 "All: AI": "Все: ИИ",
 "Takes the AI mark away: somebody has checked it.": "Убирает отметку ИИ: кто-то это проверил.",
 "Marks a report as unchecked AI text.": "Отмечает отчёт как непроверенный текст ИИ.",
-"Open reports from an AI that nobody has checked stand below the others.": "Открытые отчёты от ИИ, которые никто не проверил, стоят ниже остальных."
+"Open reports from an AI that nobody has checked stand below the others.": "Открытые отчёты от ИИ, которые никто не проверил, стоят ниже остальных.",
+"Look: colourful": "Вид: яркий",
+"Look: calm": "Вид: спокойный",
+"How the list looks. Only you see this choice.": "Как выглядит список. Этот выбор видите только вы."
 }

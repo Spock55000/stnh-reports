@@ -274,5 +274,8 @@
 "All: AI": "Kaikki: tekoäly",
 "Takes the AI mark away: somebody has checked it.": "Poistaa tekoälymerkinnän: joku on tarkistanut sen.",
 "Marks a report as unchecked AI text.": "Merkitsee ilmoituksen tarkistamattomaksi tekoälytekstiksi.",
-"Open reports from an AI that nobody has checked stand below the others.": "Avoimet tekoälyn ilmoitukset, joita kukaan ei ole tarkistanut, ovat muiden alapuolella."
+"Open reports from an AI that nobody has checked stand below the others.": "Avoimet tekoälyn ilmoitukset, joita kukaan ei ole tarkistanut, ovat muiden alapuolella.",
+"Look: colourful": "Ulkoasu: värikäs",
+"Look: calm": "Ulkoasu: rauhallinen",
+"How the list looks. Only you see this choice.": "Miltä luettelo näyttää. Valinta koskee vain sinua."
 }

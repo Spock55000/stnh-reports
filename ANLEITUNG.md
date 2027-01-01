@@ -116,6 +116,7 @@ Tester antworten mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug no
 - **Neu für dich:** Der Browser merkt sich den letzten Besuch und markiert, was danach neu oder geändert ist. Beim ersten Besuch ist nichts markiert.
 - **Formularseite:** Der Knopf „Neuer Bericht“ öffnet `new.html`. Die Seite schlägt Reiche, Karten und ähnliche Berichte vor und öffnet dann GitHub mit dem fertigen Text. Die Namen stehen in `names.json` und stammen aus der normalen Fassung vom Workshop.
 - „Habe ich auch“: Ein 👍 unter dem Bericht auf GitHub genügt. Die Seite zählt mit und kann danach sortieren.
+- „Ansicht: ruhig“ über der Liste zeigt die Berichte schlichter, mit Farbstreifen statt gefüllter Schilder und ohne Zusammenfassung und Bild. Jeder wählt für sich, der Browser merkt es sich, auch für die übrigen Seiten.
 - Filter stehen in der Adresse der Seite. Man kann den Link also mit Filtern verschicken.
 
 ## Tags

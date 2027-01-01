@@ -41,6 +41,8 @@ Solo necesitas una cuenta gratuita de GitHub.
 | ✗ burdeos | Rejected | No se cambiará |
 | = gris | Duplicate | Ya informado, consulta el informe enlazado |
 
+**¿Demasiado color?** Encima de la lista puedes cambiar de *Vista: colorida* a *Vista: sobria*. Solo vale para ti y en este navegador.
+
 ## Para testers
 
 **Volver a comprobar:** este filtro muestra informes abiertos de versiones anteriores. Si ves alguno en la versión más reciente, o ya no aparece, escribe un comentario.

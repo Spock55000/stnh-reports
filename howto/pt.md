@@ -41,6 +41,8 @@ Você só precisa de uma conta gratuita no GitHub.
 | ✗ vinho | Rejected | Não será alterado |
 | = cinza | Duplicate | Já relatado, veja o relato vinculado |
 
+**Colorido demais?** Acima da lista você pode mudar de *Visual: colorido* para *Visual: discreto*. Vale só para você e neste navegador.
+
 ## Para testadores
 
 **Verificar novamente:** este filtro mostra relatos abertos de versões mais antigas. Se você vir um deles na versão mais recente, ou se ele não acontecer mais, escreva um comentário.

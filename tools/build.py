@@ -249,8 +249,15 @@ ol.way{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}ol
 @media(max-width:600px){.tag{white-space:normal}.mut{overflow-wrap:anywhere}dl{grid-template-columns:1fr}dd{margin-bottom:6px}select{flex:1 1 40%}.item.pic{grid-template-columns:1fr auto 72px}.item .thumb{width:72px;height:54px;grid-row:1/3}.item.pic .meta{grid-column:1/4}}"""
 
 
+# The calm look: the same reports, but only a stripe of colour instead of filled labels, and one line less per report. Everyone chooses for themselves
+CALM_CSS = """.item .lamp{display:none}:root[data-look=calm] .light{background:var(--soft);color:var(--fg);border:1px solid var(--line);border-left:10px solid var(--light)}
+@media(min-width:601px){:root[data-look=calm] .item,:root[data-look=calm] .item.pic{grid-template-columns:16rem minmax(0,1fr) auto;align-items:center}:root[data-look=calm] .item .lamp{display:block;grid-column:1;grid-row:1/3}:root[data-look=calm] .item .lamp .tag{white-space:normal;margin:0}:root[data-look=calm] .item b.t{grid-column:2}:root[data-look=calm] .item .side{grid-column:3;grid-row:1/3}:root[data-look=calm] .item .meta{grid-column:2;margin:0}:root[data-look=calm] .item .meta .light{display:none}}
+:root[data-look=calm] .item{border-left:1px solid var(--line);box-shadow:none;padding:10px 12px;margin:8px 0}:root[data-look=calm] .item:hover{border-color:var(--acc)}:root[data-look=calm] .item .say,:root[data-look=calm] .item .thumb{display:none}
+:root[data-look=calm] .item .meta{font-size:.88rem;color:var(--mut)}:root[data-look=calm] .item .meta .tag:not(.light,.warn,.s-high){border:0;background:none;padding:0;margin:0;font-size:inherit}:root[data-look=calm] .item .meta .tag:not(.light,.warn,.s-high):after{content:" · ";white-space:pre}:root[data-look=calm] .item .meta b{font-weight:inherit}"""
+
+
 # Before the page is drawn, otherwise a dark page flashes white. Without a choice the browser decides
-THEME = """const R=document.documentElement,M=matchMedia("(prefers-color-scheme:dark)"),dark=()=>R.dataset.theme?R.dataset.theme==="dark":M.matches;try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")R.dataset.theme=t}catch{}
+THEME = """const R=document.documentElement,M=matchMedia("(prefers-color-scheme:dark)"),dark=()=>R.dataset.theme?R.dataset.theme==="dark":M.matches;try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")R.dataset.theme=t;if(localStorage.getItem("look")==="calm")R.dataset.look="calm"}catch{}
 addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("theme"),show=()=>{b.textContent=dark()?"☀ "+tr("Light"):"☾ "+tr("Dark")};b.addEventListener("click",()=>{R.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",R.dataset.theme)}catch{}show()});M.addEventListener("change",show);addEventListener("spoken",show);b.hidden=false;show()})"""
 
 
@@ -347,7 +354,9 @@ const on={suggestion:1,"test plan":2}[q("kind").value]||(hot?3:0);document.query
 q("list").classList.toggle("rank",hot);q("why").hidden=!hot;q("find").classList.toggle("bad",bad);q("count").textContent=(bad?tr("This pattern is not valid.")+" ":"")+tr("Reports")+": "+n;
 const h=new URLSearchParams();if(t)h.set("find",t);if(r)h.set("rx",1);if(q("old").checked)h.set("old",1);if(q("fresh").checked)h.set("fresh",1);if(light)h.set("light",light);for(const s of S)if(q(s).value&&q(s).value!=="number")h.set(s,q(s).value);q("reset").hidden=!h.size;try{history.replaceState(null,"",h.size?"#"+h:location.pathname+location.search)}catch{}}
 function load(){const h=new URLSearchParams(location.hash.slice(1));q("find").value=h.get("find")||"";q("rx").checked=h.has("rx");q("old").checked=h.has("old");q("fresh").checked=h.has("fresh");if(h.has("fresh"))q("news").hidden=false;light=[...L].some(b=>b.dataset.light===h.get("light"))?h.get("light"):"";for(const s of S){q(s).value=h.get(s)||(s==="sort"?"number":"");if(q(s).selectedIndex<0)q(s).selectedIndex=0}f()}
-for(const i of ["find","rx","old","fresh",...S])q(i).addEventListener("input",f);for(const b of L)b.addEventListener("click",()=>{light=light===b.dataset.light?"":b.dataset.light;f()});q("reset").addEventListener("click",()=>{location.hash="";load()});addEventListener("hashchange",load);addEventListener("spoken",f);load()"""
+for(const i of ["find","rx","old","fresh",...S])q(i).addEventListener("input",f);for(const b of L)b.addEventListener("click",()=>{light=light===b.dataset.light?"":b.dataset.light;f()});q("reset").addEventListener("click",()=>{location.hash="";load()});addEventListener("hashchange",load);addEventListener("spoken",f);
+// Kept in this browser like light and dark, and not part of the link
+q("look").value=R.dataset.look||"";q("look").addEventListener("input",e=>{const x=e.target.value;if(x)R.dataset.look=x;else delete R.dataset.look;try{x?localStorage.setItem("look",x):localStorage.removeItem("look")}catch{}});load()"""
 
 
 def index(rows: list[dict], repo: str, built: str = "") -> str:
@@ -361,14 +370,14 @@ def index(rows: list[dict], repo: str, built: str = "") -> str:
     shot = lambda r: f'<img class="thumb" loading="lazy" alt="" src="{esc(first_picture(r))}">' if first_picture(r) else ""
     items = "".join(f'<a class="item{" pic" if shot(r) else ""} l-{css(r["light"])}" href="report/{r["number"]}.html" data-light="{r["light"]}" data-status="{r["status"]}" data-severity="{r["severity"]}" data-ai="{r["ai"]}" data-tag="{esc("|".join(r["tags"]))}" data-kind="{r["kind"]}" data-edition="{r["edition"]}" '
                     f'data-version="{esc(r["mod_version"])}" data-stellaris="{esc(r["game_version"])}" data-reporter="{esc(r["reporter"])}" data-old="{"1" if r.get("old_version") else ""}" data-number="{r["number"]}" data-created="{r["created"]}" data-at="{" ".join(r["at"])}" data-still="{sum(a["works"] is False for a in r["again"])}" data-updated="{r["updated"]}" data-too="{r["too"]}" data-comments="{r["comments"]}" '
-                    f'data-find="{esc(find(r))}"><b class="t">{esc(r["title"])}</b><span class="side">{" ".join(x for x in (count(r["too"], "👍", "People who have this too"), count(r["comments"], "💬", "Notes")) if x)}</span>'
+                    f'data-find="{esc(find(r))}"><span class="lamp">{pill(r)}</span><b class="t">{esc(r["title"])}</b><span class="side">{" ".join(x for x in (count(r["too"], "👍", "People who have this too"), count(r["comments"], "💬", "Notes")) if x)}</span>'
                     f'<span class="say">{esc(" ".join((r["summary"] or r["idea"]).split())[:240])}</span><span class="meta">{tags(r)}</span>{shot(r)}</a>' for r in rows)
     return shell("STNH Reports", f'''<div class="lights" role="group" aria-label="Traffic light">{lights}</div>
 <div class="bar"><input id="find" type="search" placeholder="Words from title, event ID, key …" data-tp="Words from title, event ID, key …" aria-label="Search"><label class="rx" title="e.g. STH_(borg|undine)\\.\\d+"><input id="rx" type="checkbox">RegEx</label>
 {choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("severity", [(n, x["show"]) for n, x in SEVERITY.items()])}{choice("ai", [(n, x["show"]) for n, x in AI.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions"), ("test plan", "Test plans")], True)}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}
 <label class="rx" {T_title("There is a newer version. Does it still happen?")}><input id="old" type="checkbox">{T("Please check again")}</label>
 <label class="rx" id="news" {T_title("New or changed since your last visit")} hidden><input id="fresh" type="checkbox">{T("New for you")} <b></b></label></div>
-<div class="line"><p class="mut" id="count" aria-live="polite">Reports: {len(rows)}</p><button class="plain" id="reset" type="button" hidden>{T("Reset filters")}</button><select id="sort" aria-label="Sort">{"".join(T(t, "option").replace("<option", f'<option value="{v}"', 1) for v, t in (("number", "Newest first"), ("updated", "Last changed"), ("too", "Most 👍"), ("comments", "Most notes"), ("urgent", "Most urgent")))}</select></div>
+<div class="line"><p class="mut" id="count" aria-live="polite">Reports: {len(rows)}</p><button class="plain" id="reset" type="button" hidden>{T("Reset filters")}</button><select id="look" aria-label="Look" {T_title("How the list looks. Only you see this choice.")}>{T("Look: colourful", "option").replace("<option", '<option value=""', 1)}{T("Look: calm", "option").replace("<option", '<option value="calm"', 1)}</select><select id="sort" aria-label="Sort">{"".join(T(t, "option").replace("<option", f'<option value="{v}"', 1) for v, t in (("number", "Newest first"), ("updated", "Last changed"), ("too", "Most 👍"), ("comments", "Most notes"), ("urgent", "Most urgent")))}</select></div>
 <p class="mut" id="why" hidden>{T("Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.")} {T("Open reports from an AI that nobody has checked stand below the others.")}</p>
 <div id="list" data-built="{built}">{items}</div><script>{SCRIPT}</script>''', repo)
 
@@ -482,7 +491,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     (out / "flags").mkdir(exist_ok=True)
     for f in (ROOT / "lang").glob("*.svg"):
         (out / "flags" / f.name).write_bytes(f.read_bytes())
-    (out / "style.css").write_text("\n".join((CSS, stats.CSS, form.CSS, argus.CSS, dev.CSS, dev.QUICK_CSS, dev.SET_CSS, plan.CSS, howto.CSS)), encoding="utf-8")
+    (out / "style.css").write_text("\n".join((CSS, CALM_CSS, stats.CSS, form.CSS, argus.CSS, dev.CSS, dev.QUICK_CSS, dev.SET_CSS, plan.CSS, howto.CSS)), encoding="utf-8")
     (out / "index.html").write_text(index(rows, repo, built), encoding="utf-8")
     (out / "files.html").write_text(files_page(repo), encoding="utf-8")
     (out / "files.js").write_text((ROOT / "tools/files.js").read_text(encoding="utf-8"), encoding="utf-8")

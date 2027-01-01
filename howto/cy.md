@@ -41,6 +41,8 @@ Dim ond cyfrif GitHub am ddim sydd ei angen arnoch.
 | ✗ coch gwin | Rejected | Ni fydd yn cael ei newid |
 | = llwyd | Duplicate | Wedi'i adrodd eisoes, gweler yr adroddiad cysylltiedig |
 
+**Gormod o liw?** Uwchben y rhestr gallwch newid o *Golwg: lliwgar* i *Golwg: tawel*. Dim ond i chi ac yn y porwr hwn y mae'n berthnasol.
+
 ## I brofwyr
 
 **Gwiriwch eto:** mae'r hidlydd hwn ar y trosolwg yn dangos adroddiadau agored o fersiynau hŷn. Os gwelwch un ohonynt yn y fersiwn diweddaraf, neu os nad yw yno mwyach, ysgrifennwch sylw.
