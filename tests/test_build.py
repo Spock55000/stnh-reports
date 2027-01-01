@@ -246,7 +246,7 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
         status = [x for x in lines if x.startswith("Status:")]
         self.assertEqual([triage.commands(x)[0] for x in status], list(build.STATUS))
         for x in lines:
-            self.assertTrue(any(triage.commands(x)) or triage.kind_in(x) or build.AGAIN.search(x), x)
+            self.assertTrue(any(triage.commands(x)) or triage.kind_in(x) or triage.severity_in(x) or build.AGAIN.search(x), x)
         for f in self.out.rglob("*.html"):
             quick = re.findall(r'data-copy="([^"]*)"', f.read_text(encoding="utf-8").split('<details id="set"')[0])
             self.assertEqual([x.split(": ")[0] if x.startswith("Fixed") else x for x in quick], [x.split(": ")[0] if x.startswith("Fixed") else x for x in lines], f.name)
@@ -515,6 +515,22 @@ class Triage(unittest.TestCase):
         for text, i, trusted in (("Kind: Suggestion", bug, False), ("Kind: Bug", bug, True), ("Kind: Suggestion", idea, True), ("Kind: Test plan", bug, True),
                                  ("Kind: Bug", self.issue("status: open", "kind: test plan", title="[Test plan] T"), True), ("```\nKind: Suggestion\n```", bug, True)):
             self.assertEqual(self.plan("created", i, trusted, name="issue_comment", comment={"user": {"login": "Boss"}, "body": text}), ([], [], {}), text)
+
+    def test_severity(self):
+        plain, high = self.issue("status: confirmed", "tag: Bug"), self.issue("status: confirmed", "tag: Bug", "severity: high")
+        self.assertEqual(self.comment("Severity: High", plain), (["severity: high"], [], {}))                         # the status stays
+        self.assertEqual(self.comment("**severity:** low", high), (["severity: low"], ["severity: high"], {}))
+        self.assertEqual(self.comment("Severity: None", high), ([], ["severity: high"], {}))
+        self.assertEqual(self.comment("Severity: High\nStatus: To be Fixed", plain), (["severity: high", "status: to be fixed"], ["status: confirmed"], {}))
+        for text, i, trusted in (("Severity: High", plain, False), ("Severity: High", high, True), ("Severity: huge", plain, True), ("```\nSeverity: High\n```", plain, True)):
+            self.assertEqual(self.plan("created", i, trusted, name="issue_comment", comment={"user": {"login": "Boss"}, "body": text}), ([], [], {}), text)
+        both = self.issue("status: confirmed", "tag: Bug", "severity: high", "severity: low")                        # by hand: the last one counts
+        self.assertEqual(self.plan("labeled", both, label={"name": "severity: low"}), ([], ["severity: high"], {}))
+        self.assertEqual(self.plan("labeled", high, label={"name": "severity: low"}), ([], [], {}))                  # it is gone again in the meantime
+        rows = build.report({**json.loads((build.ROOT / "tests" / "sample.json").read_text(encoding="utf-8"))[1], "labels": [{"name": "status: open"}, {"name": "severity: high"}]})
+        self.assertEqual(rows["severity"], "high")
+        self.assertIn("s-high", build.tags(rows))
+        self.assertNotIn("Severity", build.tags(rows | {"severity": ""}))
 
     def test_suggestion_or_bug_by_hand(self):
         both, i = ("status: open", "tag: Bug", "tag: Event", "kind: suggestion"), self.issue

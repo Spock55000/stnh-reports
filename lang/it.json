@@ -25,6 +25,7 @@
  "Rejected": "Rifiutato",
  "Duplicate": "Duplicato",
  "All: status": "Tutti: stato",
+ "All: severity": "Tutti: gravità",
  "All: tag": "Tutti: tag",
  "All: kind": "Tutti: tipo",
  "All: edition": "Tutte: edizione",
@@ -132,7 +133,7 @@
  "RAM": "Memoria RAM",
  "Most urgent bugs": "Errori più urgenti",
  "Most urgent": "Più urgenti",
- "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Solo segnalazioni aperte. Contano i crash, i 👍, <b>still there</b> (c'è ancora), le note e l'età. Le segnalazioni già in corso stanno alla fine.",
+ "Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Solo segnalazioni aperte. Contano la gravità, i crash, i 👍, <b>still there</b> (c'è ancora), le note e l'età. Le segnalazioni già in corso stanno alla fine.",
  "Text for Discord": "Testo per Discord",
  "Copy": "Copia",
  "Copied": "Copiato",
@@ -253,5 +254,10 @@
  "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "I punti sono copiati. Su GitHub scegli <b>Edit</b> nel primo messaggio, incollali sotto l'ultimo punto e salva.",
  "Already in this plan": "Già in questo piano",
  "Add points": "Aggiungi punti",
- "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "L'ultimo passo avviene su GitHub, perché lì ti serve il tuo account. Questa pagina non può salvare nulla da sola."
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "L'ultimo passo avviene su GitHub, perché lì ti serve il tuo account. Questa pagina non può salvare nulla da sola.",
+ "Severity": "Gravità",
+ "The game crashes or hangs, a save game breaks, or an empire cannot go on": "Il gioco va in crash o si blocca, un salvataggio si rompe o un impero non può proseguire",
+ "Something does not work, but the game goes on": "Qualcosa non funziona, ma la partita continua",
+ "Only looks or reads wrong: text, icon, small display error": "Solo un difetto visivo o di testo: testo, icona, piccolo errore grafico",
+ "Takes the severity away again.": "Toglie la gravità."
 }

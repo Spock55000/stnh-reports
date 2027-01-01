@@ -25,6 +25,7 @@
  "Rejected": "Отклонено",
  "Duplicate": "Дубликат",
  "All: status": "Все: статус",
+ "All: severity": "Все: серьёзность",
  "All: tag": "Все: тег",
  "All: kind": "Все: тип",
  "All: edition": "Все: издание",
@@ -132,7 +133,7 @@
  "RAM": "Оперативная память",
  "Most urgent bugs": "Самые срочные ошибки",
  "Most urgent": "Самые срочные",
- "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Только открытые сообщения. Учитываются вылеты, 👍, <b>still there</b> (всё ещё есть), заметки и возраст. Сообщения, которые уже в работе, стоят в конце.",
+ "Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Только открытые сообщения. Учитываются серьёзность, вылеты, 👍, <b>still there</b> (всё ещё есть), заметки и возраст. Сообщения, которые уже в работе, стоят в конце.",
  "Text for Discord": "Текст для Discord",
  "Copy": "Копировать",
  "Copied": "Скопировано",
@@ -253,5 +254,10 @@
  "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Пункты скопированы. На GitHub выберите <b>Edit</b> в первом сообщении, вставьте их под последним пунктом и сохраните.",
  "Already in this plan": "Уже в этом плане",
  "Add points": "Добавить пункты",
- "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Последний шаг выполняется на GitHub, потому что там нужна твоя учётная запись. Сама эта страница ничего не сохраняет."
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Последний шаг выполняется на GitHub, потому что там нужна твоя учётная запись. Сама эта страница ничего не сохраняет.",
+ "Severity": "Серьёзность",
+ "The game crashes or hangs, a save game breaks, or an empire cannot go on": "Игра вылетает или зависает, портится сохранение или империя не может развиваться дальше",
+ "Something does not work, but the game goes on": "Что-то не работает, но игра продолжается",
+ "Only looks or reads wrong: text, icon, small display error": "Только выглядит или читается неправильно: текст, значок, мелкая ошибка отображения",
+ "Takes the severity away again.": "Убирает серьёзность."
 }

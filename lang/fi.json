@@ -25,6 +25,7 @@
  "Rejected": "Hylätty",
  "Duplicate": "Kaksoiskappale",
  "All: status": "Kaikki: tila",
+ "All: severity": "Kaikki: vakavuus",
  "All: tag": "Kaikki: tunniste",
  "All: kind": "Kaikki: laji",
  "All: edition": "Kaikki: julkaisu",
@@ -132,7 +133,7 @@
  "RAM": "Keskusmuisti (RAM)",
  "Most urgent bugs": "Kiireellisimmät viat",
  "Most urgent": "Kiireellisimmät",
- "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Vain avoimet raportit. Kaatumiset, 👍, <b>still there</b> (yhä jäljellä), huomautukset ja ikä vaikuttavat. Jo työn alla olevat raportit ovat lopussa.",
+ "Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Vain avoimet raportit. Vakavuus, kaatumiset, 👍, <b>still there</b> (yhä jäljellä), huomautukset ja ikä vaikuttavat. Jo työn alla olevat raportit ovat lopussa.",
  "Text for Discord": "Teksti Discordiin",
  "Copy": "Kopioi",
  "Copied": "Kopioitu",
@@ -253,5 +254,10 @@
  "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Kohdat on kopioitu. Valitse GitHubissa ensimmäisestä viestistä <b>Edit</b>, liitä ne viimeisen kohdan alle ja tallenna.",
  "Already in this plan": "Jo tässä suunnitelmassa",
  "Add points": "Lisää kohtia",
- "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Viimeinen vaihe tehdään GitHubissa, koska tarvitset siellä tilisi. Tämä sivu ei voi itse tallentaa mitään."
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Viimeinen vaihe tehdään GitHubissa, koska tarvitset siellä tilisi. Tämä sivu ei voi itse tallentaa mitään.",
+ "Severity": "Vakavuus",
+ "The game crashes or hangs, a save game breaks, or an empire cannot go on": "Peli kaatuu tai jumittuu, tallennus hajoaa tai valtakunta ei pääse eteenpäin",
+ "Something does not work, but the game goes on": "Jokin ei toimi, mutta peli jatkuu",
+ "Only looks or reads wrong: text, icon, small display error": "Vain näyttää tai lukee väärin: teksti, kuvake, pieni näyttövirhe",
+ "Takes the severity away again.": "Poistaa vakavuuden."
 }

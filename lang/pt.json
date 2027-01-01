@@ -25,6 +25,7 @@
  "Rejected": "Rejeitado",
  "Duplicate": "Duplicado",
  "All: status": "Todos: status",
+ "All: severity": "Todos: gravidade",
  "All: tag": "Todos: tag",
  "All: kind": "Todos: tipo",
  "All: edition": "Todas: edição",
@@ -132,7 +133,7 @@
  "RAM": "Memória RAM",
  "Most urgent bugs": "Bugs mais urgentes",
  "Most urgent": "Mais urgentes",
- "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Somente relatos abertos. Contam falhas do jogo, 👍, <b>still there</b> (ainda acontece), notas e idade. Os relatos já em andamento ficam no fim.",
+ "Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Somente relatos abertos. Contam a gravidade, falhas do jogo, 👍, <b>still there</b> (ainda acontece), notas e idade. Os relatos já em andamento ficam no fim.",
  "Text for Discord": "Texto para o Discord",
  "Copy": "Copiar",
  "Copied": "Copiado",
@@ -253,5 +254,10 @@
  "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Os pontos foram copiados. No GitHub escolha <b>Edit</b> na primeira publicação, cole-os abaixo do último ponto e salve.",
  "Already in this plan": "Já neste plano",
  "Add points": "Adicionar pontos",
- "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "O último passo acontece no GitHub, porque precisas da tua conta lá. Esta página não consegue guardar nada sozinha."
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "O último passo acontece no GitHub, porque precisas da tua conta lá. Esta página não consegue guardar nada sozinha.",
+ "Severity": "Gravidade",
+ "The game crashes or hangs, a save game breaks, or an empire cannot go on": "O jogo fecha ou trava, um jogo salvo quebra ou um império não consegue continuar",
+ "Something does not work, but the game goes on": "Algo não funciona, mas o jogo continua",
+ "Only looks or reads wrong: text, icon, small display error": "Só aparece ou está escrito errado: texto, ícone, pequeno erro visual",
+ "Takes the severity away again.": "Remove a gravidade."
 }

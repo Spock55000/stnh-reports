@@ -25,6 +25,7 @@
  "Rejected": "Odrzucone",
  "Duplicate": "Duplikat",
  "All: status": "Wszystkie: status",
+ "All: severity": "Wszystkie: waga",
  "All: tag": "Wszystkie: tag",
  "All: kind": "Wszystkie: rodzaj",
  "All: edition": "Wszystkie: wydanie",
@@ -132,7 +133,7 @@
  "RAM": "Pamięć RAM",
  "Most urgent bugs": "Najpilniejsze błędy",
  "Most urgent": "Najpilniejsze",
- "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Tylko otwarte zgłoszenia. Liczą się awarie, 👍, <b>still there</b> (nadal występuje), notatki i wiek. Zgłoszenia już w toku są na końcu.",
+ "Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Tylko otwarte zgłoszenia. Liczą się waga, awarie, 👍, <b>still there</b> (nadal występuje), notatki i wiek. Zgłoszenia już w toku są na końcu.",
  "Text for Discord": "Tekst na Discorda",
  "Copy": "Kopiuj",
  "Copied": "Skopiowano",
@@ -253,5 +254,10 @@
  "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Punkty są skopiowane. Na GitHubie wybierz <b>Edit</b> w pierwszym wpisie, wklej je pod ostatnim punktem i zapisz.",
  "Already in this plan": "Już w tym planie",
  "Add points": "Dodaj punkty",
- "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Ostatni krok odbywa się na GitHubie, bo potrzebujesz tam swojego konta. Ta strona sama niczego nie zapisuje."
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Ostatni krok odbywa się na GitHubie, bo potrzebujesz tam swojego konta. Ta strona sama niczego nie zapisuje.",
+ "Severity": "Waga",
+ "The game crashes or hangs, a save game breaks, or an empire cannot go on": "Gra się wyłącza lub zawiesza, zapis gry się psuje albo imperium nie może iść dalej",
+ "Something does not work, but the game goes on": "Coś nie działa, ale gra toczy się dalej",
+ "Only looks or reads wrong: text, icon, small display error": "Tylko źle wygląda lub brzmi: tekst, ikona, drobny błąd wyświetlania",
+ "Takes the severity away again.": "Usuwa wagę."
 }

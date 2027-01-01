@@ -25,6 +25,7 @@
  "Rejected": "Rechazado",
  "Duplicate": "Duplicado",
  "All: status": "Todos: estado",
+ "All: severity": "Todos: gravedad",
  "All: tag": "Todos: etiqueta",
  "All: kind": "Todos: tipo",
  "All: edition": "Todas: edición",
@@ -132,7 +133,7 @@
  "RAM": "Memoria RAM",
  "Most urgent bugs": "Errores más urgentes",
  "Most urgent": "Más urgentes",
- "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Solo informes abiertos. Cuentan los cierres del juego, los 👍, <b>still there</b> (sigue ahí), las notas y la antigüedad. Los informes que ya están en curso van al final.",
+ "Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Solo informes abiertos. Cuentan la gravedad, los cierres del juego, los 👍, <b>still there</b> (sigue ahí), las notas y la antigüedad. Los informes que ya están en curso van al final.",
  "Text for Discord": "Texto para Discord",
  "Copy": "Copiar",
  "Copied": "Copiado",
@@ -253,5 +254,10 @@
  "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Los puntos están copiados. En GitHub elige <b>Edit</b> en la primera publicación, pégalos debajo del último punto y guarda.",
  "Already in this plan": "Ya en este plan",
  "Add points": "Añadir puntos",
- "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "El último paso se hace en GitHub, porque allí necesitas tu cuenta. Esta página no puede guardar nada por sí misma."
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "El último paso se hace en GitHub, porque allí necesitas tu cuenta. Esta página no puede guardar nada por sí misma.",
+ "Severity": "Gravedad",
+ "The game crashes or hangs, a save game breaks, or an empire cannot go on": "El juego se cierra o se bloquea, se rompe una partida guardada o un imperio no puede seguir",
+ "Something does not work, but the game goes on": "Algo no funciona, pero la partida continúa",
+ "Only looks or reads wrong: text, icon, small display error": "Solo se ve o se lee mal: texto, icono, pequeño error visual",
+ "Takes the severity away again.": "Quita la gravedad."
 }

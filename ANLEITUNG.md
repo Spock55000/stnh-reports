@@ -43,6 +43,8 @@ Fixed in: 7e555e79
 
 Aus einem Fehler einen Vorschlag machen: `Kind: Suggestion`. Zurück geht es mit `Kind: Bug`. Label und Titel ändern sich von selbst, der Status bleibt. Ein Vorschlag trägt nie das Tag „Bug“: Es fällt weg und kommt mit `Kind: Bug` zurück. Das gilt auch, wenn du `kind: suggestion` oder `tag: Bug` von Hand setzt, dann zählt das zuletzt gesetzte Label. Beides geht auch zusammen mit `Status:` in einem Kommentar. Bei Testplänen ändert die Zeile nichts.
 
+Schwere eines Fehlers setzen: `Severity: High`, `Medium` oder `Low`, weg damit: `Severity: None`. Das geht auch über das Label. Es gilt immer nur eines, das zuletzt gesetzte. High: Absturz, kaputter Spielstand oder ein Reich kommt nicht weiter. Medium: etwas funktioniert nicht, das Spiel geht weiter. Low: nur Text oder Anzeige. Ohne Angabe ist die Schwere einfach nicht bekannt, das ist kein Fehler.
+
 `Fixed in:` allein genügt für „gelöst“. Die Version oder der Push steht dann mit dem Datum auf der Seite.
 
 **Von selbst:** Antwortet ein Entwickler auf einen neuen Bericht, wird er gelb. Das gilt nicht für den Besitzer des Repos und nicht für den, der den Bericht geschrieben hat.

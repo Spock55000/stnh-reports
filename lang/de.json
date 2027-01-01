@@ -25,6 +25,7 @@
  "Rejected": "Zurückgewiesen",
  "Duplicate": "Doppelt",
  "All: status": "Alle: Status",
+ "All: severity": "Alle: Schwere",
  "All: tag": "Alle: Tag",
  "All: kind": "Alle: Art",
  "All: edition": "Alle: Fassung",
@@ -132,7 +133,7 @@
  "RAM": "Arbeitsspeicher",
  "Most urgent bugs": "Dringendste Fehler",
  "Most urgent": "Am dringendsten",
- "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Nur offene Berichte. Es zählen Abstürze, 👍, <b>still there</b> (noch da), Notizen und das Alter. Berichte, die schon in Bearbeitung sind, stehen am Ende.",
+ "Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Nur offene Berichte. Es zählen Schwere, Abstürze, 👍, <b>still there</b> (noch da), Notizen und das Alter. Berichte, die schon in Bearbeitung sind, stehen am Ende.",
  "Text for Discord": "Text für Discord",
  "Copy": "Kopieren",
  "Copied": "Kopiert",
@@ -253,5 +254,10 @@
  "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Die Punkte sind kopiert. Wähle auf GitHub im ersten Beitrag <b>Edit</b>, füge sie unter dem letzten Punkt ein und speichere.",
  "Already in this plan": "Schon in diesem Plan",
  "Add points": "Punkte hinzufügen",
- "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Der letzte Schritt passiert auf GitHub, denn dafür brauchst du dort dein Konto. Diese Seite kann selbst nichts speichern."
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Der letzte Schritt passiert auf GitHub, denn dafür brauchst du dort dein Konto. Diese Seite kann selbst nichts speichern.",
+ "Severity": "Schwere",
+ "The game crashes or hangs, a save game breaks, or an empire cannot go on": "Das Spiel stürzt ab oder hängt, ein Spielstand geht kaputt, oder ein Reich kommt nicht weiter",
+ "Something does not work, but the game goes on": "Etwas funktioniert nicht, aber das Spiel geht weiter",
+ "Only looks or reads wrong: text, icon, small display error": "Sieht nur falsch aus oder liest sich falsch: Text, Symbol, kleiner Anzeigefehler",
+ "Takes the severity away again.": "Nimmt die Schwere wieder weg."
 }

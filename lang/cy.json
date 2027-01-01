@@ -25,6 +25,7 @@
  "Rejected": "Gwrthodwyd",
  "Duplicate": "Dyblyg",
  "All: status": "Pob un: statws",
+ "All: severity": "Pob un: difrifoldeb",
  "All: tag": "Pob un: tag",
  "All: kind": "Pob un: math",
  "All: edition": "Pob un: rhifyn",
@@ -132,7 +133,7 @@
  "RAM": "Cof RAM",
  "Most urgent bugs": "Gwallau mwyaf brys",
  "Most urgent": "Mwyaf brys",
- "Only open reports. Crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Adroddiadau agored yn unig. Mae chwalfeydd, 👍, <b>still there</b> (yn dal yno), nodiadau ac oedran yn cyfrif. Mae adroddiadau sydd ar y gweill eisoes ar y diwedd.",
+ "Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.": "Adroddiadau agored yn unig. Mae difrifoldeb, chwalfeydd, 👍, <b>still there</b> (yn dal yno), nodiadau ac oedran yn cyfrif. Mae adroddiadau sydd ar y gweill eisoes ar y diwedd.",
  "Text for Discord": "Testun ar gyfer Discord",
  "Copy": "Copïo",
  "Copied": "Wedi'i gopïo",
@@ -253,5 +254,10 @@
  "The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.": "Mae'r pwyntiau wedi'u copïo. Ar GitHub dewiswch <b>Edit</b> yn y neges gyntaf, gludwch nhw o dan y pwynt olaf a chadwch.",
  "Already in this plan": "Eisoes yn y cynllun hwn",
  "Add points": "Ychwanegu pwyntiau",
- "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Mae'r cam olaf yn digwydd ar GitHub, oherwydd mae angen dy gyfrif arnat yno. Ni all y dudalen hon gadw dim ei hun."
+ "The last step happens on GitHub, because you need your account there. This page cannot save anything itself.": "Mae'r cam olaf yn digwydd ar GitHub, oherwydd mae angen dy gyfrif arnat yno. Ni all y dudalen hon gadw dim ei hun.",
+ "Severity": "Difrifoldeb",
+ "The game crashes or hangs, a save game breaks, or an empire cannot go on": "Mae'r gêm yn chwalu neu'n rhewi, mae gêm wedi'i chadw yn torri, neu ni all ymerodraeth fynd ymlaen",
+ "Something does not work, but the game goes on": "Nid yw rhywbeth yn gweithio, ond mae'r gêm yn parhau",
+ "Only looks or reads wrong: text, icon, small display error": "Dim ond yn edrych neu'n darllen yn anghywir: testun, eicon, gwall arddangos bach",
+ "Takes the severity away again.": "Yn tynnu'r difrifoldeb i ffwrdd."
 }
