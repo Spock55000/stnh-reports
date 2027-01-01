@@ -253,7 +253,7 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
         status = [x for x in lines if x.startswith("Status:")]
         self.assertEqual([triage.commands(x)[0] for x in status], list(build.STATUS))
         for x in lines:
-            self.assertTrue(any(triage.commands(x)) or triage.kind_in(x) or triage.severity_in(x) or build.AGAIN.search(x), x)
+            self.assertTrue(any(triage.commands(x)) or triage.kind_in(x) or triage.severity_in(x) or triage.ai_by_word(x) or build.AGAIN.search(x), x)
         for f in self.out.rglob("*.html"):
             quick = re.findall(r'data-copy="([^"]*)"', f.read_text(encoding="utf-8").split('<details id="set"')[0])
             self.assertEqual([x.split(": ")[0] if x.startswith("Fixed") else x for x in quick], [x.split(": ")[0] if x.startswith("Fixed") else x for x in lines], f.name)
@@ -282,7 +282,7 @@ console.log(JSON.stringify({{like:["borg cubes without weapon","see STH_borg.12"
         code = (build.ROOT / "tools/build.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plans.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plan.py").read_text(encoding="utf-8") + (build.ROOT / "tools/plan.js").read_text(encoding="utf-8") + (build.ROOT / "tools/stats.py").read_text(encoding="utf-8") + (build.ROOT / "tools/new.js").read_text(encoding="utf-8") + (build.ROOT / "tools/dev.py").read_text(encoding="utf-8")
         need_js = set(re.findall(r'(?:say|add)\("([^"]+)"\)', (build.ROOT / "tools/files.js").read_text(encoding="utf-8")))
         need = set(re.findall(r"""(?<![\w])(?:T|T_title|tr)\((?:"([^"]+)"|'([^']+)')""", code)) | {("_name", ""), ("Reports", ""), ("Still open", ""), ("Changed", ""), ("GitHub is open in a new tab. No new tab? Then click here:", ""), ("The points are copied. On GitHub choose <b>Edit</b> in the first post, paste them below the last point and save.", ""), ("The text is long, so it was copied. On GitHub click into the field <b>Report</b> and press Ctrl + V.", ""), ("The text is too long and could not be copied. Please shorten it a little.", ""), ("Solved", ""), ("People who helped", "")}
-        need = {a or b for a, b in need} | {n for _, n in build.FIELDS + build.FACTS} | {x["description"] for x in build.STATUS.values()} | {x.capitalize() for x in build.LIGHTS}
+        need = {a or b for a, b in need} | {n for _, n in build.FIELDS + build.FACTS} | {x["description"] for x in (*build.STATUS.values(), *build.AI.values())} | {x.capitalize() for x in build.LIGHTS}
         for f in self.out.rglob("*.html"):
             need |= {html.unescape(x) for x in re.findall(r' data-t[tp]?="([^"]*)"', f.read_text(encoding="utf-8"))}
         need = {x for x in need | need_js if x not in ("All: ", "")}
@@ -522,6 +522,26 @@ class Triage(unittest.TestCase):
         for text, i, trusted in (("Kind: Suggestion", bug, False), ("Kind: Bug", bug, True), ("Kind: Suggestion", idea, True), ("Kind: Test plan", bug, True),
                                  ("Kind: Bug", self.issue("status: open", "kind: test plan", title="[Test plan] T"), True), ("```\nKind: Suggestion\n```", bug, True)):
             self.assertEqual(self.plan("created", i, trusted, name="issue_comment", comment={"user": {"login": "Boss"}, "body": text}), ([], [], {}), text)
+
+    def test_unchecked_ai(self):
+        found = lambda n: f"### Summary\n\nx\n\n### Found by\n\n{build.FOUND[n]}"
+        cause = "### Cause\n\nAssumption by an AI, not verified:\n\nx"
+        self.assertEqual([build.ai_in(x) for x in (found(0), found(1), found(2), cause, "### Summary\n\nUnconfirmed suspicion: found automatically, nobody has seen it in the game yet.\n\nx", "### Summary\n\nAn AI or a tool told me", "")],
+                         ["", "", "unchecked", "cause", "unchecked", "", ""])
+        plain, marked = self.issue("status: confirmed", "tag: Bug"), self.issue("status: confirmed", "tag: Bug", "ai: unchecked")
+        self.assertEqual(self.comment("AI: checked", marked), ([], ["ai: unchecked"], {}))
+        self.assertEqual(self.comment("AI: unchecked", plain), (["ai: unchecked"], [], {}))
+        for text, i, trusted in (("AI: checked", marked, False), ("AI: checked", plain, True), ("AI: maybe", marked, True), ("The AI: checked it", marked, True)):
+            self.assertEqual(self.comment(text, i, trusted), ([], [], {}), text)
+        new = plain | {"body": found(2)}
+        self.assertEqual(self.plan("opened", new)[0], ["ai: unchecked"])
+        self.assertEqual(self.plan("edited", new, changes={"body": {"from": found(2) + " "}})[0], [])                 # the team took it away, a small edit does not bring it back
+        self.assertEqual(self.plan("edited", marked | {"body": found(0)}, changes={"body": {"from": found(2)}})[1], ["ai: unchecked"])
+        both = self.issue("status: open", "tag: Bug", "ai: unchecked", "ai: cause")
+        self.assertEqual(self.plan("labeled", both, label={"name": "ai: cause"}), ([], ["ai: unchecked"], {}))
+        row = build.report({**json.loads((build.ROOT / "tests" / "sample.json").read_text(encoding="utf-8"))[1], "labels": [{"name": "status: open"}, {"name": "ai: unchecked"}]})
+        self.assertIn("AI, unchecked", build.tags(row))
+        self.assertIn('<section class="ai">', build.page(row))
 
     def test_severity(self):
         plain, high = self.issue("status: confirmed", "tag: Bug"), self.issue("status: confirmed", "tag: Bug", "severity: high")

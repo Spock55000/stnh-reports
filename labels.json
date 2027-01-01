@@ -25,6 +25,8 @@
  {"name": "tag: To be Categorized", "color": "c5def5", "description": "No other tag fits", "was": []},
  {"name": "severity: high", "show": "High", "color": "b3261e", "description": "The game crashes or hangs, a save game breaks, or an empire cannot go on"},
  {"name": "severity: medium", "show": "Medium", "color": "ffb454", "description": "Something does not work, but the game goes on"},
+ {"name": "ai: unchecked", "show": "🤖 AI, unchecked", "color": "d4a72c", "description": "This comes from an AI or a tool. Nobody has checked it in the game yet."},
+ {"name": "ai: cause", "show": "🤖 AI cause, unchecked", "color": "e8d9a8", "description": "The cause comes from an AI, and nobody has checked it."},
  {"name": "severity: low", "show": "Low", "color": "c9d1d9", "description": "Only looks or reads wrong: text, icon, small display error"},
  {"name": "kind: suggestion", "color": "d4c5f9", "description": "A suggestion, not a bug"},
  {"name": "kind: test plan", "color": "d4c5f9", "description": "A list of points to test"},

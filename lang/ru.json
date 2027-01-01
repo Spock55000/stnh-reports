@@ -263,5 +263,16 @@
 "For developers: all open reports under <b>Tasks</b>. Take one, ask the reporter, set the severity or close it with one click. This needs rights in this repository, everybody else can only read.": "Для разработчиков: все открытые отчёты в разделе <b>Задачи</b>. Взять отчёт, задать вопрос, указать серьёзность или закрыть его одним нажатием. Для этого нужны права в этом репозитории, остальные могут только читать.",
 "Before you send anything, you see the finished report and what is still missing.": "Прежде чем что-то отправить, вы видите готовый отчёт и то, чего ещё не хватает.",
 "<b>Tasks</b> for developers, with invented reports": "<b>Задачи</b> для разработчиков, с вымышленными отчётами",
-"Close the picture": "Закрыть изображение"
+"Close the picture": "Закрыть изображение",
+"Found by": "Как найдено",
+"I saw it in the game": "Это видно в игре",
+"I found it in the files or in a log": "Это видно в файлах или в логе",
+"An AI or a tool told me. I have not checked it": "Так говорит ИИ или инструмент, это не проверено",
+"An AI can help, but it is often wrong. Please look in the game before you report.": "ИИ может помочь, но часто ошибается. Проверь в игре, прежде чем сообщать.",
+"This comes from an AI or a tool. Nobody has checked it in the game yet.": "Это от ИИ или инструмента. В игре этого ещё никто не проверил.",
+"The cause comes from an AI, and nobody has checked it.": "Причину назвал ИИ, и никто её не проверил.",
+"All: AI": "Все: ИИ",
+"Takes the AI mark away: somebody has checked it.": "Убирает отметку ИИ: кто-то это проверил.",
+"Marks a report as unchecked AI text.": "Отмечает отчёт как непроверенный текст ИИ.",
+"Open reports from an AI that nobody has checked stand below the others.": "Открытые отчёты от ИИ, которые никто не проверил, стоят ниже остальных."
 }

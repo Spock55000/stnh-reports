@@ -49,6 +49,8 @@ Potrzebujesz tylko darmowego konta na GitHubie.
 
 **Plany testów:** deweloperzy podają punkty do sprawdzenia. Odpowiedz komentarzem, jeden wiersz na punkt: `1.1 ok`, `1.1 bug co się stało` (po angielsku) lub `1.1 skip` (nie da się sprawdzić). `Taking: 1.1` mówi innym, że testujesz punkt, `Giving back: 1.1` go zwalnia.
 
+**AI to narzędzie, nie dowód.** Błąd znalazła AI? Najpierw sprawdź w grze. Jeśli się nie da, wybierz „Tak mówi AI lub narzędzie” w polu „Jak znaleziono”. Zgłoszenie dostaje znak i jest pod innymi, dopóki ktoś go nie sprawdzi.
+
 **Używasz narzędzia A.R.G.U.S.?** Może samo wysłać zgłoszenie, [oto jak](https://spock55000.github.io/stnh-reports/argus.html).
 
 GitHub powiadomi cię e-mailem lub dzwonkiem, gdy ktoś odpowie.

@@ -49,6 +49,8 @@ Você só precisa de uma conta gratuita no GitHub.
 
 **Planos de teste:** os desenvolvedores listam pontos a verificar. Responda com um comentário, uma linha por ponto: `1.1 ok`, `1.1 bug o que aconteceu` (em inglês) ou `1.1 skip` (não dá para testar). `Taking: 1.1` diz aos outros que você está testando um ponto, `Giving back: 1.1` o libera.
 
+**IA é uma ferramenta, não uma prova.** Uma IA encontrou o bug? Olhe primeiro no jogo. Se não der, escolha “Uma IA ou ferramenta disse” em “Encontrado por”. O relato recebe uma marca e fica abaixo dos outros até alguém verificar.
+
 **Você usa a ferramenta A.R.G.U.S.?** Ela mesma pode enviar o relato, [veja como](https://spock55000.github.io/stnh-reports/argus.html).
 
 O GitHub avisa por e-mail ou no sino quando alguém responde.

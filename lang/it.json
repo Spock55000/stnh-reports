@@ -263,5 +263,16 @@
 "For developers: all open reports under <b>Tasks</b>. Take one, ask the reporter, set the severity or close it with one click. This needs rights in this repository, everybody else can only read.": "Per gli sviluppatori: tutte le segnalazioni aperte sotto <b>Compiti</b>. Prenderne una, fare una domanda, impostare la gravità o chiuderla con un clic. Servono i permessi in questo repository, tutti gli altri possono solo leggere.",
 "Before you send anything, you see the finished report and what is still missing.": "Prima di inviare qualcosa vedi la segnalazione finita e che cosa manca ancora.",
 "<b>Tasks</b> for developers, with invented reports": "<b>Compiti</b> per gli sviluppatori, con segnalazioni inventate",
-"Close the picture": "Chiudi l'immagine"
+"Close the picture": "Chiudi l'immagine",
+"Found by": "Trovato tramite",
+"I saw it in the game": "L’ho visto nel gioco",
+"I found it in the files or in a log": "L’ho trovato nei file o in un log",
+"An AI or a tool told me. I have not checked it": "Lo dice un’IA o uno strumento. Non l’ho verificato",
+"An AI can help, but it is often wrong. Please look in the game before you report.": "Un’IA può aiutare, ma sbaglia spesso. Controlla nel gioco prima di segnalare.",
+"This comes from an AI or a tool. Nobody has checked it in the game yet.": "Viene da un’IA o da uno strumento. Nessuno l’ha ancora verificato nel gioco.",
+"The cause comes from an AI, and nobody has checked it.": "La causa viene da un’IA e nessuno l’ha verificata.",
+"All: AI": "Tutti: IA",
+"Takes the AI mark away: somebody has checked it.": "Toglie il segno IA: qualcuno l’ha verificato.",
+"Marks a report as unchecked AI text.": "Segna una segnalazione come testo IA non verificato.",
+"Open reports from an AI that nobody has checked stand below the others.": "Le segnalazioni aperte di un’IA che nessuno ha verificato stanno sotto le altre."
 }

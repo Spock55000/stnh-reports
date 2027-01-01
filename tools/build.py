@@ -26,6 +26,8 @@ NOW = hashlib.sha256(b"".join(f.read_bytes() for d, kind in (("tools", "*.py"), 
 CHANGES = json.loads((ROOT / "changes.json").read_text(encoding="utf-8"))        # what is new on this site, newest first. In English and German
 LABELS = json.loads((ROOT / "labels.json").read_text(encoding="utf-8"))          # the only list of status, traffic light and tags
 STATUS = {x["name"][8:]: x for x in LABELS if x["name"].startswith("status: ")}
+AI = {x["name"][4:]: x for x in LABELS if x["name"].startswith("ai: ")}                     # triage.py sets it from the text, the team takes it away
+FOUND = ("I saw it in the game", "I found it in the files or in a log", "An AI or a tool told me. I have not checked it")      # answers to “Found by” in form.py
 SEVERITY = {x["name"][10:]: x for x in LABELS if x["name"].startswith("severity: ")}      # only the team sets it, most reports have none
 TAGS = [x["name"][5:] for x in LABELS if x["name"].startswith("tag: ")]
 LIGHTS = {x["light"]: x["color"] for x in STATUS.values()}
@@ -119,7 +121,7 @@ def kind_of(issue: dict) -> str:
 
 
 FIELDS = (("summary", "Summary"), ("problem", "Problem"), ("now", "Now"), ("idea", "Suggestion"), ("why", "Why"), ("cause", "Cause"), ("fix", "Suggested fix"), ("images", "Screenshots"))
-FACTS = (("where", "What / Where"), ("mode", "Game mode"), ("os", "OS"), ("store", "Store"), ("gpu", "Graphics card"), ("ram", "RAM"), ("map", "Map"), ("empire", "Empire"), ("year", "Year"), ("recent_action", "Recent action"), ("recent_event", "Recent event"),
+FACTS = (("found", "Found by"), ("where", "What / Where"), ("mode", "Game mode"), ("os", "OS"), ("store", "Store"), ("gpu", "Graphics card"), ("ram", "RAM"), ("map", "Map"), ("empire", "Empire"), ("year", "Year"), ("recent_action", "Recent action"), ("recent_event", "Recent event"),
          ("save", "Save game"), ("save_start", "Mod version at the start of the save game"))
 
 
@@ -167,7 +169,7 @@ def report(issue: dict) -> dict:
     pick = lambda value, other: s.get(other, "") if value.lower() in ("", "other") else value
     kind, way = kind_of(issue), history(issue)
     return {"number": issue["number"], "title": re.sub(r"^\[(?:Bug|Suggestion|Test plan)\]", "", issue["title"], flags=re.I).strip(), "kind": kind,
-            "status": status, "light": STATUS[status]["light"], "severity": rank if (rank := label(issue, "severity")) in SEVERITY and kind == "bug" else "", "tags": [t for t in [x["name"][5:] for x in issue.get("labels", []) if x["name"].startswith("tag: ")] or tags_in(issue.get("body") or "") if (kind, t) != ("suggestion", "Bug")],
+            "status": status, "light": STATUS[status]["light"], "severity": rank if (rank := label(issue, "severity")) in SEVERITY and kind == "bug" else "", "ai": mark if (mark := label(issue, "ai")) in AI else "", "tags": [t for t in [x["name"][5:] for x in issue.get("labels", []) if x["name"].startswith("tag: ")] or tags_in(issue.get("body") or "") if (kind, t) != ("suggestion", "Bug")],
             "edition": edition if edition in EDITION else "", "mod_version": pick(version, "other mod version")[:60], "game_version": pick(s.get("stellaris version", ""), "other stellaris version")[:30],
             "fixed_in": s.get("fixed in", "")[:60] if status in (*TO_TEST, PARTLY, TESTER) else "", "closed": (issue.get("closed_at") or "")[:10] if closed else "",
             "reporter": s["reported by"][:60] if bot and s.get("reported by") else login, "bot": bot, "at": [issue["created_at"], issue["updated_at"]], "created": s["reported on"] if bot and DATE.match(s.get("reported on", "")) else issue["created_at"][:10], "updated": issue["updated_at"][:10],
@@ -236,7 +238,7 @@ input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-r
 html:not([lang=de]) .only-de,html[lang=de] .only-en{display:none}
 .rank .item:not([hidden]) b.t:before{counter-increment:r;content:counter(r) ". ";color:var(--mut)}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:0 9px;font-size:.85rem;margin:2px 6px 2px 0;white-space:nowrap}.warn{border-style:dashed;border-color:var(--mut)}
-.s-high{border:2px solid var(--fg);font-weight:700}.s-medium{border-color:var(--fg)}.light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-partly-fixed{--light:#8822ff}.l-tester-fixed{--light:#a6e3a1}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
+.ai{border-left:6px solid #d4a72c}.s-high{border:2px solid var(--fg);font-weight:700}.s-medium{border-color:var(--fg)}.light{background:var(--light);border-color:var(--light);color:#fff;font-weight:600}.l-new{--light:#b34700}.l-seen{--light:#f2c200}.l-question{--light:#1f3fa8}.l-in-progress{--light:#7cc8f5}.l-partly-fixed{--light:#8822ff}.l-tester-fixed{--light:#a6e3a1}.l-solved{--light:#1a7f37}.l-rejected{--light:#8c1c3a}.l-duplicate{--light:#6b747d}
 .light.l-seen,.light.l-in-progress,.light.l-tester-fixed{color:#1b1f24}.lights{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.lights button{font:inherit;font-weight:600;padding:6px 14px;border:0;border-radius:99px;cursor:pointer}.lights button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.lights button.none{opacity:.5}
 .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.line p{margin:0 auto 0 0}.plain{font:inherit;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:8px 0}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:14px 18px;margin:14px 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
@@ -284,6 +286,14 @@ def lines() -> list[tuple[str, str, str]]:
     return [(x["show"], css(x["light"]), x["description"]) for x in STATUS.values()]
 
 
+def ai_in(body: str) -> str:
+    """Does the report say itself that it is unchecked? The tool A.R.G.U.S. writes the two sentences, the form the answer to “Found by”."""
+    s = sections(body or "")
+    if s.get("found by") == FOUND[2] or s.get("summary", "").startswith("Unconfirmed suspicion:"):
+        return "unchecked"
+    return "cause" if s.get("cause", "").startswith("Assumption by an AI, not verified") else ""
+
+
 def ranks() -> list[tuple[str, str]]:
     return [(x["show"], x["description"]) for x in SEVERITY.values()] + [("None", "Takes the severity away again.")]
 
@@ -316,19 +326,19 @@ def tags(r: dict) -> str:
     good, bad = (sum(a["works"] is x for a in r["again"]) for x in (True, False))
     done = sum(plans.tested(p) for p in r["points"])
     rank = SEVERITY.get(r["severity"])
-    return (pill(r) + (f'<span class="tag s-{r["severity"]}" {T_title(rank["description"])}>{T("Severity")}: {rank["show"]}</span>' if rank else "") + (f'<span class="tag"><b>{T(r["kind"].capitalize())}</b></span>' if r["kind"] in KINDS else "") + (small(f"✓ works now: {good}") if good else "") + (small(f"✗ still there: {bad}") if bad else "")
+    return (pill(r) + (f'<span class="tag s-{r["severity"]}" {T_title(rank["description"])}>{T("Severity")}: {rank["show"]}</span>' if rank else "") + (f'<span class="tag warn" {T_title(AI[r["ai"]]["description"])}>{AI[r["ai"]]["show"]}</span>' if r["ai"] else "") + (f'<span class="tag"><b>{T(r["kind"].capitalize())}</b></span>' if r["kind"] in KINDS else "") + (small(f"✓ works now: {good}") if good else "") + (small(f"✗ still there: {bad}") if bad else "")
             + (f'<span class="tag">{done}/{len(r["points"])} {T("points tested")}</span>' if r["points"] else "") + "".join(small(t) for t in r["tags"]) + (small(r["edition"]) if r["edition"] else f'<span class="tag">{T("edition unknown")}</span>')
             + ('' + f'<span class="tag warn" {T_title("There is a newer version. Does it still happen?")}>{T("older version")}</span>' if r.get("old_version") else "")
             + f'<span class="mut">#{r["number"]} · {html.escape(r["mod_version"]) or T("version unknown")}{game} · {html.escape(r["reporter"])} · {r["created"]}</span>')
 
 
-SCRIPT = r"""const q=i=>document.getElementById(i),S=["status","severity","tag","kind","edition","version","stellaris","reporter","sort"],L=document.querySelectorAll(".lights button"),I=[...document.querySelectorAll(".item")];let light="";
+SCRIPT = r"""const q=i=>document.getElementById(i),S=["status","severity","ai","tag","kind","edition","version","stellaris","reporter","sort"],L=document.querySelectorAll(".lights button"),I=[...document.querySelectorAll(".item")];let light="";
 // New for you: what came after the last visit. A visit ends half an hour after the last look, so the marks do not vanish on the way back from a report
 let base="";const built=q("list").dataset.built;try{const o=JSON.parse(localStorage.getItem("visit")||"{}"),now=Date.now();base=!o.at?built:now-o.at>18e5?o.seen:o.base;localStorage.setItem("visit",JSON.stringify({base,seen:built,at:now}))}catch{}
 let news=0;for(const e of I){const[made,last]=e.dataset.at.split(" "),x=!base?"":made>base?"New":last>base?"Changed":"";e.dataset.news=x;if(x){news++;const b=document.createElement("span");b.className="fresh";b.dataset.t=b.textContent=x;e.querySelector(".t").prepend(b," ")}}
 q("news").lastElementChild.textContent=news;if(news)q("news").hidden=false;
 // Reports nobody works on yet stand above those in progress. 0 = solved, rejected, or a test plan
-const urgent=e=>{const d=e.dataset,open=["new","seen","question"].includes(d.light);if(d.kind==="test plan"||!open&&!["in progress","partly fixed"].includes(d.light))return 0;return(open?1000:1)+({high:20,medium:6}[d.severity]||0)+(d.tag.split("|").includes("Crash")?10:0)+3*d.too+5*d.still+Math.min(5,d.comments)+Math.min(8,Math.max(0,Math.floor((Date.now()-Date.parse(d.created))/6048e5)))};
+const urgent=e=>{const d=e.dataset,open=["new","seen","question"].includes(d.light);if(d.kind==="test plan"||!open&&!["in progress","partly fixed"].includes(d.light))return 0;return(open?d.ai==="unchecked"?500:1000:1)+({high:20,medium:6}[d.severity]||0)+(d.tag.split("|").includes("Crash")?10:0)+3*d.too+5*d.still+Math.min(5,d.comments)+Math.min(8,Math.max(0,Math.floor((Date.now()-Date.parse(d.created))/6048e5)))};
 function f(){const t=q("find").value,r=q("rx").checked;let test,bad=false;if(r){try{const x=new RegExp(t,"i");test=s=>x.test(s)}catch{bad=true;test=()=>true}}else{const w=t.toLowerCase().split(/\s+/).filter(Boolean);test=s=>w.every(x=>s.toLowerCase().includes(x))}
 const k=q("sort").value,hot=k==="urgent";let n=0;const c={};for(const e of I){const d=e.dataset,base=test(d.find)&&S.every(s=>s==="sort"||!q(s).value||(s==="tag"?d.tag.split("|").includes(q(s).value):d[s]===q(s).value))&&(!q("old").checked||d.old==="1")&&(!q("fresh").checked||d.news)&&(!hot||urgent(e));if(base)c[d.light]=(c[d.light]||0)+1;const ok=base&&(!light||d.light===light);e.hidden=!ok;n+=ok}
 for(const b of L){const x=c[b.dataset.light]||0;b.setAttribute("aria-pressed",b.dataset.light===light);b.classList.toggle("none",!x);b.lastElementChild.textContent=x}
@@ -342,24 +352,24 @@ for(const i of ["find","rx","old","fresh",...S])q(i).addEventListener("input",f)
 
 def index(rows: list[dict], repo: str, built: str = "") -> str:
     esc = lambda s: html.escape(s, quote=True)
-    choice = lambda name, values, own=False: f'<select id="{name}" aria-label="{name}">{T("All: " + name.replace("stellaris", "Stellaris"), "option").replace("<option", '<option value=""', 1)}' + "".join(f'<option value="{esc(v)}"{" data-t=" + chr(34) + esc(t) + chr(34) if own else ""}>{esc(t)}</option>' for v, t in values) + "</select>"
+    choice = lambda name, values, own=False: f'<select id="{name}" aria-label="{name}">{T("All: " + {"stellaris": "Stellaris", "ai": "AI"}.get(name, name), "option").replace("<option", '<option value=""', 1)}' + "".join(f'<option value="{esc(v)}"{" data-t=" + chr(34) + esc(t) + chr(34) if own else ""}>{esc(t)}</option>' for v, t in values) + "</select>"
     same = lambda values: [(v, v) for v in values]
     uniq = lambda k: same(sorted({r[k] for r in rows if r[k]}))
     lights = "".join(f'<button type="button" class="light l-{css(x)}" data-light="{x}" aria-pressed="false">{SYMBOL[x]} {T(x.capitalize())} <span>{sum(r["light"] == x for r in rows)}</span></button>' for x in LIGHTS)
     find = lambda r: " ".join([r["title"], *(r[k] for k in ("summary", "cause", "idea", "where", "recent_event", "empire", "fixed_in")), *r["tags"], f'#{r["number"]}'])
     count = lambda n, sign, word: f'<span {T_title(word)}>{sign} {n}</span>' if n else ""
     shot = lambda r: f'<img class="thumb" loading="lazy" alt="" src="{esc(first_picture(r))}">' if first_picture(r) else ""
-    items = "".join(f'<a class="item{" pic" if shot(r) else ""} l-{css(r["light"])}" href="report/{r["number"]}.html" data-light="{r["light"]}" data-status="{r["status"]}" data-severity="{r["severity"]}" data-tag="{esc("|".join(r["tags"]))}" data-kind="{r["kind"]}" data-edition="{r["edition"]}" '
+    items = "".join(f'<a class="item{" pic" if shot(r) else ""} l-{css(r["light"])}" href="report/{r["number"]}.html" data-light="{r["light"]}" data-status="{r["status"]}" data-severity="{r["severity"]}" data-ai="{r["ai"]}" data-tag="{esc("|".join(r["tags"]))}" data-kind="{r["kind"]}" data-edition="{r["edition"]}" '
                     f'data-version="{esc(r["mod_version"])}" data-stellaris="{esc(r["game_version"])}" data-reporter="{esc(r["reporter"])}" data-old="{"1" if r.get("old_version") else ""}" data-number="{r["number"]}" data-created="{r["created"]}" data-at="{" ".join(r["at"])}" data-still="{sum(a["works"] is False for a in r["again"])}" data-updated="{r["updated"]}" data-too="{r["too"]}" data-comments="{r["comments"]}" '
                     f'data-find="{esc(find(r))}"><b class="t">{esc(r["title"])}</b><span class="side">{" ".join(x for x in (count(r["too"], "👍", "People who have this too"), count(r["comments"], "💬", "Notes")) if x)}</span>'
                     f'<span class="say">{esc(" ".join((r["summary"] or r["idea"]).split())[:240])}</span><span class="meta">{tags(r)}</span>{shot(r)}</a>' for r in rows)
     return shell("STNH Reports", f'''<div class="lights" role="group" aria-label="Traffic light">{lights}</div>
 <div class="bar"><input id="find" type="search" placeholder="Words from title, event ID, key …" data-tp="Words from title, event ID, key …" aria-label="Search"><label class="rx" title="e.g. STH_(borg|undine)\\.\\d+"><input id="rx" type="checkbox">RegEx</label>
-{choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("severity", [(n, x["show"]) for n, x in SEVERITY.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions"), ("test plan", "Test plans")], True)}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}
+{choice("status", [(n, x["show"]) for n, x in STATUS.items()])}{choice("severity", [(n, x["show"]) for n, x in SEVERITY.items()])}{choice("ai", [(n, x["show"]) for n, x in AI.items()])}{choice("tag", same(TAGS))}{choice("kind", [("bug", "Bug reports"), ("suggestion", "Suggestions"), ("test plan", "Test plans")], True)}{choice("edition", same(EDITION))}{choice("version", uniq("mod_version"))}{choice("stellaris", uniq("game_version"))}{choice("reporter", uniq("reporter"))}
 <label class="rx" {T_title("There is a newer version. Does it still happen?")}><input id="old" type="checkbox">{T("Please check again")}</label>
 <label class="rx" id="news" {T_title("New or changed since your last visit")} hidden><input id="fresh" type="checkbox">{T("New for you")} <b></b></label></div>
 <div class="line"><p class="mut" id="count" aria-live="polite">Reports: {len(rows)}</p><button class="plain" id="reset" type="button" hidden>{T("Reset filters")}</button><select id="sort" aria-label="Sort">{"".join(T(t, "option").replace("<option", f'<option value="{v}"', 1) for v, t in (("number", "Newest first"), ("updated", "Last changed"), ("too", "Most 👍"), ("comments", "Most notes"), ("urgent", "Most urgent")))}</select></div>
-<p class="mut" id="why" hidden>{T("Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.")}</p>
+<p class="mut" id="why" hidden>{T("Only open reports. Severity, crashes, 👍, <b>still there</b>, notes and age count. Reports that are already in progress stand at the end.")} {T("Open reports from an AI that nobody has checked stand below the others.")}</p>
 <div id="list" data-built="{built}">{items}</div><script>{SCRIPT}</script>''', repo)
 
 
@@ -435,6 +445,8 @@ def page(r: dict, repo: str = "owner/stnh-reports", by: dict | None = None) -> s
     esc = lambda s: html.escape(s, quote=True)
     facts = "".join(f"<dt>{T(h)}</dt><dd>{esc(r[k])}</dd>" for k, h in FACTS if r[k])
     body = (f"<section><dl>{facts}</dl></section>" if facts else "") + "".join(f"<section><h2>{T(h)}</h2>{t}</section>" for k, h in FIELDS if (t := text(r[k])))
+    if r["ai"]:
+        body = f'<section class="ai"><b>{AI[r["ai"]]["show"]}</b><p>{T(AI[r["ai"]]["description"])}</p></section>' + body
     if len(r["history"]) > 1:
         way = "".join(f'<li><span class="tag light l-{css(STATUS[h["status"]]["light"])}">{html.escape(STATUS[h["status"]]["show"])}</span><span class="mut">{h["date"]}</span></li>' for h in r["history"])
         body = f'<section><h2>{T("History")}</h2><ol class="way">{way}</ol></section>' + body
@@ -477,7 +489,7 @@ def build(issues: list[dict], repo: str, out: Path, versions: dict | None = None
     for f in (ROOT / "assets").iterdir():
         (out / f.name).write_bytes(f.read_bytes())
     offered = [f"{v} ({e})" for e in EDITION for v in versions.get(e, [])[:10]] + [f"other ({e})" for e in EDITION]
-    (out / "new.html").write_text(shell("New report · STNH Reports", form.page(versions, repo, T, TAGS, ROOT, offered, NOW), repo, path="new.html", about="Report a bug or make a suggestion"), encoding="utf-8")
+    (out / "new.html").write_text(shell("New report · STNH Reports", form.page(versions, repo, T, TAGS, ROOT, offered, FOUND, NOW), repo, path="new.html", about="Report a bug or make a suggestion"), encoding="utf-8")
     (out / "new.js").write_text((ROOT / "tools/new.js").read_text(encoding="utf-8"), encoding="utf-8")
     beta = [x for x in offered if x.endswith("(beta)") and not x.startswith("other")]
     (out / "plan.html").write_text(shell("New test plan · STNH Reports", plan.page(repo, T, beta + [x for x in offered if x.endswith("(release)") and not x.startswith("other")], NOW), repo, path="plan.html", about="Collect points for the testers"), encoding="utf-8")

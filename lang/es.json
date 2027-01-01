@@ -263,5 +263,16 @@
 "For developers: all open reports under <b>Tasks</b>. Take one, ask the reporter, set the severity or close it with one click. This needs rights in this repository, everybody else can only read.": "Para desarrolladores: todos los informes abiertos en <b>Tareas</b>. Asumir uno, preguntar, poner la gravedad o cerrarlo con un clic. Para ello se necesitan permisos en este repositorio, los demás solo pueden leer.",
 "Before you send anything, you see the finished report and what is still missing.": "Antes de enviar nada, ves el informe terminado y lo que todavía falta.",
 "<b>Tasks</b> for developers, with invented reports": "<b>Tareas</b> para desarrolladores, con informes inventados",
-"Close the picture": "Cerrar la imagen"
+"Close the picture": "Cerrar la imagen",
+"Found by": "Encontrado por",
+"I saw it in the game": "Lo vi en el juego",
+"I found it in the files or in a log": "Lo encontré en los archivos o en un log",
+"An AI or a tool told me. I have not checked it": "Lo dice una IA o una herramienta. No lo he comprobado",
+"An AI can help, but it is often wrong. Please look in the game before you report.": "Una IA puede ayudar, pero se equivoca a menudo. Mira en el juego antes de informar.",
+"This comes from an AI or a tool. Nobody has checked it in the game yet.": "Esto viene de una IA o de una herramienta. Nadie lo ha comprobado aún en el juego.",
+"The cause comes from an AI, and nobody has checked it.": "La causa viene de una IA y nadie la ha comprobado.",
+"All: AI": "Todos: IA",
+"Takes the AI mark away: somebody has checked it.": "Quita la marca de IA: alguien lo ha comprobado.",
+"Marks a report as unchecked AI text.": "Marca un informe como texto de IA sin comprobar.",
+"Open reports from an AI that nobody has checked stand below the others.": "Los informes abiertos de una IA que nadie ha comprobado están debajo de los demás."
 }

@@ -263,5 +263,16 @@
 "For developers: all open reports under <b>Tasks</b>. Take one, ask the reporter, set the severity or close it with one click. This needs rights in this repository, everybody else can only read.": "I ddatblygwyr: pob adroddiad agored o dan <b>Tasgau</b>. Cymryd un, holi'r sawl a'i hysgrifennodd, gosod y difrifoldeb neu ei gau ag un clic. Mae angen hawliau yn yr ystorfa hon, dim ond darllen y gall pawb arall.",
 "Before you send anything, you see the finished report and what is still missing.": "Cyn i chi anfon dim, rydych yn gweld yr adroddiad gorffenedig a'r hyn sydd ar goll o hyd.",
 "<b>Tasks</b> for developers, with invented reports": "<b>Tasgau</b> i ddatblygwyr, gydag adroddiadau dychmygol",
-"Close the picture": "Cau'r llun"
+"Close the picture": "Cau'r llun",
+"Found by": "Sut y cafodd ei ganfod",
+"I saw it in the game": "Gwelais i fe yn y gêm",
+"I found it in the files or in a log": "Des i o hyd iddo yn y ffeiliau neu mewn log",
+"An AI or a tool told me. I have not checked it": "AI neu offeryn sy'n dweud. Dydw i ddim wedi'i wirio",
+"An AI can help, but it is often wrong. Please look in the game before you report.": "Gall AI helpu, ond mae'n aml yn anghywir. Edrych yn y gêm cyn adrodd.",
+"This comes from an AI or a tool. Nobody has checked it in the game yet.": "Daw hyn gan AI neu offeryn. Does neb wedi'i wirio yn y gêm eto.",
+"The cause comes from an AI, and nobody has checked it.": "Daw'r achos gan AI, a does neb wedi'i wirio.",
+"All: AI": "Pob un: AI",
+"Takes the AI mark away: somebody has checked it.": "Yn tynnu'r marc AI: mae rhywun wedi'i wirio.",
+"Marks a report as unchecked AI text.": "Yn marcio adroddiad fel testun AI heb ei wirio.",
+"Open reports from an AI that nobody has checked stand below the others.": "Mae adroddiadau agored gan AI nad oes neb wedi'u gwirio o dan y lleill."
 }

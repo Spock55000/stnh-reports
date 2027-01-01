@@ -49,6 +49,8 @@ Dim ond cyfrif GitHub am ddim sydd ei angen arnoch.
 
 **Cynlluniau profi:** mae'r datblygwyr yn rhestru pwyntiau i'w gwirio. Atebwch gyda sylw, un llinell i bob pwynt: `1.1 ok`, `1.1 bug beth ddigwyddodd` neu `1.1 skip`. Mae `Taking: 1.1` yn dweud wrth y lleill eich bod yn profi pwynt, mae `Giving back: 1.1` yn ei ryddhau.
 
+**Offeryn yw AI, nid prawf.** Ai AI ddaeth o hyd i'r nam? Edrych yn y gêm yn gyntaf. Os na elli di, dewisa “AI neu offeryn sy'n dweud” o dan “Sut y cafodd ei ganfod”. Mae'r adroddiad wedyn yn cael marc ac yn sefyll o dan y lleill nes bod rhywun wedi'i wirio.
+
 **Ydych chi'n defnyddio'r offeryn A.R.G.U.S.?** Gall anfon yr adroddiad ei hun, [dyma sut](https://spock55000.github.io/stnh-reports/argus.html).
 
 Mae GitHub yn rhoi gwybod i chi drwy e-bost neu yn eicon y gloch pan fydd rhywun yn ateb.

@@ -45,6 +45,8 @@ Aus einem Fehler einen Vorschlag machen: `Kind: Suggestion`. Zurück geht es mit
 
 Schwere eines Fehlers setzen: `Severity: High`, `Medium` oder `Low`, weg damit: `Severity: None`. Das geht auch über das Label. Es gilt immer nur eines, das zuletzt gesetzte. High: Absturz, kaputter Spielstand oder ein Reich kommt nicht weiter. Medium: etwas funktioniert nicht, das Spiel geht weiter. Low: nur Text oder Anzeige. Ohne Angabe ist die Schwere einfach nicht bekannt, das ist kein Fehler.
 
+**Ungeprüfte KI-Berichte:** Sagt der Bericht selbst, dass eine KI oder ein Werkzeug das gefunden und niemand es geprüft hat, bekommt er das Label `ai: unchecked`. Ist nur die Ursache von einer KI, heißt es `ai: cause`. Das kommt von der Frage „Found by“ im Formular oder von A.R.G.U.S. Hast du es geprüft: `AI: checked` als Kommentar, oder das Label entfernen. Selbst setzen: `AI: unchecked`. Solche Berichte stehen bei „dringend“ unter den anderen, ausgeblendet wird nichts.
+
 `Fixed in:` allein genügt für „gelöst“. Die Version oder der Push steht dann mit dem Datum auf der Seite.
 
 **Von selbst:** Antwortet ein Entwickler auf einen neuen Bericht, wird er gelb. Das gilt nicht für den Besitzer des Repos und nicht für den, der den Bericht geschrieben hat.

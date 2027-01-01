@@ -49,6 +49,8 @@ Tarvitset vain ilmaisen GitHub-tilin.
 
 **Testaussuunnitelmat:** kehittäjät luettelevat tarkistettavia kohtia. Vastaa kommentilla, yksi rivi kohtaa kohden: `1.1 ok`, `1.1 bug mitä tapahtui` tai `1.1 skip`. `Taking: 1.1` kertoo muille, että testaat kohtaa, `Giving back: 1.1` vapauttaa sen.
 
+**Tekoäly on työkalu, ei todiste.** Löysikö tekoäly virheen? Katso ensin pelistä. Jos se ei onnistu, valitse kohdassa ”Löydetty” vastaus ”Tekoäly tai työkalu väittää niin”. Ilmoitus saa merkinnän ja on muiden alapuolella, kunnes joku on tarkistanut sen.
+
 **Käytätkö A.R.G.U.S.-työkalua?** Se voi lähettää raportin itse, [näin se toimii](https://spock55000.github.io/stnh-reports/argus.html).
 
 GitHub ilmoittaa sinulle sähköpostilla tai kellokuvakkeessa, kun joku vastaa.

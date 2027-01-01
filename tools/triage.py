@@ -8,6 +8,7 @@
       Status: To be Fixed
       Fixed in: 7e555e79
       Kind: Suggestion          (or Bug. Changes the label and the start of the title)
+      AI: checked               (takes the mark for unchecked AI text away. AI: unchecked sets it)
       Severity: High            (or Medium, Low, None. Only the team sets it, a report has at most one)
 
   A suggestion never has the tag Bug, and a bug has it. That is also so if somebody sets the labels by hand: the last one counts.
@@ -29,9 +30,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 import plans
-from build import AGAIN, CRASH, DONE, PARTLY, SEVERITY, SIMILAR, STATUS, TESTER, fetch, fetch_pages, kind_of, label, report, sections, similar, site, status_name, tags_in
+from build import AGAIN, CRASH, DONE, PARTLY, SEVERITY, SIMILAR, STATUS, TESTER, ai_in, fetch, fetch_pages, kind_of, label, report, sections, similar, site, status_name, tags_in
 
-COMMAND = re.compile(r"^[ \t]*\**(status|fixed in|kind|severity)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
+COMMAND = re.compile(r"^[ \t]*\**(status|fixed in|kind|severity|ai)\**[ \t]*:[ \t]*\**[ \t]*(\S.*?)[ \t]*$", re.I | re.M)
 BUG, SUGGESTION = "tag: Bug", "kind: suggestion"
 FIXED_IN = re.compile(r"^### +Fixed in[ \t]*\n.*?(?=^### |\Z)", re.I | re.M | re.S)
 
@@ -75,6 +76,11 @@ def kind_in(text: str) -> str:
 def severity_in(text: str) -> str:
     """A severity from a line “Severity: …”, “none” to take it away, otherwise empty."""
     return got if (got := lines(text).get("severity", "").lower()) in (*SEVERITY, "none") else ""
+
+
+def ai_by_word(text: str) -> str:
+    """“checked” or “unchecked” from a line “AI: …”, otherwise empty."""
+    return got if (got := lines(text).get("ai", "").lower()) in ("checked", "unchecked") else ""
 
 
 def with_version(body: str, version: str) -> str:
@@ -148,6 +154,16 @@ def plan(name: str, event: dict, issue: dict, trusted: bool, latest, owner: str 
     if rank:
         c.add += [f"severity: {rank}"] if rank != "none" and f"severity: {rank}" not in names else []
         c.remove += [n for n in names if n.startswith("severity: ") and n != f"severity: {rank}"]
+    marks, ai = [n for n in names if n.startswith("ai: ")], None      # None: leave it as it is
+    if name == "issue_comment":
+        ai = {"checked": "", "unchecked": "unchecked"}.get(ai_by_word(event["comment"].get("body")) if trusted else "")
+    elif action == "opened" or action == "edited" and before is not None and ai_in(before) != ai_in(body):
+        ai = ai_in(body)
+    elif action == "labeled" and (set_ := event["label"]["name"]) in marks:
+        ai = set_[4:]                                        # by hand: the last one counts
+    if ai is not None:
+        c.add += [f"ai: {ai}"] if ai and f"ai: {ai}" not in names else []
+        c.remove += [n for n in marks if n != f"ai: {ai}"]
     if want:
         c.add += [] if want in have else [f"status: {want}"]
         c.remove += [f"status: {s}" for s in have if s != want]

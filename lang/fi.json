@@ -263,5 +263,16 @@
 "For developers: all open reports under <b>Tasks</b>. Take one, ask the reporter, set the severity or close it with one click. This needs rights in this repository, everybody else can only read.": "Kehittäjille: kaikki avoimet raportit kohdassa <b>Tehtävät</b>. Ota raportti, kysy lisää, aseta vakavuus tai sulje se yhdellä napsautuksella. Tämä vaatii oikeudet tähän repositorioon, muut voivat vain lukea.",
 "Before you send anything, you see the finished report and what is still missing.": "Ennen kuin lähetät mitään, näet valmiin raportin ja sen, mitä vielä puuttuu.",
 "<b>Tasks</b> for developers, with invented reports": "<b>Tehtävät</b> kehittäjille, keksityillä raporteilla",
-"Close the picture": "Sulje kuva"
+"Close the picture": "Sulje kuva",
+"Found by": "Löydetty",
+"I saw it in the game": "Näin sen pelissä",
+"I found it in the files or in a log": "Löysin sen tiedostoista tai lokista",
+"An AI or a tool told me. I have not checked it": "Tekoäly tai työkalu väittää niin. En ole tarkistanut sitä",
+"An AI can help, but it is often wrong. Please look in the game before you report.": "Tekoäly voi auttaa, mutta se on usein väärässä. Katso pelistä ennen kuin ilmoitat.",
+"This comes from an AI or a tool. Nobody has checked it in the game yet.": "Tämä tulee tekoälyltä tai työkalulta. Kukaan ei ole vielä tarkistanut sitä pelissä.",
+"The cause comes from an AI, and nobody has checked it.": "Syy tulee tekoälyltä, eikä kukaan ole tarkistanut sitä.",
+"All: AI": "Kaikki: tekoäly",
+"Takes the AI mark away: somebody has checked it.": "Poistaa tekoälymerkinnän: joku on tarkistanut sen.",
+"Marks a report as unchecked AI text.": "Merkitsee ilmoituksen tarkistamattomaksi tekoälytekstiksi.",
+"Open reports from an AI that nobody has checked stand below the others.": "Avoimet tekoälyn ilmoitukset, joita kukaan ei ole tarkistanut, ovat muiden alapuolella."
 }

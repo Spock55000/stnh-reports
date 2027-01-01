@@ -49,6 +49,8 @@ Du brauchst nur ein kostenloses GitHub-Konto.
 
 **Testpläne:** Die Entwickler nennen Punkte zum Prüfen. Antworte mit einem Kommentar, eine Zeile je Punkt: `1.1 ok`, `1.1 bug was passiert ist` (auf Englisch) oder `1.1 skip` (nicht prüfbar). Mit `Taking: 1.1` sagst du den anderen, dass du einen Punkt testest, mit `Giving back: 1.1` gibst du ihn zurück.
 
+**KI ist ein Werkzeug, kein Beweis.** Hat eine KI den Fehler gefunden? Sieh bitte zuerst im Spiel nach. Geht das nicht, wähle bei „Gefunden durch“ die Antwort „Eine KI oder ein Werkzeug sagt das“. Der Bericht bekommt dann ein Zeichen und steht unter den anderen, bis ihn jemand geprüft hat.
+
 **Du nutzt das Werkzeug A.R.G.U.S.?** Es kann den Bericht selbst schicken, [so geht es](https://spock55000.github.io/stnh-reports/argus.html).
 
 Antwortet jemand, meldet sich GitHub per E-Mail oder an der Glocke.

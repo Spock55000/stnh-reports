@@ -9,7 +9,7 @@ CSS = """.end{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}fields
 #miss{border-left:6px solid var(--err)}#same{border-left:6px solid var(--acc)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #form{--err:#ff8a80}}"""
 
 
-def page(versions: dict, repo: str, T, tags: list[str], root, offered: list[str], now: str) -> str:
+def page(versions: dict, repo: str, T, tags: list[str], root, offered: list[str], found: tuple[str, ...], now: str) -> str:
     esc = lambda s: html.escape(s, quote=True)
     names = json.loads((root / "names.json").read_text(encoding="utf-8"))
     choices = lambda values: "".join(f'<option value="{esc(v)}">{esc(v)}</option>' for v in values)
@@ -25,7 +25,7 @@ def page(versions: dict, repo: str, T, tags: list[str], root, offered: list[str]
 <section id="same" hidden><h2>{T("Is it one of these?")}</h2><ul class="short" id="like"></ul><p class="mut">{T("Then please open it and give it a 👍 or write a note there.")}</p></section>
 <fieldset data-for="bug"><section><span class="cap">{T("Tags")} <i class="star">*</i></span><div class="picks" id="tags">{"".join(f'<label><input type="checkbox" name="Tags" value="{esc(t)}">{esc(t)}</label>' for t in tags)}</div>
 <p id="crash" hidden>{T("With a crash we need your crash folder. Get it ready here, you can add it on GitHub:")} <a href="files.html" target="_blank">{T("Files for your report")}</a></p>
-{area("Summary", "required")}{area("Problem", 'required placeholder="1. &#10;2. &#10;3. "')}{line("What / Where", 'placeholder="STH_borg.12"')}<div class="two">{line("Empire", 'list="empires"')}{line("Map", 'list="maps"')}{line("Year", 'inputmode="numeric"')}</div>
+{area("Summary", "required")}{area("Problem", 'required placeholder="1. &#10;2. &#10;3. "')}<label class="f"><span>{T("Found by")} <i class="star">*</i></span><select name="Found by" required><option value=""></option>{"".join(f'<option value="{esc(v)}" data-t="{esc(v)}">{esc(v)}</option>' for v in found)}</select></label><p class="mut">{T("An AI can help, but it is often wrong. Please look in the game before you report.")}</p>{line("What / Where", 'placeholder="STH_borg.12"')}<div class="two">{line("Empire", 'list="empires"')}{line("Map", 'list="maps"')}{line("Year", 'inputmode="numeric"')}</div>
 <details class="more"><summary><span><b>{T("More details")}</b><small>{", ".join(T(x) for x in ("Game mode", "Store", "Save game", "Cause", "Suggested fix"))} …</small></span></summary><div class="two">{pick("Game mode", ("Singleplayer", "Multiplayer"))}{pick("OS", ("Windows", "Linux", "macOS"))}{pick("Store", ("Steam", "GOG", "Microsoft Store / Game Pass", "other"))}{line("Graphics card", 'placeholder="NVIDIA GeForce RTX 4070, driver 566.14"')}{line("RAM", 'placeholder="32 GB"')}{pick("Save game", ("not available", "from the start", "from the end", "from the start and the end"))}{line("Recent action")}{line("Recent event")}</div>{area("Cause")}{area("Suggested fix")}</details></section></fieldset>
 <fieldset data-for="suggestion" hidden disabled><section>{area("Now")}{area("Suggestion", "required")}{area("Why")}</section></fieldset>
 <section id="miss" role="alert" hidden><b>{T("Something is still missing:")}</b><ul class="short"></ul></section>

@@ -47,6 +47,8 @@ You need a free GitHub account. That is all.
 
 **Test plans:** the developers list points to check. Answer with a comment, one line per point: `1.1 ok`, `1.1 bug what happened` or `1.1 skip`. `Taking: 1.1` tells the others that you are testing a point, `Giving back: 1.1` frees it again.
 
+**AI is a tool, not proof.** Did an AI find the bug? Please look in the game first. If you cannot, choose *An AI or a tool told me* under *Found by*. The report then gets a mark and stands below the others until somebody has checked it.
+
 **You use the tool A.R.G.U.S.?** It can send the report itself, [here is how](https://spock55000.github.io/stnh-reports/argus.html).
 
 GitHub tells you by mail or in the bell icon when somebody answers.

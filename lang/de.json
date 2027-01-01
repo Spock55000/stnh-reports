@@ -263,5 +263,16 @@
 "For developers: all open reports under <b>Tasks</b>. Take one, ask the reporter, set the severity or close it with one click. This needs rights in this repository, everybody else can only read.": "Für Entwickler: alle offenen Berichte unter <b>Aufgaben</b>. Übernehmen, nachfragen, Schwere setzen oder abschließen geht mit einem Klick. Dafür brauchst du Rechte in diesem Repository, alle anderen können nur lesen.",
 "Before you send anything, you see the finished report and what is still missing.": "Bevor du etwas sendest, siehst du den fertigen Bericht und was noch fehlt.",
 "<b>Tasks</b> for developers, with invented reports": "<b>Aufgaben</b> für Entwickler, mit erfundenen Berichten",
-"Close the picture": "Bild schließen"
+"Close the picture": "Bild schließen",
+"Found by": "Gefunden durch",
+"I saw it in the game": "Ich habe es im Spiel gesehen",
+"I found it in the files or in a log": "Ich habe es in den Dateien oder in einem Log gefunden",
+"An AI or a tool told me. I have not checked it": "Eine KI oder ein Werkzeug sagt das. Ich habe es nicht geprüft",
+"An AI can help, but it is often wrong. Please look in the game before you report.": "Eine KI kann helfen, liegt aber oft falsch. Bitte sieh im Spiel nach, bevor du meldest.",
+"This comes from an AI or a tool. Nobody has checked it in the game yet.": "Das kommt von einer KI oder einem Werkzeug. Im Spiel hat es noch niemand geprüft.",
+"The cause comes from an AI, and nobody has checked it.": "Die Ursache kommt von einer KI, und niemand hat sie geprüft.",
+"All: AI": "Alle: KI",
+"Takes the AI mark away: somebody has checked it.": "Nimmt das KI-Zeichen weg: Jemand hat es geprüft.",
+"Marks a report as unchecked AI text.": "Kennzeichnet einen Bericht als ungeprüften KI-Text.",
+"Open reports from an AI that nobody has checked stand below the others.": "Offene Berichte von einer KI, die niemand geprüft hat, stehen unter den anderen."
 }
